@@ -1,0 +1,292 @@
+=== PAGE 1 ===
+Wprowadzenie do informatyki – Test – 2023-12-21-A: Odpowiedzi z uzasadnieniami 
+- 1 - 
+ 
+Zad. 1. (10 pkt.) Dany jest program w języku C: 
+#include <stdio.h> 
+int main(){ 
+    union Real { 
+          float x; 
+          unsigned char y[4]; }; 
+    union Real z; 
+    scanf("%f", &z.x); 
+    z.x /= 2; 
+    printf("%x, %x, %x, %x\n", 
+           z.y[0],z.y[1],z.y[2],z.y[3]);} 
+Po jego wykonaniu otrzymano następujący wynik: 
+0, 0, 20, 3f 
+Jaka liczba była na wejściu? 
+Odp.:  1.25 
+Uzasadnienie: Oto dwa fragmenty z materiałów 
+wykładowych dot. metod numerycznych (str. 10): 
+ 
+ 
+Porównajmy wynik działania programu z zad. 1 z wynikiem 
+działania programu przedstawionego na wykładzie (slajd 
+powyżej): 
+Program z zad. 1.: 
+0, 0, 20, 3f 
+Program z wykładu: 
+0, 0, 20, 3e 
+Wynika z tego, że w momencie wykonania instrukcji printf 
+z zad. 1 wartość z.x ma: 
+• cechę (ang. exponent) większą o 2, czyli równą -1, 
+• mantysę taką samą, czyli równą 1.012. 
+Zatem w momencie wykonania printf mamy: 
+z.x = 1.012 ∙ 2-1 
+Ale zanim doszło do wykonania printf, wartość z.x 
+została podzielona przez 2. Zatem liczba przeczytana 
+instrukcją scanf była równa 1.012, czyli 1.25 dziesiętnie.  
+Zad 2. (10 pkt.) Jaka będzie heksadecymalna wartość rejestru 
+SI po wykonaniu następującej sekwencji instrukcji 
+(wykonanie zaczyna się od instrukcji o etykiecie _start): 
+(01)  f:   cmp cx, 0 
+(02)       jg  els 
+(03)       sub si, sp 
+(04)       ret 
+(05)  els: sub cx, 1 
+(06)       call f 
+(07)       mov dx, ax 
+(08)       add dx, bx 
+(09)       mov ax, bx 
+(10)       mov bx, dx 
+(11)       ret 
+(12)  _start: 
+(13)       mov cx, 5 
+(14)       mov ax, 1 
+(15)       mov bx, 1 
+(16)       mov si, sp 
+(17)       call f 
+(18)       printReg si 
+Odp.: SI = 0018 
+Uzasadnienie: Sposób I. Oto slajd ze str. 13 materiałów dot. 
+wykładu nt. podprogramów: 
+ 
+Przypomina on, że pojedyncze instrukcje CALL i RET 
+manipulują czterema bajtami.  
+Zauważmy, że działania na rejestrach AX, BX, DX nie mają 
+wpływu na wartość rejestru SI, zatem program można 
+uprościć do następującej postaci: 
+(01)  f:   cmp cx, 0 
+(02)       jg  els 
+(03)       sub si, sp 
+(04)       ret 
+(05)  els: sub cx, 1 
+(06)       call f 
+(11)       ret 
+(12)  _start: 
+(13)       mov cx, 5 
+(16)       mov si, sp 
+(17)       call f 
+(18)       printReg si 
+
+=== PAGE 2 ===
+Wprowadzenie do informatyki – Test – 2023-12-21-A: Odpowiedzi z uzasadnieniami 
+- 2 - 
+ 
+Rejestr SI występuje tylko w instrukcjach (03) i (16). Zanim 
+dojdzie do wykonania instrukcji (03) wykonanych zostanie 
+5+1 instrukcji CALL (jeden raz instrukcja (17) i 5 razy instrukcja 
+(06)). Zatem w momencie wykonania instrukcji (03) wartość 
+rejestru SP będzie mniejsza od wartości, którą ten rejestr miał 
+w momencie wykonania instrukcji (16) o (5+1)*4 = 24, a 
+zatem po wykonaniu (03) będzie SI = 24 dziesiętnie, czyli 18 
+szesnastkowo.  
+Sposób II. Do tego samego wniosku można dojść po prostu 
+wykonując powyższy kod symbolicznie. W poniższej tabeli 
+pokazano wartości CX, SI i SP przed wykonaniem wskazanych 
+instrukcji. Niech x oznacza początkową wartość SP. Trzeba 
+pamiętać, że stos rośnie w kierunku komórek o adresie 0, 
+czyli instrukcje PUSH i CALL powodują zmniejszanie jego 
+wartości, a POP i RET – zwiększanie. Mamy wtedy: 
+Instrukcja 
+CX 
+SP10 
+SI10 
+17 
+5 
+x 
+x 
+01 
+5 
+x – 4  
+x 
+06 
+4 
+x – 4  
+x  
+01 
+4 
+x – 8 
+x  
+06 
+3 
+x – 8 
+x  
+01 
+3 
+x – 12 
+x  
+06 
+2 
+x – 12 
+x  
+01 
+2 
+x – 16  
+x 
+06 
+1 
+x – 16  
+x  
+01 
+1 
+x – 20 
+x  
+06 
+0 
+x – 20 
+x  
+01 
+0 
+x – 24 
+x  
+03 
+0 
+x – 24 
+24  
+Potem następuje wykonanie instrukcji (04) i 5 razy wykonanie 
+instrukcji (11). Instrukcje te nie zmieniają wartości rejestru SI. 
+W końcu zostaje wykonana instrukcja (18) i na ekranie 
+pojawia się liczba 2410, czyli 1816.  
+ 
+Zad. 3a. (5 pkt.) Za pomocą notacji "duże O" opisz – 
+w możliwie najprostszy sposób - liczbę cyfr dziesiętnych, n, 
+potrzebnych do zapisania liczby naturalnej K. 
+Odp.: n jest  O(log K)  
+Uzasadnienie. Sposób I – na skróty: Jeśli A, B są liczbami 
+naturalnymi i A < B, to liczba cyfr potrzebnych do zapisania B 
+jest nie mniejsza niż dla A. Największa liczba n-cyfrowa to   
+10n – 1. A zatem liczba K potrzebuje nie więcej niż 1 + log10 K 
+cyfr.  Zatem liczba cyfr n jest O(log K). 
+Sposób II – formalny: Ponieważ 10n-1 ≤ K < 10n, zatem  
+n – 1   ≤   log10 K, 
+czyli  
+n   ≤   1 + log10 K. 
+Skoro 1 + log10 K = log1010∙K i dla K ≥ 10 jest 10∙K ≤ K2, zatem 
+dla K ≥ 10 mamy n ≤ 2∙log10K, a zatem n jest O(log10K), albo 
+prościej: n jest O(log K).  
+Zad. 3b. (5 pkt.) Dana jest następująca funkcja w j. Python: 
+def GCD(a, b): 
+    while a != b: 
+       if a > b: a-= b 
+       else:     b-= a 
+    return a 
+Zakładając, że: 
+• danymi wejściowymi są liczby naturalne dodatnie, 
+• każda z danych wejściowych ma maksymalnie n cyfr 
+dziesiętnych, 
+opisz - w możliwie najprostszy sposób - złożoność czasową 
+najgorszego przypadku (ang. worst-case time complexity) 
+funkcji GCD w zależności od n. Skorzystaj z notacji „duże O”. 
+Odp.: Złożoność GCD jest O(10n) 
+Uzasadnienie. Najgorszy przypadek występuje wtedy, gdy 
+jeden z parametrów ma wartość 1. W takim przypadku liczba 
+odejmowań (czyli liczba kroków algorytmu) będzie równa 
+wartości drugiego parametru. Przy n cyfrach, wartość 
+drugiego parametru będzie między 10n-1 a 10n-1, czyli liczba 
+kroków (powtórzeń pętli while) będzie O(10n).  
+Zad. 4. (10 pkt.) Dany jest następujący program w AWK: 
+/^1+0*1$/ && /^110/ {OK= 1;} 
+ OK == 1  && /101$/ {print "OK"; 
+                     OK=0; next;} 
+                    {print $0;} 
+Plik wejściowy zawiera tylko liczby naturalne (może być ich 
+kilka w jednym wierszu). Podaj zawartość pliku wejściowego, 
+który spowodował pojawienie się następujących wyników:  
+11000 
+OK 
+1101 1101 
+Odp.:   
+11000 
+1101 
+1101 1101 
+Uzasadnienie. Analizowany program ma 3 reguły. Można go 
+uprościć do dwóch i pozbyć się zmiennej OK zapisując go 
+następująco: 
+                       warunek      {print "OK"; next;} 
+                  {print $0;} 
+gdzie warunek ma następującą postać: 
+/^1+0*1$/ && /^110/ && /101$/ 
+pierwsze dwa komponenty można zastąpić jednym: 
+/^110+1$/ 
+Uwzględniając trzeci komponent, warunek upraszcza się do 
+postaci: 
+/^1101$/ 
+
+=== PAGE 3 ===
+Wprowadzenie do informatyki – Test – 2023-12-21-A: Odpowiedzi z uzasadnieniami 
+- 3 - 
+ 
+A zatem cały program można sprowadzić do postaci: 
+                  /^1101$/      {print "OK"; next;} 
+                  {print $0;} 
+Działanie tego programu można opisać następująco: 
+Linia tekstu wejściowego postaci „1101” jest zastępowana 
+przez „OK”. Każda inna linia tekstu wejściowego jest 
+kopiowana do strumienia wyjściowego.  
+Skoro na wyjściu pojawił się tekst: 
+11000 
+OK 
+1101 1101 
+to na wejściu musiało być: 
+11000 
+1101 
+1101 1101 
+ 
+Zad. 5. (10 pkt.) Dany jest następujący układ cyfrowy:  
+ 
+W momencie t0 wartości sygnałów G, Q0, Q1, Q2 są równe 
+zeru. Oto przebieg sygnału G w czasie: 
+ 
+Jaka będzie wartość sygnałów Q0, Q1, Q2 w momencie t2?  
+Dla uproszczenia proszę przyjąć, że czas propagacji sygnału 
+dla przerzutnika typu D (czyli od zmiany na wejściu CL do 
+zmiany na wyjściu Q) jest dłuższy niż czas propagacji sygnału 
+dla sekwencji bramek NOT-AND.  
+Odp.:  Q0 =  0    ,  Q1 = 1   ,  Q2 = 1 
+Uzasadnienie. Aby rozwiązać to zadanie należało pokornie 
+narysować przebiegi wszystkich sygnałów w kolejnych 
+momentach t0, t1, t2 (tutaj pomocna była kartka w kratkę, 
+o której pisałem przed testem). Przebiegi te pokazano na 
+wykresie obok. Z wykresu tego wynika, że w momencie t2 
+wartościami Q0, Q1, i Q2 będą, odpowiednio, 0, 1, 1.  
+ 
+Zad. 6. (10 pkt.) Jaki wynik da poniższy program? 
+def f(n, k, g): 
+    if n > 2: 
+      return f(n-k, k, g) + f(n-g(1,1,g), k, g) 
+    else: return 2 
+print(f(5, 1, f)) 
+Odp.:  10 
+Uzasadnienie. Ponieważ w instrukcji print w wywołaniu 
+funkcji f trzecim parametrem jest funkcja f oraz wartością 
+wyrażenia f(1,1,g) dla dowolnej funkcji g jest 2, zatem w 
+tym programie definicję funkcji f można uprościć do postaci: 
+def f(n, k): 
+    if n > 2: 
+      return f(n-k, k) + f(n-2, k) 
+    else: return 2 
+I dalej – ze względu na fakt, że parametr k jest przekazywany 
+„w dół” w niezmienionej postaci i w wyrażeniu f(5,1,f) 
+drugi parametr ma wartość 1 – definicję funkcji f można 
+uprościć do postaci: 
+def f(n): 
+    if n > 2: 
+      return f(n-1) + f(n-2) 
+    else: return 2 
+a wyrażenie f(5,1,f) sprowadzić do f(5).  
+Zauważmy, że f(3) = f(2) + f(1) = 2 + 2 = 4.  
+Zatem f(5) = f(4) + f(3) = f(4) + 4 = f(3) + f(2) + 4 = 4 + 2 + 4      
+= 10.  
+ 

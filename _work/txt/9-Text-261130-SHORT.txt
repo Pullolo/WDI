@@ -1,0 +1,1607 @@
+=== PAGE 1 ===
+Text processing
+1
+© Jerzy Nawrocki, Introduction to Computing
+Text processing 
+Jerzy Nawrocki
+Faculty of Computing & Telecom.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+Introduction to Computing
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+(2) 
+Previous lecture
+(3) 
+Votes distribution
+14 (78%)
+4 (22%)
+(4) 
+Repetitio est mater studiorum
+Numerical 
+Methods
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+Introduction to Computing
+Text processing (6) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+
+=== PAGE 2 ===
+Text processing
+2
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (7) 
+Introduction to Computing
+Scientific notation
+6.626 ∙ 10 –34  
+Max Planck
+a e b
+≡    a • 10b
+Text processing (8) 
+Introduction to Computing
+Type of result of arithmetical operators
+2.5 2
+2.5 2.5
+a= 10.0 / 4
+b= 10   / 4
+print(a, b)
+#include <stdio.h>
+int main(){
+float a= 10.0 / 4;
+float b= 10   / 4;
+printf("%g %g\n", a, b);}
+C
+Type of 
+operands
+Operator
+Text processing (9) 
+Introduction to Computing
+… but they are not
+a2 + b2
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*sqrt(A*A + B*B);
+printf("m= %g\n",m);
+return(0);
+}
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*A*sqrt(1 + (B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);
+}
+m= 0
+m= 5
+=
+Text processing (10) 
+Introduction to Computing
+Python version
+a2 + b2
+import math
+A= 3e-200
+B= 4e-200
+C= 1e200
+m= C*math.sqrt(A*A + B*B)
+print("m=", m)
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+import math
+A= 3e-200
+B= 4e-200
+C= 1e200
+m= C*A*math.sqrt(1 + (B/A)*(B/A))
+print("m=", m)
+m= 0.0
+m= 5.0
+=
+Text processing (11) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+Numerical methods (12) 
+Introduction to Computing
+Floating point representation
+1
+1
+1
+0
+1
+1
+1
+0
+0
+x 0: x = (-1)s2em
+s {0, 1}  
+e= exponent
+m= mantissa[1, 2)
+e
+m
+s
+
+=== PAGE 3 ===
+Text processing
+3
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods (13) 
+Introduction to Computing
+IEEE 754-1985: Single precision
+http://en.wikipedia.org/wiki/IEEE_754-1985
+0.1562510 = 1/8 + 1/32 = 0.001012 = 1.012 • 2-3
+= 124
+.012
+– 3
+127 + (– 3)
+Numerical methods (14) 
+Introduction to Computing
+Internal representation of the float type
+0.15625
+0,0,20,3e
+#include <stdio.h>
+int main(){
+union Real {
+float x;
+unsigned char y[4];
+};
+union Real z;
+z.x= 0.15625;
+printf("%g\n", z.x);
+printf("%x,%x,%x,%x\n", z.y[0],z.y[1],z.y[2],z.y[3]);
+}
+C
+Numerical methods (15) 
+Introduction to Computing
+IEEE 754-1985
+0.15625
+0,0,20,3e
+3
+e
+2
+0
+0
+0
+0
+0
+1/8 +  1/32
+1/8 + 1/32
+Text processing (16) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+Text processing (17) 
+Introduction to Computing
+Numerical stability
+In a numerically stable 
+algorithm, errors in the input 
+lessen in significance as the 
+algorithm executes, having 
+little effect on the final 
+output.
+Macura, Wiktor K. "Numerical Stability." From MathWorld--A Wolfram Web Resource, created by Eric W. 
+Weisstein. http://mathworld.wolfram.com/NumericalStability.html
+Text processing (18) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+
+=== PAGE 4 ===
+Text processing
+4
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (19) 
+Introduction to Computing
+Polynomial with the Power function
+#include <stdio.h>
+double Power(double b, int k){
+double res= 1.0;
+int i;
+for (i= 1; i <= k; i++)
+res*= b;
+return res; }
+double p(double x, int n, double a[]){
+double result = 0.0;
+int k;
+for (k= 0; k <= n; k++)
+result += a[k]*Power(x,k);
+return result; }
+void main(){
+double a[]= {0, 0, 0, 0, 0, 0, 0, 0, 1e300};
+printf("%g\n", p(1e-50, 8, a));
+return; }
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+0
+Unstable
+p(x) =  10300 x8
+p(10-50) = 10300 10-400 ?
+p(10-50) = 10-100 ?
+Text processing (20) 
+Introduction to Computing
+Horner scheme
+William George Horner
+1786 – 1837 
+Text processing (21) 
+Introduction to Computing
+Horner scheme
+double p(double x, int n, double a[ ]){
+if (n == 0) return a[0];
+else return p(x, n-1, a)*x + a[n];
+}
+Theorem. Value of a polynomial
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+can be computed using the following recursive function:
+p(x,0) = a0
+p(x,n) = p(x, n-1)x + an
+C
+Text processing (22) 
+Introduction to Computing
+Horner scheme
+#include <stdio.h>
+double p(double x, int n, double a[ ]){
+if (n == 0) return a[0];
+else return p(x, n-1, a)*x + a[n];
+}
+void main()
+double a[]= {1e300, 0, 0, 0, 0, 0, 0, 0, 0};
+printf("%g\n", p(1e-50, 8, a));
+return;
+}
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+p(10-50,8) = 10-100
+p(x,8) =  10300 x8
+p(10-50,0) = 10300
+p(10-50,1)
+p(10-50,2)
+p(10-50,3)
+p(10-50,4)
+p(10-50,5)
+p(10-50,6)
+p(10-50,7)
+p(10-50,8)
+Text processing (23) 
+Introduction to Computing
+Horner scheme
+#include <stdio.h>
+double p(double x, int n, double a[ ]){
+if (n == 0) return a[0];
+else return p(x, n-1, a)*x + a[n];
+}
+void main(){
+double a[]= {1e300, 0, 0, 0, 0, 0, 0, 0, 0};
+printf("%g\n", p(1e-50, 8, a));
+return;
+}
+1e-100
+p(10-50,0) = 10300
+p(10-50,1) = 10250
+p(10-50,2) = 10200
+p(10-50,3) = 10150
+p(10-50,4) = 10100
+p(10-50,5) = 1050
+p(10-50,6) = 100
+p(10-50,7) = 10-50
+p(10-50,8) = 10-100
+Horner scheme is numerically stable.
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+p(10-50,8) = 10-100
+p(x,8) =  10300 x8
+Text processing (24) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+
+=== PAGE 5 ===
+Text processing
+5
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (25) 
+Introduction to Computing
+Square root
+g(a) = √a
+f(x) = x2 – a = 0
+Transformation to finding zeroes of f(x)
+Geom. interpretation of derivative:
+f’(xk) = f(xk) / (xk – xk+1)
+where f’(x) = 2x. After rewriting:
+xk+1 = ½ (xk + a/xk)
+Newton method:
+xk
+xk+1
+0
+f(xk)
+Text processing (26) 
+Introduction to Computing
+Iterative algorithm
+Hero’s algorithm of computing
+a square root of a
+a    if a >= 1
+x1
+=
+1    if a < 1
+xk+1 = ½ (xk + a/xk)
+Hero of Alexandria
+From a German translation of Pneumatica, 1688 r.
+http://pl.wikipedia.org/wiki/Heron_z_Aleksandrii
+Text processing (27) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+Text processing (28) 
+Introduction to Computing
+Maclaurin series
+• (ex)’ = ex 
+• e0 = 1
+ex x0/0!  + x1/1!  + x2/2! + x3/3! + ..
+=    1    + x / 1!  + x2/2! + x3/3! + ..
+~
+N
+f(x) = ex
+ex ≈ Σ xk / k!
+k=0
+N
+Colin Maclaurin (1698 – 1746)
+Text processing (29) 
+Introduction to Computing
+ex
+ex = 1 + x/1! + x2/2! + x3/3! + x4/4! + ...
+e(1) = 2,71..
+e(0) = 1
+T= num
+den
+x
+1!
+x2
+2!
+x3
+3!
+1
+1
+*x
+*x
+*x
+*1
+*2
+*3
+Text processing (30) 
+Introduction to Computing
+ex
+#include <stdio.h>
+#define N 7
+double e(double x){
+double Sum=0, T;
+double num= 1.0;
+double den=1.0;
+int i;
+for (i=1; i<=N; i++){
+T= num/den;
+Sum+= T;
+num*= x;
+den*= i;
+}
+return Sum;}
+int main (){
+printf("%g \n", e(1));}
+2.71806
+x
+1!
+x2
+2!
+x3
+3!
+1
+1
+*x
+*x
+*x
+*1
+*2
+*3
+C
+
+=== PAGE 6 ===
+Text processing
+6
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (31) 
+Introduction to Computing
+Maclaurin series
+• (cos x)(0) = cos x
+• (cos x)’ = – sin x 
+• (cos x)’’ = – cos x 
+• (cos x)(3) = sin x 
+• (cos x)(4) = cos x 
+• . . .
+~
+N
+f(x) = cos x
+Colin Maclaurin (1698 – 1746)
+Text processing (32) 
+Introduction to Computing
+Quiz
+Text processing (33) 
+Introduction to Computing
+Quiz
+1. Oto program napisany w 
+języku Python:
+x=int(input())
+print(x - 200e-2 - 0.2e2)
+Po jego wykonaniu 
+otrzymano poniższy wynik:
+0.0
+Jaką liczbę podano na 
+wejściu?
+2. Dany jest następujący program:
+#include <stdio.h>
+int main(){
+union Real {
+float x;
+unsigned char y[4];
+};
+union Real z;
+int K;            
+scanf("%d", &K);  
+z.x= 1.0/K;       
+printf("%x,%x,%x,%x\n",
+z.y[0],z.y[1],z.y[2],z.y[3]);
+}
+Po jego uruchomieniu otrzymano 
+następujący wynik:
+0,0,0,3e
+Jaką liczbę podano na wejściu?
+Text processing 
+Jerzy Nawrocki
+Faculty of Computing & Telecom.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+Introduction to Computing
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+Text processing (35) 
+Introduction to Computing
+A riddle
+22*3 = 2+3
+?
+Text processing (36) 
+Introduction to Computing
+Introduction
+We have already discussed:
+• integer numbers,
+• real numbers.
+It’s time for:
+• text.
+
+=== PAGE 7 ===
+Text processing
+7
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (37) 
+Introduction to Computing
+Aim of the lecture
+To present: 
+• fundamentals of text processing,
+• regular expression,
+Text processing (38) 
+Introduction to Computing
+Agenda
+• Individual characters
+• Strings of characters
+• Regular expressions
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+Text processing (39) 
+Introduction to Computing
+Agenda
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+• Individual characters
+• Strings of characters
+• Regular expressions
+Text processing (40) 
+Introduction to Computing
+Text = Sequence of characters
+C
+Text processing (41) 
+Introduction to Computing
+Text
+Repetitio est mater studiorum
+Repetition is the mother of learning
+Text processing (42) 
+Introduction to Computing
+Text and characters
+Character
+Text =
+a sequence of characters
+C
+Text = 
+array of characters
+Character =
+a text of size 1
+'A'
+"A"
+- single  char
+- text
+print('A')
+print("A")
+- text
+- text
+'Python is OK')- text
+"C is OK") - text
+~ list
+
+=== PAGE 8 ===
+Text processing
+8
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (43) 
+Introduction to Computing
+Single characters
+#include <stdio.h>
+int main(void) {
+char c1;
+c1= 'A';
+printf("%c\n", c1);
+return 0; }
+A
+c1= 'A'
+print(c1)
+C
+Variable 
+declaration
+Text processing (44) 
+Introduction to Computing
+Single characters
+#include <stdio.h>
+int main(void) {
+char c1;
+c1= 'A';
+printf("%c\n", c1);
+return 0; }
+A
+c1= 'A'
+print(c1)
+C
+Assignment of a 
+constant value
+Text processing (45) 
+Introduction to Computing
+Single characters
+#include <stdio.h>
+int main(void) {
+char c1;
+c1= 'A';
+printf("%c\n", c1);
+return 0; }
+A
+C
+#include <stdio.h>
+int main(void) {
+char c1= 'A’;
+printf("%c\n", c1);
+return 0; }
+C
+Text processing (46) 
+Introduction to Computing
+Single characters
+#include <stdio.h>
+int main(void) {
+char c1;
+c1= 'A';
+printf("%c\n", c1);
+return 0; }
+A
+c1= 'A'
+print(c1)
+C
+Format 
+specifier
+Text processing (47) 
+Introduction to Computing
+Single characters
+#include <stdio.h>
+int main(void) {
+char c1;
+scanf("%c", &c1);
+printf("%c\n", c1);
+return 0; }
+H
+c1= input()
+print(c1[0])
+C
+Hello world!
+Text processing (48) 
+Introduction to Computing
+ASCII: American Standard Code for Information Interchange
+
+=== PAGE 9 ===
+Text processing
+9
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (49) 
+Introduction to Computing
+Text and characters
+Character
+Text =
+a sequence of characters
+C
+Text = 
+array of characters
+Character =
+a text of size 1
+~ list
+Unicode (UTF-8)
+ASCII
+Text processing (50) 
+Introduction to Computing
+Type conversion
+Explicit:
+•
+Special function
+•
+Type casting
+Implicit
+A value of one type  →Corresponding value of another type
+Text processing (51) 
+Introduction to Computing
+Type conversion
+Explicit:
+•
+Special function
+•
+Type casting
+Implicit
+A value of one type  →Corresponding value of another type
+X = int(input())
+print(X + 1)
+Text
+Integer
+Text processing (52) 
+Introduction to Computing
+Type conversion
+Explicit:
+•
+Special function
+•
+Type casting
+Implicit
+A value of one type  →Corresponding value of another type
+C
+int
+t;
+char last;
+last= (char)t;
+New type
+Text processing (53) 
+Introduction to Computing
+Type conversion
+Explicit:
+•
+Special function
+•
+Type casting
+Implicit: type coercion
+A value of one type  →Corresponding value of another type
+C
+int  t;
+char last;
+last= t;
+New type
+is inferred
+Text processing (54) 
+Introduction to Computing
+Other input-output subroutines
+int getchar(void)
+Reads one character from the standard input.
+Returns EOF is the input is empty.
+int putchar(int)
+Writes one character to the standard output.
+Returns the written character or EOF in case of error.
+C
+
+=== PAGE 10 ===
+Text processing
+10
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (55) 
+Introduction to Computing
+Quiz: What will the result be?
+C
+#include <stdio.h>
+int main(){
+int
+t;
+char last; 
+while ((t = getchar()) != EOF)
+last= (char)t;
+putchar(last);
+putchar('\n'); }
+Begin with the end in mind 
+(-) Stephen Covey
+y
+Text processing (56) 
+Introduction to Computing
+Type coercion (automatic conversion)
+C
+#include <stdio.h>
+int main(){
+int
+t;
+char last; 
+while ((t = getchar()) != EOF)
+last= t;
+putchar(last);
+putchar('\n'); }
+Begin with the end in mind 
+(-) Stephen Covey
+y
+Type coercion
+Text processing (57) 
+Introduction to Computing
+What will the result be?
+import sys
+for line in sys.stdin:
+for ch in line:
+last= ch
+print(last)
+Begin with the end in mind 
+(-) Stephen Covey
+y
+Text processing (58) 
+Introduction to Computing
+ord() and chr()
+code == ord(character)
+character == chr(code)
+Integer
+Character
+Integer
+Character
+Text processing (59) 
+Introduction to Computing
+ASCII: American Standard Code for Information Interchange
+Text processing (60) 
+Introduction to Computing
+Quiz: What will the result be?
+x= 'A'
+p= ord(x)
+print(p)
+x= chr(p)
+print(x)
+#include <stdio.h>
+int main(){
+char x= 'A';
+int  p= x;
+printf("%d\n", p);
+x= p;
+printf("%c\n", x); }
+C
+65
+A
+65
+A
+
+=== PAGE 11 ===
+Text processing
+11
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (61) 
+Introduction to Computing
+ASCII: American Standard Code for Information Interchange
+Text processing (62) 
+Introduction to Computing
+ASCII: American Standard Code for Information Interchange
+Text processing (63) 
+Introduction to Computing
+Quiz: What will the result be?
+import sys
+for line in sys.stdin:
+for x in line:
+if 'A' <= x and x <= 'Z':
+ch= ord(x) + ord('a') - ord('A')
+print(chr(ch), end='')
+else:
+print(x, end='')
+Ali Baba and the Forty Thieves
+Text processing (64) 
+Introduction to Computing
+Quiz: What will the result be?
+import sys
+for line in sys.stdin:
+for x in line:
+x= 'B'
+ch= ord(x) + ord('a') - ord('A')
+print(chr(ch), end='')
+else:
+print(x, end='')
+32
+Text processing (65) 
+Introduction to Computing
+Quiz: What will the result be?
+Ali Baba and the Forty Thieves
+ali baba and the forty thieves
+import sys
+for line in sys.stdin:
+for x in line:
+if 'A' <= x and x <= 'Z':
+ch= ord(x) + ord('a') - ord('A')
+print(chr(ch), end='')
+else:
+print(x, end='')
+Text processing (66) 
+Introduction to Computing
+Quiz: What will the result be?
+Ali Baba and the Forty Thieves
+ali baba and the forty thieves
+#include <stdio.h>
+int main(){
+char x, ch;
+while (scanf("%c", &x) != EOF){
+if ('A' <= x && x <= 'Z'){
+ch= x + ('a' - 'A');
+printf("%c", ch);}
+else
+printf("%c", x);
+}
+}
+C
+
+=== PAGE 12 ===
+Text processing
+12
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (67) 
+Introduction to Computing
+Agenda
+• Individual characters
+• Strings of characters
+• Regular expressions
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+Text processing (68) 
+Introduction to Computing
+String of characters
+I like PUT
+I
+l
+i
+k
+e
+P
+U
+T
+\0
+char Text[]="I like PUT";
+0       1        2       3       4       5       6        7       8       9       10 
+C
+I
+l
+i
+k
+e
+P
+U
+T
+Text= "I like PUT"
+0       1        2       3       4       5       6        7       8       9  
+10
+End marker
+length
+Text processing (69) 
+Introduction to Computing
+Numerical representation
+I like PUT
+73
+32
+108 105 107 101 32
+80
+85
+84
+0
+0       1        2       3       4       5       6        7       8       9     10 
+73
+32
+108 105 107 101 32
+80
+85
+84
+0       1        2       3       4       5       6        7       8       9 
+10
+Text processing (70) 
+Introduction to Computing
+Reading / writing a text
+char Text[]="I like PUT";
+scanf("%s", Text);
+printf("%s", Text);
+C
+Text processing (71) 
+Introduction to Computing
+Simple text processing
+#include <stdio.h>
+int main(void) {
+char msg[100];
+scanf("%s", msg);
+printf("%s\n", msg);
+return 0; }
+Hello world!
+Hello world!
+msg= input()
+print(msg)
+Hello
+C
+Text processing (72) 
+Introduction to Computing
+Simple text processing
+#include <stdio.h>
+int main(void) {
+char msg[100];
+fgets(msg, 100, stdin);
+printf("%s\n", msg);
+return 0; }
+Hello world!
+Hello world!
+msg= input()
+print(msg)
+C
+
+=== PAGE 13 ===
+Text processing
+13
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (73) 
+Introduction to Computing
+Length of text
+2
+Text= "Go"
+print(len(Text))
+Text processing (74) 
+Introduction to Computing
+Other useful functions from string.h
+int strlen(const char *src)
+/* length of string pointed to by src */
+C
+Text processing (75) 
+Introduction to Computing
+Quiz
+#include <stdio.h>
+#include <string.h>
+int main(){
+char Text[]="Go";
+printf("%d\n", strlen(Text));
+printf("%d\n", sizeof Text);
+}
+2
+3
+C
+Text processing (76) 
+Introduction to Computing
+What will the result be?
+Warsaw
+OK
+Expected= "Warsaw"
+Provided= input()
+if Expected == Provided:
+print("OK")
+else:
+print("Wrong!")
+Text processing (77) 
+Introduction to Computing
+What will the result be?
+Warsaw
+#include <stdio.h>
+int main(){
+char Expected[]= "Warsaw";
+char Provided[100];
+scanf("%s", Provided);
+if (Expected == Provided)
+printf("OK\n");
+else printf("Wrong!\n");}
+C
+Expected= "Warsaw"
+Provided= input()
+if Expected == Provided:
+print("OK")
+else:
+print("Wrong!")
+Text processing (78) 
+Introduction to Computing
+What
+?
+???
+
+=== PAGE 14 ===
+Text processing
+14
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (79) 
+Introduction to Computing
+What will the result be?
+Warsaw
+#include <stdio.h>
+int main(){
+char Expected[]= "Warsaw";
+char Provided[100];
+scanf("%s", &Provided);
+if (Expected == Provided)
+printf("OK\n");
+else printf("Wrong!\n");}
+C
+Expected= "Warsaw"
+Provided= input()
+if Expected == Provided:
+print("OK")
+else:
+print("Wrong!")
+Text processing (80) 
+Introduction to Computing
+#include <string.h>
+#include <stdio.h>
+int main(){
+char Expected[]= "Warsaw";
+char Provided[100];
+scanf("%s", &Provided);
+if (!strcmp(Expected, Provided))
+printf("OK\n");
+else printf("Wrong!\n");
+return 0; }
+Warsaw
+What will the result be?
+OK
+C
+Text processing (81) 
+Introduction to Computing
+Agenda
+• Individual characters
+• Strings of characters
+• Regular expressions
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+Text processing (82) 
+Introduction to Computing
+Stephen Kleene
+http://www.math.wisc.edu/~gpslogic/
+1909-01-05, Connecticut, USA
+1934: Ph.D., Princeton Univ., 
+(Alonzo Church)
+1935: Univ. of Wisconsin-Madison 
+(USA)
+1939-40: Inst. for Advanced Study, 
+Princeton – recursion 
+theory 
+1990: National Medal of Sci.
+1994-01-25, Madison
+Text processing (83) 
+Introduction to Computing
+Regular expressions
+Arithmetic expressions
+Value: Text → Number
+Value(2∙3 + 3) = 9
+Regular expressions
+Value: Text → SetOfCharacterStrings
+Value(/Ala | Ola/) = {"Ala", "Ola"}
+Text processing (84) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+Is a string built according to the 
+pattern we have in mind? 
+
+=== PAGE 15 ===
+Text processing
+15
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (85) 
+Introduction to Computing
+Regular expressions in Python
+Check
+import re
+res= re.search(regEx, text)
+Text processing (86) 
+Introduction to Computing
+A limerick
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+http://www.freewebs.com/limericks/
+by Terry Walsh
+Text processing (87) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("n", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+Than 3 point 1 4 1 5 9
+Text processing (88) 
+Introduction to Computing
+Regular expressions in C
+Compile
+er= regcomp(&regRep, regEx, cFlags)
+Execute
+#include <regex.h>
+regex_t regRep;
+char regEx[], t[];
+int er;
+er= regexec(&regRep, t, 0, NULL, eFlag)
+regfree(&regRep)
+C
+Text processing (89) 
+Introduction to Computing
+#include <stdio.h>
+#include <stdlib.h>
+#include <regex.h>
+#define maxSize 100
+int main(){
+regex_t regRep;
+char *regEx= "n"; /* <-- Regular expression */
+char *txtPtr;
+size_t lineSize= maxSize-1; 
+int er;
+txtPtr= (char *)malloc(maxSize);
+er= regcomp(&regRep, regEx, REG_EXTENDED | REG_NEWLINE);
+if (er != 0){
+printf("Error in regular expression\n");
+return 0; }
+while (getline(&txtPtr, &lineSize, stdin) > 0){
+er= regexec(&regRep, txtPtr, 0, NULL, 0);
+if (er == 0){
+printf("%s", txtPtr); /* <-- Action */
+}
+}
+regfree(&regRep);
+return 0; }
+C
+Text processing (90) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("ne", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+
+=== PAGE 16 ===
+Text processing
+16
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (91) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("new|9", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+A new value of Pi to assign. 
+Than 3 point 1 4 1 5 9
+Text processing (92) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+r+ = r | rr | rrr | rrrr | …
+Text processing (93) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("s+", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+For it's simpler, you see, 
+Text processing (94) 
+Introduction to Computing
+Combination of operators
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("as+", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+A new value of Pi to assign. 
+Text processing (95) 
+Introduction to Computing
+Combination of operators
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("(a| )s+", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+A new value of Pi to assign. 
+For it's simpler, you see, 
+Text processing (96) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+r+ = r | rr | rrr | rrrr | …
+r* = | r | rr | rrr | rrrr | …
+x = x
+x = x
+= empty string
+x + 0 = x
+0 + x = x
+
+=== PAGE 17 ===
+Text processing
+17
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (97) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+r+ = r | rr | rrr | rrrr | …
+r* = | r | rr | rrr | rrrr | …
+r+ = rr*
+= empty string
+rr* = r( | r | rr | rrr | rrrr | …)
+= r| rr | rrr | rrrr | … 
+=  r  | rr | rrr | rrrr | … = r+
+Text processing (98) 
+Introduction to Computing
+Regular expressions
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+r+ = r | rr | rrr | rrrr | …
+r* = | r | rr | rrr | rrrr | …
+r+ = rr*
+= empty string
+r+ = r*r
+qr* = q | qr+
+Text processing (99) 
+Introduction to Computing
+Combination of operators
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("as+", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+A new value of Pi to assign. 
+Text processing (100) 
+Introduction to Computing
+Combination of operators
+Individual symbols 
+(characters)
+Concatenation (r1∙r2)
+Alternative (r1|r2)
+Kleene star (r*)
+Kleene plus (r+)
+( , )
+import sys
+import re
+for line in sys.stdin:
+if re.search("as*", line):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+Than 3 point 1 4 1 5 9
+Text processing (101) 
+Introduction to Computing
+The split function
+import sys
+import re
+for line in sys.stdin:
+x= line.split()
+print(x[1])
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+a
+new
+would
+it's
+3
+Text processing (102) 
+Introduction to Computing
+Scope expressions
+import sys
+import re
+for line in sys.stdin:
+x= line.split()
+if re.search("^I$", x[0]):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I
+would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+I
+would fix it at 3, 
+^r$ exact match
+^r   starts with r
+r$  end with r
+r    anywhere r
+
+=== PAGE 18 ===
+Text processing
+18
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (103) 
+Introduction to Computing
+Scope expressions
+^r$ exact match
+^r
+starts with r
+r$  end with r
+r    anywhere r
+import sys
+import re
+for line in sys.stdin:
+x= line.split()
+if re.search("^I", x[0]):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I
+would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+It’s a favourite project of mine, 
+I  would fix it at 3, 
+Text processing (104) 
+Introduction to Computing
+Scope expressions
+^r$ exact match
+^r   starts with r
+r$ end with r
+r    anywhere r
+import sys
+import re
+for line in sys.stdin:
+x= line.split()
+if re.search("e$", x[2]):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+Text processing (105) 
+Introduction to Computing
+Scope expressions
+import sys
+import re
+for line in sys.stdin:
+x= line.split()
+if re.search("e", x[2]):
+print(line, end='')
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+I  would fix it at 3, 
+For it's simpler, you see, 
+Than 3 point 1 4 1 5 9
+It’s a favourite project of mine, 
+A new value of Pi to assign. 
+For it's simpler, you see,
+^r$ exact match
+^r   starts with r
+r$  end with r
+r
+anywhere r
+Text processing (106) 
+Introduction to Computing
+Other useful expressions
+[ set of characters ]
+[0123456789]+
+[0-9]+
+a natural number
+.
+^.$
+just one character
+Text processing (107) 
+Introduction to Computing
+Complement of a set of characters
+[^ ... ]
+Text processing (108) 
+Introduction to Computing
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+Summary
+
+=== PAGE 19 ===
+Text processing
+19
+© Jerzy Nawrocki, Introduction to Computing
+Text processing (109) 
+Introduction to Computing
+Agenda
+• Individual characters
+• Strings of characters
+• Regular expressions
+https://ultimatehistoryproject.com/the-medieval-scribe.html
+Text processing (110) 
+Introduction to Computing
+A riddle
+Does 22*3 equal  2+3 ?
+r+ = rr*
+2+ = 22*

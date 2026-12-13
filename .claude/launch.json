@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "notatki-wdi",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "E:/BigProjects/learning-wdi"],
+      "port": 8766
+    }
+  ]
+}

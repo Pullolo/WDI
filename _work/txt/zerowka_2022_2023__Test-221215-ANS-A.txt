@@ -1,0 +1,83 @@
+=== PAGE 1 ===
+Ocena zadań: |_____|_____|_____|_____|_____| |______|                    Wprowadzenie do informatyki – Test – 2022-12-15-A 
+- 1 - 
+ 
+Imię i nazwisko: ………………………………..………… Indeks: ……………….. Grupa: …….. 
+Zad. 1. Uzupełnij tablicę prawdy dla podanego układu: 
+ 
+Zad. 2. Początkowo AX= 21, BX=28 (dziesiętnie). Jaki będzie 
+wynik działania poniższej sekwencji instrukcji asemblera? 
+whi: cmp ax, bx 
+     je  fin 
+     jle els 
+     sub ax, bx ; mov ax, 5 
+     call od 
+     mov ax, 2  
+     mov bx, 2  
+     jmp whi 
+els: sub bx, ax ; mov bx, 5 
+ od: call whi 
+     mov ax, 3 
+     mov bx, 3 
+     jmp whi 
+fin: printReg ax 
+     printReg bx 
+     return0 
+Odp.:  ax = 0007 
+            bx = 0007 
+Zad. 3. Jaki będzie wynik działania poniższego programu? 
+def f(x, d, a): 
+    if d <= x: 
+       c= 0 
+       while x % d == 0: 
+             c+= 1 
+             x //= d 
+       a(c, end="  ") 
+       f(x, d+1, a) 
+f(120, 2, print) 
+Odp.:  3  1  0  1 
+ 
+ 
+ 
+ 
+ 
+Zad. 4. Dany jest następujący program w języku AWK: 
+/[a-z]+\([^+]+[+]/ {tag= 1;} 
+tag == 0           {tag= 0;} 
+tag == 1           {print $0; 
+                    tag= 0;} 
+Jaki będzie wynik, gdy na wejściu będzie program z zad. 3? 
+Odp.: 
+       f(x, d+1, a) 
+Zad 5. Jaki będzie wynik działania poniższego programu 
+napisanego w języku C?: 
+#include <stdio.h> 
+int mem[]={-1, -1, 
+         2, 3, 4, 
+         3, 4, 5, 6, 
+         -4, 0, 0, 0, 0}; 
+int f(int s){ 
+    int adr= 0, r; 
+    while (adr < sizeof mem){ 
+          r= mem[adr]; 
+          if (r < 0) 
+               r= -r; 
+          else if (r >= s) 
+               return adr; 
+          adr+= r + 1; } 
+    return -1; } 
+int main(){ 
+    printf("%d\n", f(3));} 
+Odp.: 5 
+ 
+Zad. 6. (trudniejsze) Jaki byłby wynik działania programu, 
+który powstałby z programu podanego w zad. 3 po 
+przetworzeniu go poniższym programem w AWK? 
+/[a-z]+\([^+]+[+]/ {tag= 1;} 
+tag == 0 
+tag == 1           {tag= 0;} 
+Odp.:  3 
+0 
+0 
+0 
+1 

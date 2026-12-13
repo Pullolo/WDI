@@ -1,0 +1,2478 @@
+=== PAGE 1 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+1
+Introduction to Computing
+Jerzy Nawrocki
+jerzy.nawrocki@put.poznan.pl
+Faculty of Computing & Telecom.
+Poznan University of Technology
+https://pl.pinterest.com/pin/538532067932610641/
+Odessa, Ukraine
+(2) 
+Podstawy Programowania - Python
+Jan Badura
+Link do kursu: 
+https://ekursy.put.poznan.pl/course/view.php?id=19610
+Klucz = „python2026”
+Introduction to Computing
+https://pl.pinterest.com/pin/538532067932610641/
+Odessa, Ukraine
+The lectures start at 15:15 (not 15:10)
+(4) 
+Staff
+Lectures:
+Prof. dr hab. inż. Jerzy Nawrocki
+• jerzy.nawrocki@put.poznan.pl  
+• Consultations: Thursday, 11:45 - 13:15, room CW-109
+• Phone (Office): 61 665 2980
+Laboratory:
+Dr hab. inż. Maciej Antczak, prof. PP
+• maciej.antczak@put.poznan.pl  
+Laboratory:
+Dr inż. Jarosław Synak
+• jaroslaw.synak@put.poznan.pl  
+(5) 
+Aim of the course
+https://www.vecteezy.com
+The aim is to help the students acquire
+• programming skills, at least at the extended matura
+exam level
+(6) 
+Internet / Cloud
+Data
+Processor
+Programming 
+language
+Algorithms
+A model of computer systems
+Processor
+Programming 
+language
+Algorithms
+Data
+
+=== PAGE 2 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+2
+(7) 
+Extended matura exam 
+level
+(8) 
+Aim of the course
+https://www.vecteezy.com
+The aim is to help the students acquire 
+• programming skills, at least at the extended matura 
+exam level
+C/C++ and Python
+(9) 
+Popularity of programming languages: TIOBE index
+(10) 
+A simplified history of programming languages
+Binary 
+code
+1957
+1945
+Assembly 
+language
+1947
+John W. Backus
+(1924 – 2007)
+IBM, USA
+Turing Award 1977
+https://betanews.com/2007/03/20/john-w-backus-1924-2007/
+(11) 
+A simplified history of programming languages
+Binary 
+code
+1957
+1945
+Assembly 
+language
+1972
+1947
+Dennis M. Ritchie 
+(1941 – 2011)
+Bell Laboratories, USA
+Turing Award 1983
+(12) 
+A simplified history of programming languages
+Binary 
+code
+1957
+1945
+Assembly 
+language
+1972
+1985
+1947
+Bjarne Stroustrup
+(born in 1950)
+Bell Laboratories, USA
+The Computer Pioneer Award, 2018
+
+=== PAGE 3 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+3
+(13) 
+A simplified history of programming languages
+Binary 
+code
+1957
+1945
+Assembly 
+language
+1972
+1985
+1995
+1947
+Guido van Rossum 
+(born in 1956)
+CWI, Amsterdam, the Netherlands
+ACM Distinguished Engineer, 2006
+(14) 
+Why not a single programming language?
+https://www.instanthedge.com/maze-gardens/
+Hedge Maze
+(15) 
+Why not a single programming language?
+https://fixthephoto.com/birds-eye-view-photography.html
+Having a global perspective 
+creates a deeper understanding.
+Longleat Hedge Maze, England
+(16) 
+Aim of the course
+https://www.vecteezy.com
+The aim is to help the students acquire 
+• programming skills, at least at the extended matura exam 
+level;
+• understand how programming constructs are implemented
+NASM
+C/C++ and Python
+SQL
+HTML, JavaScript
+(17) 
+Assembly language NASM
+(18) 
+Aim of the course
+https://www.vecteezy.com
+The aim is to help the students acquire 
+• programming skills, at least at the extended matura 
+exam level;
+• understand how programming constructs are 
+implemented;
+• familiarize themselves with the most important 
+computing concepts
+C/C++ and Python
+SQL
+HTML, JavaScript
+
+=== PAGE 4 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+4
+(19) 
+The computing concepts 
+that are not taught 
+in high school
+(20) 
+Aim of the course
+https://www.vecteezy.com
+The aim is to help the students acquire 
+• programming skills, at least at the extended matura 
+exam level;
+• understand how programming constructs are 
+implemented;
+• familiarize themselves with the most important 
+computing concepts
+Programming 
+paradigm
+(21) 
+a distinct set of 
+concepts or 
+thought patterns [..]
+https://en.wikipedia.org/wiki/Programming_paradigm
+Paradigm
+(22) 
+Programming paradigm
+a distinct set of 
+programming concepts or 
+thought patterns [..]
+https://en.wikipedia.org/wiki/Programming_paradigm
+(23) 
+Programming paradigms
+• Imperative programming
+• Object-oriented programming
+• Functional programming
+• Rule-based programming
+• Event-driven programming
+• Declarative programming
+• . . . 
+Imperative programming
+Jerzy Nawrocki
+jerzy.nawrocki@put.poznan.pl
+Faculty of Computing & Telecom.
+Poznan University of Technology
+Introduction to Computing
+
+=== PAGE 5 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+5
+Imperative programming
+latin imperare
+to command
+Octavian Augustus
+63 BC – 14 AD
+The first emperor of the Roman Empire
+(26) 
+Computer
+User
+Programmer
+Commander
+Subject
+Instruction
+Instruction
+Instruction
+. . .
+Program
+Each instruction tells 
+precisely what to do.
+(27) 
+Compilers vs. interpreters 
+Interpreter
+Results
+Program
+Input 
+data
+Program
+Results
+Compiler
+Input 
+data
+Exec. 
+version
+• Faster execution
+• Lower memory consumption
+• Slower execution
+• Higher memory consumption
+Exec. 
+version 
+https://www.pngegg.com/en/png-byoxw
+(28) 
+Programming environments hide the difference
+Interpreter
+Results
+Program
+Input 
+data
+Program
+Results
+Input 
+data
+https://www.pngegg.com/en/png-byoxw
+Run
+(29) 
+https://www.onlinegdb.com/
+(30) 
+https://www.tutorialspoint.com/codingground.htm
+
+=== PAGE 6 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+6
+(31) 
+https://ideone.com/
+(32) 
+High school curriculum
+https://toppng.com/show_download/137538/
+school-png
+Basic level
+• Is N a prime number?
+• Changing the base of the positional notation
+• Greatest common divisor and least common 
+multiple
+• Fibonacci numbers
+• . . .
+ENG
+(33) 
+Quiz (3 questions, 5’, pairs)
+Hasło do quizu: Wdi
+PL
+(34) 
+Aim of this lecture
+https://www.vecteezy.com
+Help the students to understand the paradigm of 
+imperative programming.
+• Core of Python and C (only integers)
+• Declarative programming – Prolog
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(36) 
+Output-only programs
+Computer
+
+=== PAGE 7 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+7
+(37) 
+Results
+Program
+Input 
+data
+Program
+Results
+Input 
+data
+Run
+Run
+Output-only programs
+(38) 
+Extremely simple program
+#include <stdio.h>
+int main(void){
+printf("I don’t know.\n");
+return 0; }
+I don’t know.
+print("I don’t know.")
+#include <iostream>
+using namespace std;
+int main(void){
+cout << "I don't know.\n";
+return 0; }
+(39) 
+Templates of simple programs
+#include <stdio.h>
+int main(void){
+. . . . . . . . .
+return 0; }
+. . . . . . . . .
+#include <iostream>
+using namespace std;
+int main(void){
+. . . . . . . . .
+return 0; }
+(40) 
+Simple calculations
+#include <stdio.h>
+int main(void){
+printf("%d\n", 1+2*3);
+return 0; }
+7
+print(1+2*3)
+#include <iostream>
+using namespace std;
+int main(void){
+cout << 1+2*3 << "\n";
+return 0; }
+(41) 
+A more fancy version
+#include <stdio.h>
+int main(void){
+printf("1+2*3 = %d\n", 1+2*3);
+return 0; }
+1+2*3 = 7
+print("1+2*3 =", 1+2*3)
+#include <iostream>
+using namespace std;
+int main(void){
+cout << "1+2*3 = " << 1+2*3 << "\n";
+return 0; }
+(42) 
+Algebraic operators (integer numbers)
+C/C++
+Python
+Addition
++
++
+Subtraction
+–
+–
+Multiplication
+*
+*
+Division
+/
+//
+Modulus
+%
+%
+Power
+**
+Decimal digits 0 .. 9 and parenthesis (, )
+
+=== PAGE 8 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+8
+(43) 
+Question
+#include <stdio.h>
+int main(void){
+printf("1+2*3 = %d\n", 1+2*3);
+return 0;
+}
+1+2*3 = 7
+print("1+2*3 =", 1+2*3)
+Why 7, not 9?
+(44) 
+Priority of arithmetic operators
+C/C++
+Python
+Priority
+Addition
++
++
+Low
+Subtraction
+–
+–
+Low
+Multiplication
+*
+*
+Medium
+Division
+/
+//
+Medium
+Modulus
+%
+%
+Medium
+Power
+**
+High
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(46) 
+Variable as a piece of blackboard
+a = 1
+a
+1
+(47) 
+Variables
+#include <stdio.h>
+int main(void){
+int a, b, c;
+a = 3;
+b = 4;
+c = a + b;
+printf("%d\n", c);
+return 0; }
+7
+a = 3
+b = 4
+c = a + b
+print(c)
+(48) 
+Variables
+7
+a = 3
+b = 4
+c = a + b
+print(c)
+#include <stdio.h>
+int main(void){
+int a, b, c;
+a = 3;
+b = 4;
+c = a + b;
+printf("%d\n", c);
+return 0; }
+Type
+
+=== PAGE 9 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+9
+(49) 
+Farm
+Olimpiada 
+Informatyczna 
+Juniorów
+2021/22
+H =  Total number of heads
+L =  Total number of legs
+How many geese and how many cows?
+H =  g +   c
+L =  2g + 4c
+g =  2H – L/2
+c =  L/2 – H
+(50) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+H= 4;
+L= 10;
+g= 2*H - L/2;
+c= L/2 - H;
+printf("Geese: %d\n", g);
+printf("Cows:  %d\n", c);
+return 0; }
+H= 4
+L= 10
+g= 2*H - L//2
+c= L//2 - H
+print("Geese: ", g)
+print("Cows:  ", c)
+Farm
+g =  2H – L/2
+c =  L/2 – H
+(51) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+H= 4;
+L= 10;
+g= 2*H - L/2;
+c= L/2 - H;
+printf("Geese: %d\n", g);
+printf("Cows:  %d\n", c);
+return 0; }
+H= 4
+L= 10
+g= 2*H - L//2
+c= L//2 - H 
+print("Geese: ", g)
+print("Cows:  ", c)
+Farm
+g  =  2H – L/2
+c  =  L/2 – H 
+(52) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+H= 4;
+L= 10; 
+g= 2*H - L/2;
+c= L/2 - H;
+printf("%d geese\n", g);
+printf("%d cows \n", c);
+return 0; }
+H= 4
+L= 10
+g= 2*H - L//2
+c= L//2 - H 
+print(g, "geese")
+print(c, "cows ")c)
+Farm
+g  =  2H – L/2
+c  =  L/2 – H 
+3 geese
+1 cows
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(54) 
+Pipeline architecture
+Results
+Program
+1
+Results
+Program
+2
+Results
+Results
+Program
+n
+. . .
+
+=== PAGE 10 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+10
+(55) 
+Compilers vs. interpreters 
+Interpreter
+Results
+Program
+Input 
+data
+Program
+Results
+Compiler
+Input 
+data
+Exec. 
+version
+Exec. 
+version 
+(56) 
+Input data
+Computer
+(57) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+H= 4;
+L= 10; 
+g= 2*H - L/2;
+c= L/2 - H;
+printf("%d geese\n", g);
+printf("%d cows \n", c);    
+return 0; }
+H= 4
+L= 10
+g= 2*H - L//2
+c= L//2 - H 
+print(g, "geese")
+print(c, "cows ")c)
+Farm
+g  =  2H – L/2
+c  =  L/2 – H 
+(58) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+scanf("%d", &H);
+scanf("%d", &L);
+g= 2*H - L/2;
+c= L/2 - H;
+printf("%d geese\n", g);
+printf("%d cows \n", c);
+return 0; }
+H= int(input())
+L= int(input())
+g= 2*H - L//2
+c= L//2 - H 
+print(g, "geese")
+print(c, "cows ")
+Farm
+4
+10
+3 geese
+1 cows
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(60) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+scanf("%d", &H);
+scanf("%d", &L);
+g= 2*H - L/2;
+c= L/2 - H;
+printf("%d geese\n", g);
+printf("%d cows \n", c);
+return 0; }
+H= int(input())
+L= int(input())
+g= 2*H - L//2
+c= L//2 - H 
+print(g, "geese")
+print(c, "cows ")
+Farm
+4
+10
+3 geese
+1 cows
+
+=== PAGE 11 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+11
+(61) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+scanf("%d", &H);
+scanf("%d", &L);
+g= 2*H - L/2;
+c= L/2 - H;
+if (g == 1)
+printf("1 goose\n");
+else
+printf("%d geese\n", g);
+if (c == 1)
+printf("1 cow\n");
+else
+printf("%d cows \n", c);
+return 0; }
+H= int(input())
+L= int(input())
+g= 2*H - L//2
+c= L//2 - H 
+if g == 1:
+print("1 goose")
+else:
+print(g, "geese")
+if c == 1:
+print("1 cow")
+else:
+print(c, "cows ")
+4
+10
+3 geese
+1 cow
+(62) 
+if ( condition ) {
+instruction_1
+}
+else {
+instruction_2
+}
+if condition :
+instruction_1
+else:
+instruction_2
+<, >, <=, >=, ==, !=
+<,  >,  <=,  >=,  ==,  !=
+Conditional statement
+Indentation!
+(63) 
+if ( condition ) {
+instruction
+}
+if condition :
+instruction
+<, >, <=, >=, ==, !=
+<,  >,  <=,  >=,  ==,  !=
+Conditional statement
+Indentation!
+(64) 
+#include <stdio.h>
+int main(void){
+int H, L, g, c;
+scanf("%d", &H);
+scanf("%d", &L);
+if (H < 0){
+printf("Error: H <0 \n");
+return 0;}
+if (L < 0){
+printf("Error: L <0 \n");
+return 0;}
+g= 2*H - L/2;
+c= L/2 - H;
+printf("%d geese\n", g);
+printf("%d cows \n", c);
+return 0; }
+H= int(input())
+L= int(input())
+if H < 0:
+print("Error: H < 0")
+quit()
+if L < 0:
+print("Error: L < 0")
+quit()
+g= 2*H - L//2
+c= L//2 - H 
+print(g, "geese")
+print(c, "cows ")
+-4
+10
+Error: H <0
+(65) 
+c1
+c2
+false
+false
+false
+true
+true
+false
+true
+true
+c1 && c2
+c1 || c2
+! c2
+c1 and c2
+c1 or
+c2
+not c2
+Compound conditions
+c1 && c2
+false
+false
+false
+true
+(66) 
+c1
+c2
+false
+false
+false
+true
+true
+false
+true
+true
+c1 && c2
+c1 || c2
+! c2
+c1 and c2
+c1 or
+c2
+not c2
+Compound conditions
+c1 || c2
+false
+true
+true
+true
+
+=== PAGE 12 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+12
+(67) 
+c2
+false
+true
+c1 && c2
+c1 || c2
+! c2
+c1 and c2
+c1 or
+c2
+not c2
+Compound conditions
+! c2
+true
+false
+(68) 
+a = int(input())
+b = int(input())
+c = int(input())
+if a==b and b==c :
+print("Equilateral")
+else:
+print("Not equilateral")
+#include <stdio.h>
+int main(void){
+int a, b, c;
+scanf("%d", &a);
+scanf("%d", &b);
+scanf("%d", &c);
+if (a==b && b==c){
+printf("Equilateral\n");}
+else {
+printf("Not equilateral\n");}
+return 0; }
+a
+b
+c
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(70) 
+Single Assignment Statement
+#include <stdio.h>
+int main(void){
+int a, b, c;
+a = 3;
+b = 4;
+c = a + b;
+printf("%d\n", c);
+return 0; }
+7
+a = 3
+b = 4
+c = a + b
+print(c)
+(71) 
+#include <stdio.h>
+int main(void){
+int x;
+scanf("%d", &x);
+if ( x < 0 ) 
+x = – x ;
+printf("%d\n", x);
+return 0; }
+x = int(input())
+if
+x < 0:
+x = - x
+print(x)
+-3
+3
+Absolute value
+(72) 
+How does assignment work?
+NameOfVariable = expression
+1
+2
+x = -x
+x
+
+=== PAGE 13 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+13
+(73) 
+#include <stdio.h>
+int main(void){
+int a;
+a = 3;
+a = a + 4;
+printf("%d\n", a);
+return 0;}
+7
+a = 3
+a = a + 4
+print(a)
+(74) 
+Useful shortcuts
+C/C++
+Python
+Addition
++
++
+Subtraction
+–
+–
+Multiplication
+*
+*
+Division
+/
+//
+Modulus
+%
+%
+Power
+**
+var oper= expr
+var = var oper expr ≡
+a += 3
+a = a + 3
+≡
+(75) 
+Example
+#include <stdio.h>
+int main(void){
+int a;
+a = 3;
+a = a + 4;
+printf("%d\n", a);
+return 0; }
+7
+a = 3
+a = a + 4
+print(a)
+(76) 
+Example
+#include <stdio.h>
+int main(void){
+int a;
+a = 3;
+a += 4;
+printf("%d\n", a);
+return 0; }
+7
+a = 3
+a += 4
+print(a)
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(78) 
+Iteration
+while ( condition ) {
+instruction
+}
+while condition :
+instruction
+Indentation!
+
+=== PAGE 14 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+14
+(79) 
+High school curriculum
+https://toppng.com/show_download/137538/
+school-png
+Basic level
+• Is N a prime number?
+• Changing the base of the positional notation 
+• Greatest common divisor and least common 
+multiple
+• Fibonacci numbers
+• Sorting a sequence of numbers
+• Change-making problem.
+(80) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+?
+?
+(81) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+?
+(82) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+(83) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+(84) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+
+=== PAGE 15 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+15
+(85) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+5
+(86) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+5
+(87) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+5
+(88) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+5
+5
+(89) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+5
+5
+(90) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b ){
+if(a > b){
+a-= b;}
+else{
+b-= a;} 
+}
+printf("%d\n", a);
+return 0; }
+15
+10
+a
+b
+15
+10
+5
+5
+5
+
+=== PAGE 16 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+16
+(91) 
+Greatest Common Divisor – The Euclidean algorithm
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+1536
+9
+3
+1536
+9
+a
+b
+1527
+9
+1518
+9
+170
+1509
+9
+1500
+9
+1491
+9
+33
+9
+24
+9
+15
+9
+6
+9
+. . .
+6
+3
+3
+3
+(92) 
+Greatest Common Divisor – A modified Euclidean algorithm
+a = int(input())
+b = int(input())
+while ...
+if a > b:
+a= a % b
+else:
+b= b % a
+1536
+9
+1536
+9
+a
+b
+6
+9
+6
+3
+0
+3
+(93) 
+Greatest Common Divisor – A modified Euclidean algorithm
+a = int(input())
+b = int(input())
+while a > 0 and b > 0:
+if a > b:
+a= a % b
+else:
+b= b % a
+print(a + b)
+1536
+9
+3
+1536
+9
+a
+b
+6
+9
+6
+3
+0
+3
+Can it be further improved?
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(95) 
+High school curriculum
+https://toppng.com/show_download/137538/
+school-png
+Basic level:
+• Number series including Fibonacci numbers
+• Sorting a sequence of numbers: insertion 
+sort, bubble sort
+• Change-making problem (coin change 
+problem) – greedy algorithm (?)
+Arrays are very useful!
+(96) 
+Array
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Num
+Name
+Index
+
+=== PAGE 17 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+17
+(97) 
+Array
+0
+1
+2
+3
+4
+5
+9
+6
+7
+8
+9
+Num
+Name
+Num[5]= 9;
+..= Num[5];
+Index
+(98) 
+Variable declaration in C
+x1
+x2
+Simple variable:
+• Name
+• Type
+int x1;
+int x2;
+int x1, x2;
+(99) 
+Array declaration in C
+0
+1
+2
+3
+Val
+x1
+x2
+Array:
+• Name
+• Type of items
+• Lowest index = 0 (always!)
+• Number of items
+int Val[4];
+int K[3];
+int Val[4], K[3];
+0
+1
+2
+K
+(100) 
+Array declaration in Python
+0
+0
+1
+0
+2
+0
+3
+0
+Val
+x1
+x2
+Array ≈ List
+Creation instead of declaration:
+• Lowest index = 0 (always!)
+• Number of items with initial value
+Val = [0]*4;
+K
+= [1]*3;
+0
+1
+1
+1
+2
+1
+K
+Number 
+of items
+Initial
+value
+(101) 
+High school curriculum
+https://toppng.com/show_download/137538/
+school-png
+Basic level:
+• Number series including Fibonacci numbers
+• Sorting a sequence of numbers: insertion 
+sort, bubble sort
+• Change-making problem (coin change 
+problem) – greedy algorithm (?)
+(102) 
+Fibonacci series
+F
+1
+1
+2
+3
+5
+8
+0
+1
+2
+3
+4
+5
+. . .
+F0 = 1
+F1 = 1
+Fn = Fn-1 + Fn-2 dla n ≥ 2
++
+F
+1
+1
+2
+3
+5
+0
+1
+2
+3
+4
+5
+. . .
++
+F
+1
+1
+2
+3
+0
+1
+2
+3
+4
+5
+. . .
++
+F
+1
+1
+0
+1
+2
+3
+4
+5
+. . .
++
+k= int(input())
+F= [0]*max(2,k+1)
+F[0]= 1
+F[1]= 1
+n= 2
+while k >= n:
+F[n]= F[n-1] + F[n-2]
+n+= 1
+print(F[k])
+5
+8
+2
+
+=== PAGE 18 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+18
+(103) 
+#include <stdio.h>
+int main(void) {
+int k, n, F[100];
+scanf("%d", &k);
+F[0]= 1;
+F[1]= 1;
+n= 2;
+while ( k >= n ){
+F[n]= F[n-1] + F[n-2];
+n+= 1; }
+printf("%d\n", F[k]);
+return 0; }
+k= int(input())
+F= [0]*max(2,k+1)
+F[0]= 1
+F[1]= 1
+n= 2
+while k >= n:
+F[n]= F[n-1] + F[n-2]
+n+= 1
+print(F[k])
+Fibonacci series
+F0 = 1
+F1 = 1
+Fn = Fn-1 + Fn-2 dla n ≥ 2
+(104) 
+#include <stdio.h>
+int main(void) {
+int k, n, F[100];
+scanf("%d", &k);
+F[0]= 1;
+F[1]= 1;
+n= 2;
+while ( k >= n ){
+F[n]= F[n-1] + F[n-2];
+n+= 1; }
+printf("%d\n", F[k]);
+return 0; }
+k= int(input())
+F= [0]*max(2,k+1)
+F[0]= 1
+F[1]= 1
+n= 2
+while k >= n:
+F[n]= F[n-1] + F[n-2]
+n+= 1
+print(F[k])
+Fibonacci series
+F0 = 1
+F1 = 1
+Fn = Fn-1 + Fn-2 dla n ≥ 2
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(106) 
+Functions in mathematics
+sin ( x )
+cos ( x )
+…
+Function 
+name
+Parameter 
+(argument)
+power ( b, e ) = be
+(107) 
+Greatest Common Divisor
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+printf("%d\n", a);
+return 0; }
+(108) 
+If GCD(a,b) was already available …
+#include <stdio.h>
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d", GCD(x,y));
+}
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+
+=== PAGE 19 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+19
+(109) 
+Wrapping up instructions into a function 
+a = int(input())
+b = int(input())
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+print(a)
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+Function 
+name
+(110) 
+#include <stdio.h>
+int main(void) {
+int a, b;
+scanf("%d", &a);
+scanf("%d", &b);     
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a;
+printf("%d\n", a);
+return 0; }
+Wrapping up instructions into a function 
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a;
+}
+Function 
+name
+(111) 
+Structure of a function definition
+resultType funName ( params ){
+localDeclarations
+instruction
+. . .
+instruction
+return expression;
+}
+def funName ( params ):
+localDeclarations
+instruction
+. . .
+instruction
+return expression
+(112) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+(113) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+(114) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+
+=== PAGE 20 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+20
+(115) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+(116) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+(117) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+(118) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+(119) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+(120) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+3
+
+=== PAGE 21 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+21
+(121) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+3
+(122) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+3
+(123) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+a
+b
+6
+3
+3
+3
+3
+(124) 
+#include <stdio.h>
+int GCD(int a, int b) {
+while ( a != b )
+if(a > b)
+a-= b;
+else
+b-= a; 
+return a; }
+int main(void) {
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);     
+printf("%d\n", GCD(x, y));
+return 0; }
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+6
+3
+x
+y
+6
+3
+3
+3
+3
+Agenda
+• Very simple programs
+• Variables
+• Input data
+• Conditionals
+• Changing a variable’s value
+• Iteration
+• Simple arrays
+• Simple functions
+• Declarative programming
+(126) 
+Prolog
+:- initialization(main).
+father(elizabeth2, george6).
+father(george6, george5).
+father(george5, edward7).
+father(edward7, albertCoburg).
+father(aliceHesse, albertCoburg).
+mother(elizabeth2, elizabethBowesLyon).
+mother(george6, maryTeck).
+mother(george5, alexandraDenmark).
+mother(edward7, queenVictoria).
+mother(aliceHesse, queenVictoria).
+parent(X,Y):- father(X,Y); mother(X,Y).
+grandma(X,Y):- parent(X,Z), mother(Z,Y).
+grandpa(X,Y):- parent(X,Z), father(Z,Y).
+greatGrandma(X,Y):- parent(X,Z), grandma(Z,Y).
+greatGrandpa(X,Y):- parent(X,Z), grandpa(Z,Y).
+great2Grandma(X,Y):- parent(X,Z), greatGrandma(Z,Y).
+great2Grandpa(X,Y):- parent(X,Z), greatGrandpa(Z,Y).
+main:- great2Grandma(elizabeth2,Y),
+write(Y), nl.
+
+=== PAGE 22 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+22
+(127) 
+Prolog
+:- initialization(main).
+father(elizabeth2, george6).
+father(george6, george5).
+father(george5, edward7).
+father(edward7, albertCoburg).
+father(aliceHesse, albertCoburg).
+mother(elizabeth2, elizabethBowesLyon).
+mother(george6, maryTeck).
+mother(george5, alexandraDenmark).
+mother(edward7, queenVictoria).
+mother(aliceHesse, queenVictoria).
+parent(X,Y):- father(X,Y); mother(X,Y).
+grandma(X,Y):- parent(X,Z), mother(Z,Y).
+grandpa(X,Y):- parent(X,Z), father(Z,Y).
+greatGrandma(X,Y):- parent(X,Z), grandma(Z,Y).
+greatGrandpa(X,Y):- parent(X,Z), grandpa(Z,Y).
+great2Grandma(X,Y):- parent(X,Z), greatGrandma(Z,Y).
+great2Grandpa(X,Y):- parent(X,Z), greatGrandpa(Z,Y).
+main:- great2Grandma(elizabeth2,Y),
+write(Y), nl.
+Facts
+(128) 
+Prolog
+:- initialization(main).
+father(elizabeth2, george6).
+father(george6, george5).
+father(george5, edward7).
+father(edward7, albertCoburg).
+father(aliceHesse, albertCoburg).
+mother(elizabeth2, elizabethBowesLyon).
+mother(george6, maryTeck).
+mother(george5, alexandraDenmark).
+mother(edward7, queenVictoria).
+mother(aliceHesse, queenVictoria).
+parent(X,Y):- father(X,Y); mother(X,Y).
+grandma(X,Y):- parent(X,Z), mother(Z,Y).
+grandpa(X,Y):- parent(X,Z), father(Z,Y).
+greatGrandma(X,Y):- parent(X,Z), grandma(Z,Y).
+greatGrandpa(X,Y):- parent(X,Z), grandpa(Z,Y).
+great2Grandma(X,Y):- parent(X,Z), greatGrandma(Z,Y).
+great2Grandpa(X,Y):- parent(X,Z), greatGrandpa(Z,Y).
+main:- great2Grandma(elizabeth2,Y),
+write(Y), nl.
+Inference rules
+(129) 
+Prolog
+:- initialization(main).
+father(elizabeth2, george6).
+father(george6, george5).
+father(george5, edward7).
+father(edward7, albertCoburg).
+father(aliceHesse, albertCoburg).
+mother(elizabeth2, elizabethBowesLyon).
+mother(george6, maryTeck).
+mother(george5, alexandraDenmark).
+mother(edward7, queenVictoria).
+mother(aliceHesse, queenVictoria).
+parent(X,Y):- father(X,Y); mother(X,Y).
+grandma(X,Y):- parent(X,Z), mother(Z,Y).
+grandpa(X,Y):- parent(X,Z), father(Z,Y).
+greatGrandma(X,Y):- parent(X,Z), grandma(Z,Y).
+greatGrandpa(X,Y):- parent(X,Z), grandpa(Z,Y).
+great2Grandma(X,Y):- parent(X,Z), greatGrandma(Z,Y).
+great2Grandpa(X,Y):- parent(X,Z), greatGrandpa(Z,Y).
+main:- great2Grandma(elizabeth2,Y),
+write(Y), nl.
+Goal / question
+Summary
+(131) 
+Core of imperative programming 
+scanf("%d", &variable);
+printf("%d\n", expression);
+variable = expression;
+if ( condition ) {
+instruction }
+while ( condition ) {
+instruction }
+variable = int(input())
+print(expression)
+variable = expression
+if condition:
+instruction
+while condition:
+instruction
+Watch indentation! 
+def name(params):
+instructions
+return expression
+int name(params){
+instructions
+return expression; }
+ArrayName[expression]
+ArrayName[expression]
+C
+Watch brace parentheses! 
+(132) 
+Recommended readings
+https://en.vetores.org/
+https://www.w3schools.com/c/
+https://www.w3schools.com/python/
+B. Kernighan, D. Ritchie, 
+The C Programming Language.
+
+=== PAGE 23 ===
+© Jerzy Nawrocki, Introduction to Computing
+Imperative programming
+23
+(133) 
+Grading rules
+• Individual test (optional)
+• Team contest (optional)
+• Exam (February – obligatory)
+Important:
+There is one grade for the whole course.
+(134) 
+Team contest
+Each team consists of up to 4 people.
+https://www.hiclipart.com/free-transparent-background-png-clipart-mqiyw/download
+(135) 
+Tentative
+(136) 
+Prize of the team contest: Guaranteed grade
+Guaranteed grade:
+•
+you can accept the grade or 
+•
+try to improve it by taking 
+the exam in February
+Important:
+To get the guaranteed grade you 
+have to pass the individual test.
+https://www.clipartmax.com/
+(137) 
+Internet / Cloud
+Data
+Processor
+Programming 
+language
+Algorithms
+Algorithms
+Data
+Programming 
+language
+Processor
+Next lecture
+(138) 
+Your opinion

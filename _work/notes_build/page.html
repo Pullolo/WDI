@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<script>try{const t=localStorage.getItem('wdi-theme'); if(t) document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="{{PAGE}}">
+<div id="readbar"></div>
+<button id="menu-btn" onclick="document.querySelector('nav.toc').classList.toggle('show')">☰ Spis treści</button>
+<div class="layout">
+<nav class="toc">
+  <div class="brand"><a href="index.html">Wprowadzenie do informatyki</a></div>
+  <div class="sub">Notatki na test (tematy 1–10) · {{DATE}}</div>
+  <input id="toc-search" type="search" placeholder="Szukaj w spisie (Enter = na stronie)…" autocomplete="off">
+  <div class="tools">
+    <button id="btn-sol" type="button">Pokaż wszystkie rozwiązania</button>
+    <button id="btn-theme" type="button" title="Przełącz motyw jasny/ciemny">◐</button>
+  </div>
+  <div class="progress-txt" id="progress-txt"></div>
+  <ul id="toc-list">{{TOC}}</ul>
+</nav>
+<main>
+{{BODY}}
+{{PAGER}}
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

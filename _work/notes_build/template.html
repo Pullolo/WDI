@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wprowadzenie do informatyki — notatki na test</title>
+<link rel="stylesheet" href="notatki_assets/katex.min.css">
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --ink:#1f2330; --muted:#5d6475; --line:#e6e3dc;
+  --accent:#3559c7; --accent-soft:#eef2fd;
+  --def:#6b4fc7; --def-bg:#f4f0fd; --int:#1f8a70; --int-bg:#ecf8f3;
+  --warn:#c2551f; --warn-bg:#fdf1ea; --formula:#3559c7; --formula-bg:#eef2fd;
+  --ex:#8a6d12; --ex-bg:#fbf6e6; --exam:#b0274a; --exam-bg:#fcedf1; --note-bg:#f3f2ee;
+  --code-bg:#f2f1ec; --side:#f4f2ed;
+}
+:root[data-theme="dark"]{
+    --bg:#16181f; --paper:#1c1f28; --ink:#e7e9ef; --muted:#9aa1b2; --line:#2e3240;
+    --accent:#8fa8ff; --accent-soft:#232a40;
+    --def:#b9a4ff; --def-bg:#251f3a; --int:#6fd3b0; --int-bg:#17302a;
+    --warn:#ffab7a; --warn-bg:#35221a; --formula:#8fa8ff; --formula-bg:#1e2540;
+    --ex:#e8c766; --ex-bg:#2f2915; --exam:#ff8fab; --exam-bg:#371b25; --note-bg:#23262f;
+    --code-bg:#252834; --side:#191b22;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181f; --paper:#1c1f28; --ink:#e7e9ef; --muted:#9aa1b2; --line:#2e3240;
+    --accent:#8fa8ff; --accent-soft:#232a40;
+    --def:#b9a4ff; --def-bg:#251f3a; --int:#6fd3b0; --int-bg:#17302a;
+    --warn:#ffab7a; --warn-bg:#35221a; --formula:#8fa8ff; --formula-bg:#1e2540;
+    --ex:#e8c766; --ex-bg:#2f2915; --exam:#ff8fab; --exam-bg:#371b25; --note-bg:#23262f;
+    --code-bg:#252834; --side:#191b22;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:20px}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font:17.5px/1.7 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{display:grid; grid-template-columns:300px minmax(0,1fr); min-height:100vh}
+nav.toc{position:sticky; top:0; height:100vh; overflow:auto; background:var(--side);
+  border-right:1px solid var(--line); padding:22px 16px 40px; font-size:14px; line-height:1.45}
+nav.toc .brand{font-weight:700; font-size:16px; margin:0 6px 4px}
+nav.toc .sub{color:var(--muted); font-size:12.5px; margin:0 6px 16px}
+nav.toc ul{list-style:none; margin:0; padding:0}
+nav.toc li.t1>a{display:block; font-weight:650; padding:7px 8px; border-radius:8px; color:var(--ink)}
+nav.toc li.t1>ul{margin:0 0 6px 10px; border-left:2px solid var(--line); display:none}
+nav.toc li.t1.open>ul{display:block}
+nav.toc li.t2>a{display:block; padding:3px 10px; color:var(--muted)}
+nav.toc a{text-decoration:none}
+nav.toc a:hover{background:var(--accent-soft); color:var(--accent)}
+nav.toc a.active{color:var(--accent); background:var(--accent-soft)}
+nav.toc .done-mark{float:right; color:var(--int)}
+main{padding:40px 56px 120px; max-width:900px; width:100%; margin:0 auto}
+section.chapter{background:var(--paper); border:1px solid var(--line); border-radius:18px;
+  padding:34px 44px 30px; margin:0 0 40px; box-shadow:0 1px 2px rgba(0,0,0,.03)}
+h1{font-size:2.05rem; line-height:1.2; margin:.1em 0 .6em; letter-spacing:-.01em}
+h2{font-size:1.45rem; margin:2.1em 0 .6em; padding-top:.6em; border-top:1px solid var(--line)}
+h3{font-size:1.15rem; margin:1.7em 0 .4em}
+h4{font-size:1rem; margin:1.4em 0 .3em}
+h1 a.header-anchor, h2 a.header-anchor{display:none}
+p{margin:.7em 0}
+a{color:var(--accent)}
+strong{font-weight:650}
+ul,ol{padding-left:1.5em} li{margin:.25em 0}
+code{background:var(--code-bg); padding:.1em .35em; border-radius:5px; font-size:.9em;
+  font-family:Consolas, "Cascadia Mono", monospace}
+pre{background:var(--code-bg); padding:14px 16px; border-radius:10px; overflow:auto; line-height:1.5}
+pre code{background:none; padding:0}
+hr{border:0; border-top:1px solid var(--line); margin:2em 0}
+.mathblock{overflow-x:auto; overflow-y:hidden; padding:.3em 0; margin:.6em 0}
+.katex{font-size:1.07em}
+.katex-error{color:#c00; background:#fee}
+.tablewrap{overflow-x:auto; margin:1em 0}
+table{border-collapse:collapse; margin:0 auto; font-size:.95em; min-width:40%}
+th,td{border:1px solid var(--line); padding:7px 13px; text-align:center}
+th{background:var(--accent-soft); font-weight:650}
+tr:nth-child(even) td{background:color-mix(in srgb, var(--paper) 92%, var(--ink) 8%)}
+blockquote{margin:1.2em 0; padding:12px 18px; border:1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  background:var(--note-bg); border-radius:12px}
+blockquote p:first-child{margin-top:0} blockquote p:last-child{margin-bottom:0}
+.callout.c-def{border-color:var(--def); background:var(--def-bg)}
+.callout.c-def>p:first-child>strong:first-child{color:var(--def)}
+.callout.c-int{border-color:var(--int); background:var(--int-bg)}
+.callout.c-int>p:first-child>strong:first-child{color:var(--int)}
+.callout.c-warn{border-color:var(--warn); background:var(--warn-bg)}
+.callout.c-warn>p:first-child>strong:first-child{color:var(--warn)}
+.callout.c-formula{border-color:var(--formula); background:var(--formula-bg)}
+.callout.c-formula>p:first-child>strong:first-child{color:var(--formula)}
+.callout.c-ex{border-color:var(--ex); background:var(--ex-bg)}
+.callout.c-ex>p:first-child>strong:first-child{color:var(--ex)}
+.callout.c-exam{border-color:var(--exam); background:var(--exam-bg)}
+.callout.c-exam>p:first-child>strong:first-child{color:var(--exam)}
+details{margin:.8em 0; border:1px solid var(--line); border-radius:12px; padding:0 16px; background:var(--paper)}
+details>summary{cursor:pointer; padding:10px 0; font-weight:600; color:var(--accent); list-style:none}
+details>summary::before{content:"▸ "; display:inline-block; transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details[open]{padding-bottom:10px; background:var(--accent-soft)}
+main img{display:block; max-width:100%; height:auto; margin:1.2em auto; border-radius:12px;
+  background:#1c1f2b; padding:8px}
+figure.video{margin:1.6em 0; background:#111; border-radius:14px; overflow:hidden; border:1px solid var(--line)}
+figure.video video{display:block; width:100%; aspect-ratio:16/9; background:#000}
+figure.video figcaption{color:#cfd3de; font-size:13px; padding:8px 14px; background:#1b1d26}
+.chapter-done{display:flex; gap:10px; align-items:center; margin-top:28px; padding-top:16px;
+  border-top:1px dashed var(--line); color:var(--muted); font-size:15px}
+.chapter-done input{width:18px; height:18px}
+.hero{margin:0 0 34px}
+.hero h1{font-size:2.4rem; margin:0}
+.hero p{color:var(--muted); margin:.4em 0 0}
+#menu-btn{display:none}
+#readbar{position:fixed; top:0; left:0; height:3px; width:0; background:var(--accent); z-index:40}
+#toc-search{width:100%; margin:0 0 10px; padding:8px 11px; border:1px solid var(--line); border-radius:9px;
+  background:var(--paper); color:var(--ink); font:inherit; font-size:13.5px}
+nav.toc .tools{display:flex; gap:6px; margin:0 0 10px}
+nav.toc .tools button{border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:9px;
+  padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer}
+nav.toc .tools button:hover{border-color:var(--accent); color:var(--accent)}
+nav.toc .tools #btn-sol{flex:1}
+nav.toc .progress-txt{color:var(--muted); font-size:12.5px; margin:0 6px 12px}
+nav.toc.searching li.t1>ul{display:block}
+nav.toc li.hide{display:none}
+mark.hit{background:color-mix(in srgb, var(--ex) 35%, transparent); color:inherit; border-radius:3px}
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:fixed; left:0; top:0; z-index:20; width:290px; transform:translateX(-100%); transition:transform .2s}
+  nav.toc.show{transform:none; box-shadow:0 0 40px rgba(0,0,0,.25)}
+  #menu-btn{display:block; position:fixed; top:12px; left:12px; z-index:30; border:1px solid var(--line);
+    background:var(--paper); color:var(--ink); border-radius:10px; padding:7px 12px; font-size:15px}
+  main{padding:60px 14px 80px}
+  section.chapter{padding:24px 18px; border-radius:14px}
+}
+@media print{
+  nav.toc, #menu-btn, figure.video, .chapter-done{display:none !important}
+  .layout{display:block} main{max-width:none; padding:0}
+  body{font-size:11.5pt; background:#fff}
+  section.chapter{border:0; box-shadow:none; padding:0; page-break-before:always}
+  details{border:0; padding:0} details>summary{display:none}
+  h2,h3{page-break-after:avoid} blockquote,table,.mathblock{page-break-inside:avoid}
+}
+
+/* kolorowanie składni (highlight.js) */
+:root{--hl-kw:#8a3ab9; --hl-str:#1f7a3a; --hl-num:#b4560f; --hl-com:#8a8f9c; --hl-fn:#2c55c0; --hl-meta:#a0306b; --hl-built:#0f7c8c}
+:root[data-theme="dark"]{--hl-kw:#c79bff; --hl-str:#8fd694; --hl-num:#ffb27a; --hl-com:#7d8396; --hl-fn:#8fb4ff; --hl-meta:#ff9ec4; --hl-built:#6fd6e0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hl-kw:#c79bff; --hl-str:#8fd694; --hl-num:#ffb27a; --hl-com:#7d8396; --hl-fn:#8fb4ff; --hl-meta:#ff9ec4; --hl-built:#6fd6e0}}
+pre.hljs{font-size:.92em}
+pre code{font-family:"Cascadia Mono","Consolas","DejaVu Sans Mono",monospace}
+code{font-family:"Cascadia Mono","Consolas","DejaVu Sans Mono",monospace}
+.hljs-keyword,.hljs-selector-tag,.hljs-type{color:var(--hl-kw)}
+.hljs-string,.hljs-regexp{color:var(--hl-str)}
+.hljs-number,.hljs-literal{color:var(--hl-num)}
+.hljs-comment{color:var(--hl-com); font-style:italic}
+.hljs-title,.hljs-title.function_,.hljs-section{color:var(--hl-fn)}
+.hljs-meta,.hljs-meta .hljs-keyword{color:var(--hl-meta)}
+.hljs-built_in,.hljs-variable,.hljs-symbol{color:var(--hl-built)}
+.hljs-params{color:inherit}
+</style>
+</head>
+<body>
+<div id="readbar"></div>
+<button id="menu-btn"onclick="document.querySelector('nav.toc').classList.toggle('show')">☰ Spis treści</button>
+<div class="layout">
+<nav class="toc">
+  <div class="brand">Wprowadzenie do informatyki</div>
+  <div class="sub">Notatki na test (tematy 1–10) · {{DATE}}</div>
+  <input id="toc-search" type="search" placeholder="Szukaj w spisie treści…" autocomplete="off">
+  <div class="tools">
+    <button id="btn-sol" type="button">Pokaż wszystkie rozwiązania</button>
+    <button id="btn-theme" type="button" title="Przełącz motyw">◐</button>
+  </div>
+  <div class="progress-txt" id="progress-txt"></div>
+  <ul id="toc-list">{{TOC}}</ul>
+</nav>
+<main>
+<div class="hero">
+  <h1>Wprowadzenie do informatyki</h1>
+  <p>Kompletne notatki na test z WDI: teoria od zera, przepisy krok po kroku, rozwiązane zadania z dawnych testów, ściągi i animacje z lektorem.</p>
+</div>
+{{BODY}}
+</main>
+</div>
+<script>
+// otwórz wszystkie <details> przed drukiem
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+// znacznik "przerobione" dla rozdziałów
+document.querySelectorAll('section.chapter').forEach(sec=>{
+  const key='wdi-done-'+sec.id, div=document.createElement('label');
+  div.className='chapter-done';
+  div.innerHTML='<input type="checkbox"> Rozdział przerobiony';
+  const cb=div.querySelector('input'); cb.checked=localStorage.getItem(key)==='1';
+  cb.onchange=()=>{localStorage.setItem(key,cb.checked?'1':'0'); marks();};
+  sec.appendChild(div);
+});
+function marks(){
+  document.querySelectorAll('nav.toc li.t1').forEach(li=>{
+    const a=li.querySelector('a'); const h=document.getElementById(a.getAttribute('href').slice(1));
+    const sec=h&&h.closest('section'); let m=a.querySelector('.done-mark');
+    const done=sec&&localStorage.getItem('wdi-done-'+sec.id)==='1';
+    if(done&&!m){m=document.createElement('span');m.className='done-mark';m.textContent='✓';a.appendChild(m);}
+    if(!done&&m)m.remove();
+  });
+}
+marks();
+// podświetlanie aktywnej sekcji w spisie
+const links=[...document.querySelectorAll('nav.toc a')];
+const byId=Object.fromEntries(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const heads=[...document.querySelectorAll('main h1[id], main h2[id]')];
+function onScroll(){
+  let cur=heads[0];
+  for(const h of heads){ if(h.getBoundingClientRect().top<120) cur=h; else break; }
+  links.forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll('nav.toc li.t1').forEach(li=>li.classList.remove('open'));
+  if(!cur) return;
+  const a=byId[cur.id]; if(a){a.classList.add('active'); const li=a.closest('li.t1'); li&&li.classList.add('open');}
+  const sec=cur.closest('section'); const h1=sec&&sec.querySelector('h1[id]');
+  if(h1&&byId[h1.id]) byId[h1.id].closest('li.t1').classList.add('open');
+}
+document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav.toc').classList.remove('show')));
+// motyw
+const root=document.documentElement;
+const savedTheme=localStorage.getItem('wdi-theme'); if(savedTheme) root.dataset.theme=savedTheme;
+document.getElementById('btn-theme').onclick=()=>{
+  const dark=root.dataset.theme? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark'; localStorage.setItem('wdi-theme',root.dataset.theme);
+};
+// pokaż/ukryj wszystkie rozwiązania
+const btnSol=document.getElementById('btn-sol'); let solOpen=false;
+btnSol.onclick=()=>{solOpen=!solOpen; document.querySelectorAll('main details').forEach(d=>d.open=solOpen);
+  btnSol.textContent=solOpen?'Ukryj wszystkie rozwiązania':'Pokaż wszystkie rozwiązania';};
+// pasek czytania + postęp rozdziałów
+const bar=document.getElementById('readbar'), ptxt=document.getElementById('progress-txt');
+function progress(){
+  const h=document.documentElement; bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+}
+function chapters(){
+  const secs=[...document.querySelectorAll('section.chapter')];
+  const done=secs.filter(s=>localStorage.getItem('wdi-done-'+s.id)==='1').length;
+  ptxt.textContent=`Przerobione rozdziały: ${done} / ${secs.length}`;
+}
+document.addEventListener('scroll',progress,{passive:true}); progress(); chapters();
+document.querySelectorAll('.chapter-done input').forEach(cb=>cb.addEventListener('change',chapters));
+// wyszukiwarka: filtruje spis treści, Enter = przejdź do pierwszego trafienia w treści
+const q=document.getElementById('toc-search'), nav=document.querySelector('nav.toc');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+q.addEventListener('input',()=>{
+  const v=norm(q.value.trim()); nav.classList.toggle('searching',!!v);
+  document.querySelectorAll('nav.toc li.t1').forEach(li=>{
+    let any=false;
+    li.querySelectorAll('li.t2').forEach(t=>{const ok=!v||norm(t.textContent).includes(v); t.classList.toggle('hide',!ok); any=any||ok;});
+    const self=!v||norm(li.querySelector('a').textContent).includes(v);
+    li.classList.toggle('hide',!(self||any));
+    if(self&&v) li.querySelectorAll('li.t2').forEach(t=>t.classList.remove('hide'));
+  });
+});
+q.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const v=norm(q.value.trim()); if(!v) return;
+  const els=[...document.querySelectorAll('main h1,main h2,main h3,main p,main li,main td')];
+  const start=window._lastHit?els.indexOf(window._lastHit)+1:0;
+  const hit=els.slice(start).concat(els.slice(0,start)).find(el=>norm(el.textContent).includes(v));
+  if(!hit) return;
+  window._lastHit=hit; const det=hit.closest('details'); if(det) det.open=true;
+  hit.scrollIntoView({block:'center'}); hit.style.outline='2px solid var(--accent)'; hit.style.borderRadius='6px';
+  setTimeout(()=>hit.style.outline='',1800);
+});
+</script>
+</body>
+</html>

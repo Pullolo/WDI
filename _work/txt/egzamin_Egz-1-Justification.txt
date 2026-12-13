@@ -1,0 +1,299 @@
+=== PAGE 1 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin – 2024-02-07 
+- 1 - 
+ 
+Imię i nazwisko: ………………………………..………… Indeks: ……………….. Grupa: …….. 
+Zad. 1. (10 pkt.) Dany jest program w języku C: 
+#include <stdio.h> 
+int main(){ 
+    union Real { 
+          float x; 
+          unsigned char y[4]; }; 
+    union Real z; 
+    scanf("%f", &z.x); 
+    z.x -= 3; 
+    printf("%x, %x, %x, %x\n", 
+           z.y[3],z.y[2],z.y[1],z.y[0]);} 
+Po jego wykonaniu otrzymano następujący wynik: 
+40, 80, 0, 0 
+Jaka liczba była na wejściu? 
+Odp.:  7 
+Uzasadnienie 
+Na pierwszym slajdzie na str. 10 materiałów do wykładu nr 7 
+jest: 
+x = (-1)s∙2e∙m 
+gdzie m ∈ [1, 2). Natomiast ze slajdu trzeciego na tej samej 
+stronie wynika, że (x754 oznacza wartość w standardzie IEEE 
+754-1985): 
+exp754 = 127 + e 
+m754 = m – 1 
+Przekształcając te równania otrzymujemy: 
+e = exp754 – 127  
+m = m754 + 1 
+Cztery bajty, jakie pojawiły się na wyjściu (40, 80, 0, 0) można, 
+wzorując się na trzecim slajdzie ze str. 10, przedstawić 
+następująco: 
+ 
+ Podstawiając otrzymane wartości do pary równań 
+dotyczących e i m mamy: 
+e = 2 
+m = 1 
+A zatem 
+x = (-1)0∙22∙1 = 4 
+Ponieważ między instrukcjami scanf a printf została 
+wykonana instrukcja z.x -= 3, zatem przeczytana wartość 
+z.x była równa 4 + 3, czyli 7.   
+Zad 2. (10 pkt.) Jaka będzie heksadecymalna wartość rejestru 
+AX po wykonaniu podanej sekwencji instrukcji (wykonanie 
+zaczyna się od instrukcji o etykiecie _start): 
+f: sub  ax, sp ;ax=8,  dx=2, sp=v-8, s=[b,c] 
+   pop  bx 
+   pop  bx     ;ax=8,  dx=2, sp=v-4, s=[b] 
+   sub  ax, 1  ;ax=7,  dx=2, sp=v-4, s=[b] 
+   ret         ;ax=7,  dx=2, sp=v,    s=[ ] 
+   printReg ax 
+   return0 
+e:  
+   call f      ; ax=v,  dx=2, sp=v-8, s=[b,c] 
+c: add  ax, 5 
+   ret 
+_start: 
+   mov  dx, 2  ; ax=?,  dx=2, sp=v,   s=[ ] 
+   mov  ax, sp ; ax=v,  dx=2, sp=v 
+   call e      ; ax=v,  dx=2, sp=v-4, s=[b] 
+b: mul  dx     ;ax=14, dx=0, sp=v,    s=[ ] 
+   add  ax, dx ;ax=14, dx=0, sp=v,    s=[ ] 
+   printReg ax 
+   return0 
+Odp.: AX = 000E = 1410 
+Uzasadnienie 
+Przypomnijmy kilka faktów: 
+• W procesorach Intela (ale też i w wielu innych) pamięć jest 
+ciągiem komórek o rozmiarze jednego bajta. 
+• Instrukcje pop i push dotyczące rejestrów ax, bx itp. (16-
+bitowych) zdejmują ze stosu lub kładą na stos 2 bajty. 
+• Adresy komórek pamięci są 32-bitowe. Z tego względu 
+instrukcja call kładzie na stos 4 bajty, a instrukcja ret 
+zdejmuje ze stosu 4 bajty.  
+• Stos narasta w kierunku komórki o adresie zero, czyli 
+włożenie czegoś na stos powoduje zmniejszenie wartości 
+rejestru SP (Stack Pointer), a zdjęcie ze stosu – zwiększenie.  
+Na kod z zadania naniesiono komentarze, które pokazują 
+wartości rejestrów ax, dx i sp oraz zawartość stosu. Kolorem 
+czerwonym zaznaczono „gorące miejsca”, czyli te gdzie 
+wartość zmieniła się po wykonaniu danej instrukcji.  
+Strzałkami pokazano przepływ sterowania (czyli skoki). 
+Dodano też etykiety b i c oznaczające miejsca powrotu po 
+wykonaniu instrukcji call. Ponadto przyjęto, że: 
+• początkowo SP = v (czyli stos zaczyna się od adresu v; adres 
+ten ustala system operacyjny, bo to on decyduje, gdzie w 
+pamięci dany program zostanie umieszczony); 
+• zawartość stosu będzie oznaczana jako s=[..], zapis s=[ ] 
+oznacza pusty stos, natomiast wartość na szczycie stosu 
+będzie skrajnie prawa i podkreślona, np. s[y, x] oznacza, że 
+na szczycie stosu jest x. 
+
+=== PAGE 2 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin – 2024-02-07 
+- 2 - 
+ 
+ 
+Zad. 3. (10 pkt.) Tekst programu w języku C z zad. 1 
+przetworzono następującym programem w AWK: 
+/un/        {OK= 1;} 
+OK && /[;]/ {OK= 0;} 
+OK          {print $3, $2;} 
+            {OK= 0;} 
+Jaka będzie wynik działania tego programu?  
+Odp.:  {  Real 
+Uzasadnienie 
+Program 
+/un/        {print $3, $2;} 
+pokazałby najpierw trzecie a potem drugie pole dla każdego 
+wiersza pliku wejściowego, który zawiera un. W przypadku 
+naszego pliku wejściowego dostalibyśmy: 
+{ Real 
+y[4]; char 
+z; Real 
+A oto program, który robi dokładnie to samo, ale instrukcja 
+print jest w osobnej regule: 
+/un/        {OK= 1;} 
+OK          {print $3, $2;} 
+            {OK= 0;} 
+Gdyby usunąć z niego ostatnią regułę zerującą wartość OK, to 
+po napotkaniu pierwszego wiersza z un instrukcja print 
+zostałaby wykonana także dla wszystkich wierszy 
+następujących po pierwszym wierszu z un, bo zmienna OK nie 
+byłaby zerowana. Wtedy wynik byłby następujący: 
+{ Real 
+ x; 
+y[4]; char 
+z; Real 
+ &z.x); 
+3; -= 
+%x, %x, 
+Wstawienie po pierwszej regule (tej z un), reguły: 
+OK && /[;]/ {OK=0; } 
+powoduje, że w przypadku, gdy wiersz zawiera un ale także 
+średnik, instrukcja print z następnej reguły nie będzie 
+wykonana, bo zmienna OK będzie wyzerowana.  
+Ogólnie rzecz ujmując, jeśli chcemy, by czynność Cz wykonała 
+się wtedy i tylko wtedy, gdy wiersz tekstu zawiera ciąg 
+opisany wyrażeniem regularnym RYES i nie zawiera ciągu 
+opisanego wyrażeniem RNOT, to możemy zastosować 
+następujący schemat: 
+ 
+/RYES/        {OK= 1;} 
+/RNOT/        {OK= 0;} 
+OK           { Cz; } 
+             {OK= 0;} 
+Rozszerzenie w drugiej regule warunku o OK == 1 niczego nie 
+psuje, ale nie jest konieczne.    
+ 
+Zad. 4. (10 pkt.) Poniższy układ cyfrowy zawiera dwa 
+multipleksery. Każdy z nich ma po 2 wejścia danych D0 i D1 
+odpowiadające wartościom 0 i 1 na linii adresowej. 
+Początkowa wartość sygnału Y (pochodząca z wyjścia 
+przerzutnika typu D) jest równa zeru. Jakie wartości mają 
+mieć sygnały wejściowe A, B, C, aby wartością Y było 1? 
+ 
+Odp.: A=  1    B=  0   C=   1 
+Uzasadnienie 
+Jeśli wartość Y ma się zmienić na 1, to na wejściu przerzutnika 
+musi być: 
+D = 1,  CL = 1 
+Aby D było równe 1, wartość sygnału α musi być równa 1, a to 
+wymaga, by było: 
+A = 1, B = 0 
+Jeśli CL ma być równe 1, to w sytuacji, gdy B = 0 wartością 
+sygnału wejściowego C musi być 1 (gdyby było 0, to 
+mielibyśmy CL = 0).  
+ 
+ 
+Zad. 5. (10 pkt.) Sekwencję instrukcji asemblerowych z zad. 2 
+przetworzono następującym programem w AWK: 
+/call/                  {next;} 
+NF > 2 && $NF ~/[^0-9]/ {$NF= "cx"; 
+                         print $0; 
+                         next;} 
+                        {print $0;} 
+Jaka powinna być początkowa wartość rejestru CX, aby po 
+wykonaniu tak zmodyfikowanej sekwencji instrukcji końcowa 
+wartość rejestru AX była równa 000C, czyli 12 dziesiętnie?  
+Odp.: CX = 0004 
+
+=== PAGE 3 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin – 2024-02-07 
+- 3 - 
+ 
+Uzasadnienie 
+Program ten składa się z trzech reguł. Pierwsza z nich: 
+/call/                  {next;} 
+wyłącza z dalszego przetwarzania wszystkie wiersze tekstu 
+zawierające call. Efekt jest taki, jakbyśmy usunęli z tekstu te 
+wiersze i program upraszcza się do następującej postaci: 
+_start: 
+   mov  dx, 2   
+   mov  ax, sp  
+   mul  dx      
+   add  ax, dx  
+   printReg ax 
+   return0 
+(instrukcje poprzedzające _start: też się pojawią, ale nigdy nie 
+zostaną wykonane, bo nie ma do nich przejścia). 
+Druga reguła dla każdego wiersza, który: 
+• ma 3 lub więcej pól (NF > 2) oraz 
+• ostatnie pole ($NF) zawiera znak nie będący cyfrą  
+zastępuje ostatnie pole tekstem „cx” i pokazuje tak 
+zmodyfikowany wiersz. W rezultacie tych przekształceń 
+powyższa sekwencja instrukcji asemblerowych przyjmuje 
+postać: 
+_start: 
+   mov  dx, 2  ; dx=2, cx=p 
+   mov  ax, cx ; dx=2, cx=p, ax= p 
+   mul  dx     ; dx=0, cx=p, ax= 2p 
+   add  ax, cx ; dx=0, cx=p, ax= 3p 
+   printReg ax 
+   return0 
+Niech p oznacza początkową wartość rejestru CX. Końcowa 
+wartość rejestru AX będzie równa 3p. Skoro ma być ona 
+równa 0xC, czyli 1210, to wartość początkowa p musi być 
+równa 4.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Zad. 6. (10 pkt.) Na wejście poniższego programu podano 16 
+pierwszych liczb Fibonacciego w kolejności od największej do 
+najmniejszej. Jaki będzie wynik działania tego programu? 
+import sys 
+H= [0]       # H jak Heap 
+Count= 0 
+def insert(e): 
+    global Count 
+    H.append(e) 
+    son= len(H) - 1 
+    while son >= 2: 
+       Count+= 1 
+       dad= son//2 
+       if H[son] <= H[dad]: 
+          break 
+       tmp= H[son] 
+       H[son]= H[dad] 
+       H[dad]= tmp 
+       son= dad 
+for line in sys.stdin: 
+    for x in line.split(): 
+        insert(int(x)) 
+print(Count) 
+Odp.:  15 
+Uzasadnienie 
+Powyższy program implementuje operację insert dla sterty 
+(heap) z operacjami insert i takeMax (tzn. wartość 
+maksymalna jest na szczycie sterty). Skoro na wejściu są liczby 
+posortowane od największej do najmniejszej, to po dodaniu 
+kolejnej liczby nie trzeba będzie sterty naprawiać, bo ten 
+element NIE jest większy od jakiegokolwiek elementu 
+będącego już na stercie. Zatem warunek 
+H[son] <= H[dad] 
+będzie zawsze spełniony. Skoro tak, to funkcję insert można 
+uprościć do następującej postaci: 
+def insert(e): 
+    global Count 
+    H.append(e) 
+    son= len(H) - 1 
+    while son >= 2: 
+       Count+= 1 
+       break 
+a nawet do jeszcze prostszej postaci: 
+def insert(e): 
+    global Count 
+    H.append(e) 
+    if len(H) >= 3: 
+       Count+= 1 
+Dla każdego nowego elementu instrukcja 
+       Count+= 1 
+
+=== PAGE 4 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin – 2024-02-07 
+- 4 - 
+ 
+wykona się co najwyżej raz. Dokładniej rzecz ujmując, 
+ponieważ początkowo sterta H zawiera jeden element (zero), 
+zatem warunek 
+    if len(H) >= 3: 
+będzie spełniony dla wszystkich elementów poza pierwszym. 
+W rezultacie, instrukcja 
+       Count+= 1 
+wykona się dla wszystkich elementów poza pierwszym, czyli 
+n-1 razy, gdzie n jest liczbą elementów na wejściu. Ponieważ 
+początkowo Count= 0 i jest 16 liczb na wejściu, zatem 
+wynikiem działania tego programu będzie 15.  
+ 

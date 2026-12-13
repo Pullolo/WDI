@@ -1,0 +1,109 @@
+=== PAGE 1 ===
+Ocena: |____|____|____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Test – 2024-12-19-A 
+- 1 - 
+ 
+Imię i nazwisko: ………………………………..………… Indeks: ……………….. Grupa: …….. 
+Zad. 1. Dla podanego układu bramek Toffoli (w wersji 
+klasycznej) uzupełnij jego tabelę prawdy. 
+ 
+ 
+Zad 2. Jaka będzie heksadecymalna wartość rejestru AX po 
+wykonaniu następującej sekwencji instrukcji:  
+   mov  dx, 8 
+   mov  bx, 4 
+   mov  ax, SP 
+   push ax 
+   call e 
+e: sub ax, SP 
+   mul bx 
+   add ax, dx 
+Odp.: AX = 0018 
+Zad. 3. Oto program w języku Python.  
+import sys 
+import re 
+for line in sys.stdin: 
+    if re.search("[a-z]+[,]", line): 
+       print(line, end='') 
+Na wejście tego programu podano ciąg instrukcji 
+asemblerowych z zad. 2 i otrzymano nowy ciąg instrukcji.  
+Jaka będzie heksadecymalna wartość rejestru AX po 
+wykonaniu nowego ciągu instrukcji asemblerowych? 
+Odp.: AX =  0008 
+Zad. 4. Jaki będzie wynik działania poniższego programu?  
+def p(x, n, a): 
+    if n==0: return a[0] 
+    else: 
+       return p(x, n-1, a)*x + a[n] 
+a=[1e300, 0, 0, 0, 0, 0, 0, 0, 0] 
+count= 0 
+while p(1e-50, 8, a) > 0: 
+      a[0]= a[0] / 1e150 
+      count+= 1 
+print(count) 
+Odp.:  2 
+Zad. 5. Załóżmy, że sterta typu max-heap jest 
+zaimplementowana za pomocą tablicy v i zmienna Last 
+wskazuje ostatni element (tak jak na wykładzie). Oto funkcja 
+w języku C, która w dość inteligentny sposób znajduje 
+minimalny element na tego typu stercie:  
+int Min(int v[], int Last){ 
+    int i, min, Left= 1;  
+    while (Left*2 <= Last) Left*= 2; 
+    /* Left= lewy liść */ 
+    min= v[Left]; 
+    for (i= Left; i<= Last; i+= 1){ 
+        if (v[i] < min) 
+           min= v[i];} 
+    return min;} 
+Opisz złożoność czasową tej funkcji za pomocą notacji duże O, 
+przyjmując, że argumentem jest liczba elementów na stercie 
+określona wartością parametru Last. 
+Odp.:  O(Last), O(Last/2), O(0.5*Last) 
+Zad. 6. Baza danych zawiera 3 następujące tabele:  
+CREATE TABLE Prac 
+( Wydz CHAR(5),  Nazw VARCHAR(40), 
+  Ext  INT ); /* Ext jest kluczem */ 
+CREATE TABLE Urlop 
+( Wew  INT,  /* Wew jest kluczem */ 
+  Dni  INT ); 
+CREATE TABLE Wykaz 
+( Nazw VARCHAR(40),  Dni  INT ); 
+Tabela Wykaz jest pusta, a tabela Urlop zawiera 5 wierszy 
+i średnia wartość w jej kolumnie Dni jest równa 30. Jaki 
+będzie wynik wykonania następujących poleceń: 
+UPDATE Urlop SET Dni= Dni + 5 
+       WHERE Wew == 2013; 
+INSERT INTO Wykaz 
+SELECT Nazw, Dni FROM Prac, Urlop 
+       WHERE Ext == Wew; 
+SELECT AVG(Dni) FROM Wykaz; 
+Odp.:  31 
+Zad. 7. Którego ciągu NIE da się wywieść z podanej 
+gramatyki? Wskaż odpowiednią literę. S jest początkiem. 
+Produkcje: 
+Ciągi znaków: 
+S → 1 S 3 
+S → D 
+D → 2 
+D → D 2 
+a)  1 2 3 
+b)  1 2 2 3 
+c)  1 1 2 3 3 
+d)  1 2 3 3 
+Odp.:  d  
+Zad. 8. Dla poniższej tabeli podaj nazwę kolumny, która 
+powinna być związana z korzeniem drzewa decyzyjnego. 
+Outlook   Temp  Wind   Decision 
+Sunny     Hot   Weak     No 
+Sunny     Hot   Weak     No 
+Overcast  Hot   Weak     No 
+Rain      Mild  Weak     No 
+Rain      Cool  Strong   Yes 
+Rain      Cool  Strong   Yes 
+Overcast  Hot   Strong   Yes 
+Rain      Mild  Strong   Yes 
+Odp.: Wind 
+0 
+0 
+0 
+0 

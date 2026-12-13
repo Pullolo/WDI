@@ -1,0 +1,106 @@
+=== PAGE 1 ===
+Ocena: |____|____|____|____|____|____|____| = |______|                    Wprowadzenie do inf. – Test – 2025-12-19 
+- 1 - 
+ 
+Imię i nazwisko: …………………………….................………… Indeks: ………………….. 
+Zad. 1. Jaki będzie wynik działania poniższego programu? 
+def F(n): 
+    if n < 2: return 1 
+    else: return F(n-1) + F(n-2) 
+def Log(n, f): 
+    # n - number; f - function 
+    x=0 
+    while f(x+1) < n: 
+          x+= 1 
+    return x 
+print(Log(F(6), F)) 
+Odp.:  .............................................................................  
+Zad 2. Problem podziału jednorodnego ciągu liczb jest 
+zdefiniowany następująco: 
+Dany jest ciąg, C, n takich samych liczb naturalnych (na 
+wejściu jest lista n liczb). Oto przykład danych wejściowych 
+dla n=4:  
+    33  33  33  33  
+Czy ciąg C można podzielić na dwie równe części, tzn. czy 
+istnieją ciągi liczbowe A, B takie że: 
+• ciągi A, B są zbudowane z elementów ciągu C; 
+• łączna suma elementów w ciągach A, B jest równa 
+sumie elementów w ciągu C; 
+• suma elementów ciągu A, jest równa sumie elementów 
+ciągu B? 
+Korzystając z notacji O() opisz pesymistyczną złożoność 
+obliczeniową tego problemu. 
+Odp.: .............................................................................. 
+Zad 3. Dana jest następująca sekwencja instrukcji: 
+push dx 
+push cx 
+mov  ax, -17 
+mul  bx 
+push ax 
+mov  ax, bx 
+mul  bx 
+pop  cx 
+add  ax, cx 
+add  ax, 30 
+pop  cx 
+pop  dx 
+Przed jej wykonaniem w rejestrze BX była liczba naturalna 
+mniejsza niż 32000, a po jej wykonaniu w rejestrze AX było 
+zero. Jaka mogła być początkowa wartość rejestru BX? 
+Wszystkie możliwe wartości podaj w systemie 
+heksadecymalnym i oddziel je między sobą przecinkami. 
+Aby uniknąć niepotrzebnych komplikacji załóż, że chodzi o 
+procesory 8086/80286 (takie były omawiane na wykładzie). 
+Ponadto bierzemy pod uwagę wyłącznie 16-bitową 
+zawartość rejestru AX; zawartość rejestru DX oraz flagi 
+procesora należy pominąć.  
+Odp.: .................................................................................  
+Zad. 4. Dany jest następujący program: 
+#include <stdio.h> 
+int main(){ 
+    union Real { 
+          float x; 
+          unsigned char y[4]; }; 
+    union Real z; 
+    int K; scanf("%d", &K); 
+    z.x= 1.0/8 + 1.0/32 + 1.0/K; 
+    printf("%x, %x\n", z.y[2],z.y[3]); 
+    return 0; } 
+Po jego wykonaniu otrzymano poniższy wynik: 
+40, 3e 
+Jaką liczbę podano na wejściu? 
+Odp.: ............................................................................ 
+Zad. 5. Wynikiem wykonania poniższego programu była 
+liczba 60. Jakie liczby mogły być na wejściu? Jeśli więcej niż 
+jedna, to oddziel je przecinkami. 
+#include <stdio.h> 
+int main(){ 
+    int A=3, B, *x=&A, *y=&B; 
+    scanf("%d", y);  
+    if (B/A == 2*A) 
+         B= 20; 
+    else *y= 1; 
+    printf("%d\n", (*x)*(*y)); 
+    return 0; } 
+Odp.: ..............................................................................  
+Zad. 6. Jaki będzie wynik działania poniższego programu? 
+import sys 
+import re 
+count1, count2 = 0, 0 
+L= ["-37", "x1", ".5", "+1e1", "6+5"] 
+for w in L: 
+    if re.search("^[^0-7][0-7]+", w): 
+       count1 += 1 
+    if re.search("[+-][0-7]+$", w): 
+       count2 += 1 
+print(count1, ",", count2) 
+Odp.: ..............................................................................  
+Zad. 7. Dany jest układ cyfrowy jak poniżej. Jaka będzie 
+wartość liczby 3-bitowej utworzonej przez wyjścia Y2, Y1, Y0 
+(Y2 jest bitem najbardziej znaczącym) w momencie t 
+zaznaczonym na wykresie? Liczbę tę podaj dziesiętnie. 
+Przyjmij, że przerzutniki D są wyzwalane zboczem 
+narastającym C, na początku Y2=Y1=Y0=0, a opóźnienia 
+propagacji pomijamy. Przebiegi sygnałów X i C są poniżej. 
+ 
+Odp.: ............................................................................... 

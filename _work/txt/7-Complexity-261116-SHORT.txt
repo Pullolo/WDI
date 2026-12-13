@@ -1,0 +1,1882 @@
+=== PAGE 1 ===
+Computational Complexity
+1
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+Computational 
+Complexity
+Jerzy Nawrocki
+Faculty of Computing & Telecommunications
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://suewhite.com.au/wp-
+content/uploads/2013/05/Timer-stopwatch-347x300.jpg/
+(2) 
+(3) 
+Repetitio est mater studiorum
+Introduction to Computing
+Object-oriented  
+Programming
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://vietnamnews.vn/opinion/op-ed/464464/reduced-class-size-a-must-to-
+better-education-quality.html
+Class
+Part 2
+Introduction to Computing
+(5) 
+OO Programming (5) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(6) 
+OO Programming (6) 
+class Stack{
+static constexpr int MAX= 10;
+inline static int Top= MAX;
+inline static int S[MAX];
+public:
+static void push(int e){
+S[--Top]= e; }
+static int  pop(){
+return S[Top++]; }
+static bool empty(){
+return Top == MAX;}
+};
+17
+Class as a module
+int main(void){
+int x; 
+while (scanf("%d", &x) == 1)
+Stack::push(x); 
+while (!Stack::empty()){
+x= Stack::pop();
+printf("%d  ", x); }
+printf("\n"); }
+
+=== PAGE 2 ===
+Computational Complexity
+2
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(7) 
+OO Programming (7) 
+17
+class Stack{
+int MAX, Top, *S;
+public:
+void push (int e){ S[--Top]= e; }
+int
+pop () { return S[Top++];  }
+bool empty(){ return Top == MAX;}
+Stack(int max){ Top= MAX= max;
+S= new int[max];}
+~Stack(){ delete[] S; }
+};
+Class as an object template
+int main(void){
+int x;
+Stack small(10);
+while (scanf("%d", &x) == 1){
+small.push(x); }
+while (!small.empty()){
+x= small.pop();
+printf("%d ", x); }
+printf("\n"); }
+Class (Stack)
+as a type
+Introduction to Computing
+(8) 
+OO Programming (8) 
+17
+class Stack{
+int MAX, Top, *S;
+public:
+void push (int e){ S[--Top]= e; }
+int
+pop () { return S[Top++];  }
+bool empty(){ return Top == MAX;}
+Stack(int max){ Top= MAX= max;
+S= new int[max];}
+~Stack(){ delete[] S; }
+};
+Class as an object template
+int main(void){
+int x;
+Stack *big = new Stack(1000);
+while (scanf("%d", &x) == 1){
+(*big).push(x); }
+while (!(*big).empty()){
+x= (*big).pop();
+printf("%d ", x); }
+printf("\n"); }
+Class (Stack)
+as a type
+Introduction to Computing
+(9) 
+OO Programming (9) 
+Alternative notation
+(*big).push(x);
+big->push(x);
+≡
+Introduction to Computing
+(10) 
+OO Programming (10) 
+class Stack:
+...
+@staticmethod
+def push(e):
+Stack.Top -= 1
+Stack.S[Stack.Top] = e
+@staticmethod
+def pop():
+e = Stack.S[Stack.Top]
+Stack.Top += 1
+return e
+@staticmethod
+def empty():
+return Stack.Top == Stack.MAX
+Class as a module
+import sys
+for line in sys.stdin:
+for x in line.split():
+Stack.push(int(x))
+while not Stack.empty():
+print(Stack.pop(), end="  ")
+Introduction to Computing
+(11) 
+OO Programming (11) 
+class Stack:
+def __init__(self, capac):
+self.MAX = capac
+self.Top = capac
+self.S = [0]*capac
+def push(self, e):
+self.Top -= 1
+self.S[self.Top] = e
+def pop(self):
+e = self.S[self.Top]
+self.Top += 1
+return e
+def empty(self):
+return self.Top == self.MAX
+Class as an object template
+small= Stack(10)
+for line in sys.stdin:
+for x in line.split():
+small.push(int(x))
+while not small.empty():
+print( small.pop(), end=" ")
+print()
+Introduction to Computing
+(12) 
+OO Programming (12) 
+Class diagram
+Stack
++push(e)
++pop()
++empty()
++ Public
+– Private
+# Protected 
+
+=== PAGE 3 ===
+Computational Complexity
+3
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(13) 
+OO Programming (13) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(14) 
+OO Programming (14) 
+Class diagram – Inheritance
+Stack
++push(e)
++pop()
++empty()
++ Public
+– Private
+# Protected 
+WindowStack
++Start()
++LookUp()
++Bottom()
+Introduction to Computing
+(15) 
+OO Programming (15) 
+Inheritance in C++ (1 of 2)
+class WindowStack: public Stack{
+protected:
+int Window;
+public:
+void Start(){
+Window= Top;
+return; }
+int  LookUp(){
+return S[Window++];}
+bool Bottom(){
+return Window == 0;}
+WindowStack(){
+return;}
+};
+class Stack{
+protected:
+int
+Top, S[MAX];
+public:
+void push (int e){
+S[--Top]= e;
+return; }
+int
+pop (){
+return S[Top++]; }
+bool empty(){
+return Top == MAX; }
+Stack(){
+Top= MAX; }
+};
+Subclass of Stack
+Introduction to Computing
+(16) 
+OO Programming (16) 
+Inheritance in C++ (2 of 2)
+int main(){
+int x; 
+WindowStack s;
+while(scanf("%d",&x) != EOF)
+s.push(x);
+s.Start();
+printf("%d  ", s.LookUp());
+printf("%d\n", s.LookUp());
+while(!s.empty())
+printf("%d  ",s.pop());
+printf("\n"); }
+Introduction to Computing
+(17) 
+OO Programming (17) 
+Inheritance in Python (1 of 2)
+class Stack:
+def __init__(self):
+self.S= [0]*MAX
+self.Top= MAX
+def Push(self, e):
+self.Top-= 1
+self.S[self.Top]= e
+def Pop(self):
+e= self.S[self.Top]
+self.Top += 1
+return e
+def Empty(self):
+return self.Top == MAX
+class WindowStack(Stack):
+def __init__(self):
+super().__init__()
+self.Window= 0
+def Start(self):
+self.Window= self.Top
+def LookUp(self):
+TMP= self.S[self.Window]
+self.Window += 1
+return TMP
+def Bottom(self):
+return self.Window == MAX
+Subclass of Stack
+Introduction to Computing
+(18) 
+OO Programming (18) 
+Inheritance in Python (2 of 2)
+s= WindowStack()
+for line in sys.stdin:
+for x in line.split():
+s.Push(x)
+s.Start()
+print(s.LookUp())
+print(s.LookUp())
+while not s.Empty():
+print(s.Pop()," ",end="")
+
+=== PAGE 4 ===
+Computational Complexity
+4
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(19) 
+OO Programming (19) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(20) 
+OO Programming (20) 
+Lists
+L= [2, 3, 5, 7]
+Index
+2
+3
+5
+7
+0
+1
+2
+3
+Introduction to Computing
+(21) 
+OO Programming (21) 
+val
+nxt
+0
+head
+7
+0
+v
+1
+List implementation
+NULL
+5
+2
+val
+nxt
+Introduction to Computing
+(22) 
+OO Programming (22) 
+Implementing lists in C
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Ele item;
+struct Ele {int   val;
+item *nxt;  };
+#define itemSize sizeof(item)
+item head= {0, NULL};
+val
+nxt
+NULL
+0
+head
+Introduction to Computing
+(23) 
+OO Programming (23) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(24) 
+OO Programming (24) 
+FIFO queue: First In First Out
+• insert(e):  append(e)
+• take():     pop(0)
+
+=== PAGE 5 ===
+Computational Complexity
+5
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(25) 
+OO Programming (25) 
+LIFO queue: Last In First Out
+• insert(e):  insert(0, e)
+• take():     pop(0)
+Introduction to Computing
+(26) 
+OO Programming (26) 
+insert(1879);
+Priority queue
+1990
+First
+NULL
+1984
+1879
+NULL
+1984
+First
+1990
+• insert(e)
+• takeMax()
+10
+21
+3
+1 16
+Introduction to Computing
+(27) 
+OO Programming (27) 
+x = takeMax();
+Priority queue
+1990
+First
+NULL
+1984
+1879
+NULL
+1984
+First
+1879
+• insert(e)
+• takeMax()
+10
+21
+3
+1 16
+Introduction to Computing
+(28) 
+OO Programming (28) 
+Heap
+maxHeap
++ Insert(e)
++ takeMax()
+Introduction to Computing
+(29) 
+OO Programming (29) 
+maxHeap
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+Value (Father) ≥Value (Son)
+Tree
+Binary
+Balanced
+Introduction to Computing
+(30) 
+OO Programming (30) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+150
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+
+=== PAGE 6 ===
+Computational Complexity
+6
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(31) 
+OO Programming (31) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+150
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(32) 
+OO Programming (32) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+150
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+40
+≤
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(33) 
+OO Programming (33) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+150
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(34) 
+OO Programming (34) 
+Quiz
+Introduction to Computing
+Computational 
+Complexity
+Jerzy Nawrocki
+Faculty of Computing & Telecommunications
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://suewhite.com.au/wp-
+content/uploads/2013/05/Timer-stopwatch-347x300.jpg/
+Introduction to Computing
+(36) 
+Computational Complexity (36) 
+Software quality model
+?
+
+=== PAGE 7 ===
+Computational Complexity
+7
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(37) 
+Computational Complexity (37) 
+ISO/IEC 25010: Software quality model
+https://iso25000.com/index.php/en/iso-25000-standards/iso-25010
+Introduction to Computing
+(38) 
+Computational Complexity (38) 
+Aim of the lecture
+• How to analyze the speed of an 
+algorithm with mathematical rigor?
+• What are the limits of computing?
+Introduction to Computing
+(39) 
+Computational Complexity (39) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Sorting
+The halting 
+problem
+Polynomial-time 
+reduction
+Introduction to Computing
+(40) 
+Computational Complexity (40) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Introduction to Computing
+(41) 
+Computational Complexity (41) 
+Heap
+maxHeap
++ Insert(e)
++ takeMax()
+Introduction to Computing
+(42) 
+Computational Complexity (42) 
+maxHeap
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+Value (Father) ≥Value (Son)
+Tree
+Binary
+Balanced
+
+=== PAGE 8 ===
+Computational Complexity
+8
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(43) 
+Computational Complexity (43) 
+Abstract data types
+Pointer-based implementation
+300
+120
+160
+60
+90
+150
+250
+nil
+nil
+struct Node {int Val;
+struct Node *Left;
+struct Node *Right;
+struct Node *Father;};
+struct Node *Root;
+Val
+Left
+Right
+Val
+Left
+Right
+Val
+Left
+Right
+Val
+Left
+Right
+Val
+Left
+Right
+Father
+Father
+Father
+Father
+Father
+nil
+Introduction to Computing
+(44) 
+Computational Complexity (44) 
+Dynamic storage allocation?
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+150
+malloc(..);
+Introduction to Computing
+(45) 
+Computational Complexity (45) 
+First-fit strategy
+-3
+4
+-2
+4
+Introduction to Computing
+(46) 
+Computational Complexity (46) 
+Array-based heap
+Pointer-less binary tree
+c
+a
+b
+e
+d
+g
+f
+k
+j
+i
+h
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+a
+1    2    3    4    5     6    7    8    9   10  11
+Introduction to Computing
+(47) 
+Computational Complexity (47) 
+Insert(150)
+Priority queue as a max-heap
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+150
+Value(Father) ≥Value(Son)
+Introduction to Computing
+(48) 
+Computational Complexity (48) 
+Insert(150)
+Priority queue as a max-heap
+90
+300
+250
+120
+160
+60
+150
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+40
+≤
+Value(Father) ≥Value(Son)
+
+=== PAGE 9 ===
+Computational Complexity
+9
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(49) 
+Computational Complexity (49) 
+Insert(150)
+Priority queue as a max-heap
+Where is my 
+father?
+http://hdwallpaperslovely.com/wp-content/gallery/child-baby-images/lovely_child-1920x1080.jpg
+Introduction to Computing
+(50) 
+Computational Complexity (50) 
+Array-based heap
+a
+b
+e
+d
+k
+j
+i
+h
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+a
+1    2    3
+4    5     6    7
+8    9   10  11
+c
+g
+f
+Pointer-less binary tree
+Father (x) = ?
+Introduction to Computing
+(51) 
+Computational Complexity (51) 
+Array-based heap
+c
+a
+b
+e
+d
+g
+f
+k
+j
+i
+h
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+a
+1    2    3    4    5
+6    7    8    9   10  11
+Pointer-less binary tree
+Father (x) = ?
+Introduction to Computing
+(52) 
+Computational Complexity (52) 
+Array-based heap
+a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+1    2    3    4    5     6    7    8    9   10  11
+(int)x/2
+C
+Python
+x // 2
+Pointer-less binary tree
+Father (x)= entier(x/2 )
+Father (6) = 3
+Father (7)= 3
+Father (10)= 5
+Father (11)= 5
+Introduction to Computing
+(53) 
+Computational Complexity (53) 
+Array-based heap
+a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+1    2    3    4    5     6    7    8    9   10  11
+Pointer-less binary tree
+0
+V
+Last
+Heap is empty.
+0
+Introduction to Computing
+(54) 
+Computational Complexity (54) 
+Array-based heap
+a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+1    2    3    4    5     6    7    8    9   10  11
+Pointer-less binary tree
+0
+V
+1
+Last
+Heap contains 1 item.
+a
+
+=== PAGE 10 ===
+Computational Complexity
+10
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(55) 
+Computational Complexity (55) 
+Array-based heap
+a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+1    2    3    4    5     6    7    8    9   10  11
+Pointer-less binary tree
+0
+V
+2
+Last
+Heap contains 2 items.
+a
+b
+Introduction to Computing
+(56) 
+Computational Complexity (56) 
+Array-based heap
+a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+1    2    3    4    5     6    7    8    9   10  11
+Pointer-less binary tree
+0
+V
+3
+Last
+Heap contains 3 items.
+a
+b
+c
+Introduction to Computing
+(57) 
+Computational Complexity (57) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Introduction to Computing
+(58) 
+Computational Complexity (58) 
+Sorting
+Heapsort
+Selection
+sort
+. . .
+Algorithm n
+Which of them is the fastest one?
+1   16   2   2    10
+16   10   2   2   1
+Introduction to Computing
+(59) 
+Computational Complexity (59) 
+Execution speed – How to describe it?
+Execution time
+It depends on:
+• the amount of data
+Introduction to Computing
+(60) 
+Computational Complexity (60) 
+Sorting – Impact of the amount of data 
+Input:       1   16   2   2   10
+Output:   16   10   2   2     1
+1  16   2
+1  16   2   35  12  7  
+21  15  14  33
+1  17  20  23  15
+Case 1
+Case 2
+n = 3
+n = 15
+
+=== PAGE 11 ===
+Computational Complexity
+11
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(61) 
+Computational Complexity (61) 
+Execution speed – How to describe it?
+Execution time
+It depends on:
+• the amount of data
+• type of computer (type of 
+microprocessor, cache 
+memory etc.)
+Introduction to Computing
+(62) 
+Computational Complexity (62) 
+Execution speed – How to describe it?
+Execution time
+It depends on:
+• the amount of data
+• type of computer (type of 
+microprocessor, cache 
+memory etc.)
+Number of 
+fixed-time steps
+Introduction to Computing
+(63) 
+Computational Complexity (63) 
+#include <stdio.h>
+#define MAX  100
+int main(void){
+int x, Top= MAX, Stack[MAX];
+while (scanf("%d", &x) == 1){
+Stack[--Top]= x;
+}
+while (Top < MAX){
+printf("%d
+", Stack[Top++]);
+}
+printf("\n");
+return 0;
+}
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi in the reverse order.
+How many
+steps?
+2n
+2n +1
+n
+Is this distinction
+really important?
+Introduction to Computing
+(64) 
+Computational Complexity (64) 
+When the size of input data is big …
+y= x3 y= 2x
+y= x2
+y= x +3
+IMPORTANT: Any 
+quadratic function 
+grows faster than 
+linear one, cubic 
+faster than 
+quadratic etc.
+UNIMPORTANT:
+Constant 
+coefficients
+Introduction to Computing
+(65) 
+Computational Complexity (65) 
+How to treat this with 
+mathematical rigor?
+Introduction to Computing
+(66) 
+Computational Complexity (66) 
+O(n)
+A non-negative function f(x) is of order of another 
+non-negative function g(x)
+f(x) is O(g(x))
+iff there exists a constant C such that for almost 
+all* non-negative values of x the following 
+inequality holds:
+f(x) ≤ C∙g(x).
+* Almost all = all except a finite number
+
+=== PAGE 12 ===
+Computational Complexity
+12
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(67) 
+Computational Complexity (67) 
+O(n)
+A non-negative function f(x) is of order of another non-
+negative function g(x)
+f(x) is O(g(x))
+when, neglecting constant coefficients,
+f(x) is growing not faster than g(x).
+Introduction to Computing
+(68) 
+Computational Complexity (68) 
+Examples
+f(x)=2x is
+O(x)
+f(x)=2x2 + 3x +1  is
+O(x2)
+f(x)= 15 is
+O(1)
+Introduction to Computing
+(69) 
+Computational Complexity (69) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Sorting
+Introduction to Computing
+(70) 
+Computational Complexity (70) 
+In this lecture
+Worst
+Average
+case
+time complexity
+execution time
+space complexity
+memory consumption
+Introduction to Computing
+(71) 
+Computational Complexity (71) 
+Combined computation
+O(max(f(n), g(n)))
+Computation
+1
+O(f(n))
+Computation
+2
+O(g(n))
+Introduction to Computing
+(72) 
+Computational Complexity (72) 
+Puzzle
+What is the time complexity of the push function?
+#define MAX 100
+int Top, Stack[MAX];
+void push (int e){
+Top= Top – 1;
+Stack[Top] = e;
+return;
+}
+O(1)
+
+=== PAGE 13 ===
+Computational Complexity
+13
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(73) 
+Computational Complexity (73) 
+#include <stdio.h>
+#define MAX  100
+int main(void){
+int x, Top= MAX, Stack[MAX];
+while (scanf("%d", &x) != EOF){
+Stack[--Top]= x;
+}
+while (Top < MAX){
+printf("%d
+", Stack[Top++]);
+}
+printf("\n");
+return 0;
+}
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi in the reverse order.
+How many
+steps?
+2n
+2n +1
+n
+Introduction to Computing
+(74) 
+Computational Complexity (74) 
+#include <stdio.h>
+#define MAX  100
+int main(void){
+int x, Top= MAX, Stack[MAX];
+while (scanf("%d", &x) != EOF){
+Stack[--Top]= x;
+}
+while (Top < MAX){
+printf("%d
+", Stack[Top++]);
+}
+printf("\n");
+return 0;
+}
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi in the reverse order.
+How many
+steps?
+O(n)
+O(n)
+Introduction to Computing
+(75) 
+Computational Complexity (75) 
+#include <stdio.h>
+#define MAX  100
+int main(void){
+int x, Top= MAX, Stack[MAX];
+while (scanf("%d", &x) != EOF){
+Stack[--Top]= x;
+}
+while (Top < MAX){
+printf("%d
+", Stack[Top++]);
+}
+printf("\n");
+return 0;
+}
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi in the reverse order.
+How many
+steps?
+O(n)
+Introduction to Computing
+(76) 
+Computational Complexity (76) 
+High school curriculum – Sorting
+https://depositphotos.com/pl/
+vectors/szko%C5%82a.html
+Basic level:
+• Insertion sort
+• Bubble sort
+Extended level:
+• Merge sort
+1   16   2   2    10
+16   10   2   2   1
+Introduction to Computing
+(77) 
+Computational Complexity (77) 
+Sorting
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+1   16   2   2    10
+16   10   2   2   1
+Introduction to Computing
+(78) 
+Computational Complexity (78) 
+Heapsort
+1)  insert, insert, ... insert
+2)  takeMax, takeMax, ..., takeMax
+1   16   2   2    10
+16   10   2   2   1
+
+=== PAGE 14 ===
+Computational Complexity
+14
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(79) 
+Computational Complexity (79) 
+. . .
+#include <stdio.h>
+int main(void){
+int x;
+while (scanf("%d", &x) != EOF){
+insert(x);
+}
+while (!empty()){
+printf("%d
+", takeMax());
+}
+printf("\n");
+return 0; }
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi sorted from max to min.
+Heapsort
+Introduction to Computing
+(80) 
+Computational Complexity (80) 
+Question
+Worst-case time complexity of heapsort?
+Worst-case time complexity of insert()?
+Introduction to Computing
+(81) 
+Computational Complexity (81) 
+Insert(150)
+150
+300
+250
+120
+160
+60
+90
+70
+22
+18
+130
+40
+Introduction to Computing
+(82) 
+Computational Complexity (82) 
+Question
+Worst-case time complexity of heapsort?
+Worst-case time complexity of insert()?
+How the hight of the tree, h, depends on 
+the number of nodes, n?
+Introduction to Computing
+(83) 
+Computational Complexity (83) 
+#Nodes
+Height
+2 ..  3             1
+4 ..  7             2
+8 .. 15            3
+. . .             . . .
+2h .. (2h+1 – 1)      h
+150
+300
+250
+120
+160
+60
+90
+70
+22
+18
+130
+40
+n = #Nodes
+n = 2h • ε
+1 ≤ ε < 2
+n/ε = 2h
+log2 n/ε = h
+h = log2 n – log2 ε
+h = O(log2 n)
+Introduction to Computing
+(84) 
+Computational Complexity (84) 
+. . .
+#include <stdio.h>
+int main(void){
+int x;
+while (scanf("%d", &x) != EOF){
+insert(x);
+}
+while (!empty()){
+printf("%d
+", takeMax());
+}
+printf("\n");
+return 0; }
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi sorted from max to min.
+Heapsort
+n O(log n) ➔
+O(n log n)
+O(log n)
+
+=== PAGE 15 ===
+Computational Complexity
+15
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(85) 
+Computational Complexity (85) 
+Question
+Worst-case time complexity of heapsort?
+Worst-case time complexity of insert()?
+Worst-case time complexity of takeMax?
+Introduction to Computing
+(86) 
+Computational Complexity (86) 
+TakeMax()
+150
+120
+160
+60
+90
+70
+22
+18
+130
+40
+250
+Priority queue as a max-heap
+Introduction to Computing
+(87) 
+Computational Complexity (87) 
+. . .
+#include <stdio.h>
+int main(void){
+int x;
+while (scanf("%d", &x) != EOF){
+insert(x);
+}
+while (!empty()){
+printf("%d
+", takeMax());
+}
+printf("\n");
+return 0; }
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi sorted from max to min.
+Heapsort
+n O(log n) ➔
+O(n log n)
+O(log n)
+n O(log n) ➔
+O(n log n)
+O(1)
+Introduction to Computing
+(88) 
+Computational Complexity (88) 
+. . .
+#include <stdio.h>
+int main(void){
+int x;
+while (scanf("%d", &x) != EOF){
+insert(x);
+}
+while (!empty()){
+printf("%d
+", takeMax());
+}
+printf("\n");
+return 0; }
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi sorted from max to min.
+Heapsort
+n O(log n) ➔
+O(n log n)
+n O(log n) ➔
+O(n log n)
+O(n log n)
+TOTAL:
+Introduction to Computing
+(89) 
+Computational Complexity (89) 
+Question
+Worst-case time complexity of heapsort?
+Worst-case time complexity of insert()?
+Worst-case time complexity of takeMax?
+O(n log n)
+Introduction to Computing
+(90) 
+Computational Complexity (90) 
+#define  MaxSize 100
+#define  NONE -1
+#include <stdio.h>
+int S[MaxSize], Last=-1;
+int IndexMax(void){
+int i, Max;
+Max= 0;
+for(i=1; i<=Last; i++)
+if(S[Max] < S[i]) Max= i;
+return Max;
+}
+int main(void){
+int i,Max, Indx;
+for(; scanf("%d",&S[++Last]) != EOF;)
+;
+for(i=1; i <= Last; i++){
+Max= S[Indx=IndexMax()];
+S[Indx]= NONE;
+printf("%d,  ", Max);
+}
+return 0;}
+Selection sort
+
+=== PAGE 16 ===
+Computational Complexity
+16
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(91) 
+Computational Complexity (91) 
+#define  MaxSize 100
+#define  NONE -1
+#include <stdio.h>
+int S[MaxSize], Last=-1;
+int IndexMax(void){
+int i, Max;
+Max= 0;
+for(i=1; i<=Last; i++)
+if(S[Max] < S[i]) Max= i;
+return Max;
+}
+int main(void){
+int i,Max, Indx;
+for(; scanf("%d",&S[++Last]) != EOF;)
+;
+for(i=1; i <= Last; i++){
+Max= S[Indx=IndexMax()];
+S[Indx]= NONE;
+printf("%d,  ", Max);
+}
+return 0;}
+Selection sort
+Introduction to Computing
+(92) 
+Computational Complexity (92) 
+#define  MaxSize 100
+#define  NONE -1
+#include <stdio.h>
+int S[MaxSize], Last=-1;
+int IndexMax(void){
+int i, Max;
+Max= 0;
+for(i=1; i<=Last; i++)
+if(S[Max] < S[i]) Max= i;
+return Max;
+}
+int main(void){
+int i,Max, Indx;
+for(; scanf("%d",&S[++Last]) != EOF;)
+;
+for(i=1; i <= Last; i++){
+Max= S[Indx=IndexMax()];
+S[Indx]= NONE;
+printf("%d,  ", Max);
+}
+return 0;}
+Selection sort
+Introduction to Computing
+(93) 
+Computational Complexity (93) 
+. . .
+#include <stdio.h>
+int main(void){
+int x;
+while (scanf("%d", &x) != EOF){
+push(x);
+}
+while (!empty()){
+printf("%d
+", pop());
+}
+printf("\n");
+return 0; }
+Write a C program that reads integers x1, .., xn and displays
+the sequence xi in the reverse order.
+Homework: What is
+worst-case complexity
+of the main function? 
+Introduction to Computing
+(94) 
+Computational Complexity (94) 
+Stack implemented as an array
+typedef int Bool;
+#define MAX 100
+int Top= MAX, Stack[MAX];
+void push (int e){
+Stack[--Top]= e;
+return;
+}
+int pop (){
+return Stack[Top++];
+}
+Bool empty (){
+return Top == Max;
+}
+int main(void){
+. . .
+}
+Introduction to Computing
+(95) 
+Computational Complexity (95) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Polynomial-time 
+reduction
+Introduction to Computing
+(96) 
+Computational Complexity (96) 
+Knapsack problem
+Items:        weight wi, and value vi
+Knapsack: capacity C
+Optimization problem: What is the maximum total value of 
+items one can put into the knapsack?
+Decision problem:  Can we put subset of items of the total
+value not less than K?
+
+=== PAGE 17 ===
+Computational Complexity
+17
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(97) 
+Computational Complexity (97) 
+Partition problem
+Each item has a size si.
+Decision problem: Can the set be split into 2 subsets
+of the same total size?
+Introduction to Computing
+(98) 
+Computational Complexity (98) 
+Problem reduction
+wi = si
+vi = si
+C = 0.5 Σ si
+K = 0.5 Σ si
+No polynomial-
+time algorithm
+Polynomial-time
+?
+Introduction to Computing
+(99) 
+Computational Complexity (99) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+The halting 
+problem
+Introduction to Computing
+(100) 
+Computational Complexity (100) 
+Computational intractability
+Permutation of a set = a sequence of all its elements (each one appears 
+only once)
+Permutations of {A}: A
+Permutations of {A, B}: BA, AB
+Permutations of {A, B, C}: CBA, BCA, BAC
+CAB, ACB, ABC
+C(1) = 1 ns
+C(2) = 2 • C(1) = 2 ns
+C(3) = 3 • C(2) = 6 ns
+C(n) = n • C(n-1) = n! • C(1)
+. . .
+C(26) = …?
+C(26)  ≈  12  788  288  741  years
+Introduction to Computing
+(101) 
+Computational Complexity (101) 
+Auxiliary problem
+I can see 
+into the future.
+Fortune-teller
+https://co.pinterest.com/pin/4459
+26800582456635/
+How to prove she’s wrong?
+Introduction to Computing
+(102) 
+Computational Complexity (102) 
+Halting problem
+prog= '''
+while WillHalt(prog):
+pass
+print(13)
+'''
+def WillHalt(p):
+The halting problem is 
+undecidable.
+
+=== PAGE 18 ===
+Computational Complexity
+18
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(103) 
+Computational Complexity (103) 
+Alan Turing (1912-1954)
+https://en.wikipedia.org/wiki/Alan_Turing
+On Computable Numbers, with 
+an Application to the 
+Entscheidungsproblem, 
+Proceedings of the London 
+Mathematical Society, 1936
+The halting problem is 
+undecidable.
+Introduction to Computing
+(104) 
+Computational Complexity (104) 
+Universal Turing Machine
+R
+S0
+1
+1
+R
+S0 …
+Δ
+1
+0
+S0
+0
+0
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Parz> <1, R, Niep>
+-
+1
+b
+Program
+Data
+Introduction to Computing
+(105) 
+Computational Complexity (105) 
+Halting problem
+prog= '''
+while WillHalt(prog):
+pass
+print(13)
+'''
+def WillHalt(p):
+The halting problem is 
+undecidable.
+We are not able to analyse 
+every program in an 
+automatic way.
+Introduction to Computing
+(106) 
+Computational Complexity (106) 
+Fermat’s Last Theorem
+p= 2
+def Fermat():
+a= 2
+while True:
+b= 2
+while b <= a:
+sum= a**p + b**p
+if int((sum)**(1/p))**p == sum:
+return (a, b)
+else:
+b+= 1
+a+= 1
+print(Fermat())
+https://en.wikipedia.org/wiki/Andrew_Wiles
+Sir Andrew 
+Wiles
+(4, 3)
+an + bn =  cn for n > 2
+Introduction to Computing
+(107) 
+Computational Complexity (107) 
+Fermat’s Last Theorem
+p= 3
+def Fermat():
+a= 2
+while True:
+b= 2
+while b <= a:
+sum= a**p + b**p
+if int((sum)**(1/p))**p == sum:
+return (a, b)
+else:
+b+= 1
+a+= 1
+print(Fermat())
+https://en.wikipedia.org/wiki/Andrew_Wiles
+Sir Andrew 
+Wiles
+an + bn =  cn for n > 2
+If the halting problem was decidable …
+Introduction to Computing
+(108) 
+Computational Complexity (108) 
+Summary
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Sorting
+The halting 
+problem
+Polynomial-time 
+reduction

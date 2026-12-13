@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:06,384
+Śledzimy program linijka po linijce. Najpierw do rejestru A X wpisujemy pięć.
+
+2
+00:00:06,834 --> 00:00:11,994
+Potem do B X trzy, a następnie dodajemy: A X równa się osiem.
+
+3
+00:00:12,444 --> 00:00:18,396
+Instrukcja mul mnoży A X przez B X. Wynik to dwadzieścia cztery, czyli osiemnaście szesnastkowo.
+
+4
+00:00:19,246 --> 00:00:23,758
+Kod w Pythonie i w C, z kolorowaniem składni i numerami linii.
+

@@ -1,0 +1,96 @@
+=== PAGE 1 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin – 2024-02-07 
+- 1 - 
+ 
+Imię i nazwisko: ………………………………..………… Indeks: ……………….. Grupa: …….. 
+Zad. 1. (10 pkt.) Dany jest program w języku C: 
+#include <stdio.h> 
+int main(){ 
+    union Real { 
+          float x; 
+          unsigned char y[4]; }; 
+    union Real z; 
+    scanf("%f", &z.x); 
+    z.x -= 3; 
+    printf("%x, %x, %x, %x\n", 
+           z.y[3],z.y[2],z.y[1],z.y[0]);} 
+Po jego wykonaniu otrzymano następujący wynik: 
+40, 80, 0, 0 
+Jaka liczba była na wejściu? 
+Odp.:   
+Zad 2. (10 pkt.) Jaka będzie heksadecymalna wartość rejestru 
+AX po wykonaniu następującej sekwencji instrukcji 
+(wykonanie zaczyna się od instrukcji o etykiecie _start): 
+f: sub  ax, sp  
+   pop  bx 
+   pop  bx 
+   sub  ax, 1 
+   ret 
+   printReg ax 
+   return0 
+e:  
+   call f 
+   add  ax, 5 
+   ret 
+_start: 
+   mov  dx, 2 
+   mov  ax, sp   
+   call e 
+   mul  dx 
+   add  ax, dx 
+   printReg ax 
+   return0 
+Odp.: AX =  
+Zad. 3. (10 pkt.) Tekst programu w języku C z zad. 1 
+przetworzono następującym programem w AWK: 
+/un/        {OK= 1;} 
+OK && /[;]/ {OK=0; } 
+OK          {print $3, $2;} 
+            {OK= 0;} 
+Jaka będzie wynik działania tego programu?  
+Odp.:   
+ 
+Zad. 4. (10 pkt.) Poniższy układ cyfrowy zawiera dwa 
+multipleksery. Każdy z nich ma po 2 wejścia danych D0 i D1 
+odpowiadające wartościom 0 i 1 na linii adresowej. 
+Początkowa wartość sygnału Y (pochodząca z wyjścia 
+przerzutnika typu D) jest równa zeru. Jakie wartości mają 
+mieć sygnały wejściowe A, B, C, aby wartością Y było 1? 
+ 
+Odp.: A=      B=     C=    
+Zad. 5. (10 pkt.) Sekwencję instrukcji asemblerowych z zad. 2 
+przetworzono następującym programem w AWK: 
+/call/                  {next;} 
+NF > 2 && $NF ~/[^0-9]/ {$NF= "cx"; 
+                         print $0; 
+                         next;} 
+                        {print $0;} 
+Jaka powinna być początkowa wartość rejestru CX, aby po 
+wykonaniu tak zmodyfikowanej sekwencji instrukcji końcowa 
+wartość rejestru AX była równa 000C, czyli 12 dziesiętnie?  
+Odp.: CX =  
+Zad. 6. (10 pkt.) Na wejście poniższego programu podano 16 
+pierwszych liczb Fibonacciego w kolejności od największej do 
+najmniejszej. Jaki będzie wynik działania tego programu? 
+import sys 
+H= [0]       # H jak Heap 
+Count= 0 
+def insert(e): 
+    global Count 
+    H.append(e) 
+    son= len(H) - 1 
+    while son >= 2: 
+       Count+= 1 
+       dad= son//2 
+       if H[son] <= H[dad]: 
+          break 
+       tmp= H[son] 
+       H[son]= H[dad] 
+       H[dad]= tmp 
+       son= dad 
+for line in sys.stdin: 
+    for x in line.split(): 
+        insert(int(x)) 
+print(Count) 
+Odp.:   
+ 

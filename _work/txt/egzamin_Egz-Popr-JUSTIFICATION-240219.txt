@@ -1,0 +1,320 @@
+=== PAGE 1 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin popr. – 2024-02-19 
+- 1 - 
+ 
+Imię i nazwisko: ………………………………..………… Indeks: ……………….. Grupa: …….. 
+ 
+Zad. 1. (10 pkt.) Dany jest następujący multiplekser: 
+ 
+D0  
+ 
+ 
+ 
+ 
+A1 A0 
+Y 
+ 
+D1  
+ 
+ 
+ 
+ 
+0 
+0 
+0 
+ 
+D2 
+Multiplekser 
+Y 
+ 
+0 
+1 
+0 
+ 
+D3  
+ 
+ 
+ 
+ 
+1 
+0 
+1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1 
+1 
+1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+A1 
+A0 
+ 
+ 
+ 
+ 
+ 
+Wpisz do tabelki wartości Y w zależności od A1, A0. 
+Uzasadnienie 
+Z rysunku wynika, że Y = A1. Stąd taki wynik jak w tabelce.  
+□ 
+Zad. 2. (10 pkt.) Jaką liczbę trzeba podać na wejście, aby 
+poniższy program wyświetlił komunikat „YES”? 
+main(){ 
+  int n, F[10]; 
+  F[0]=1; F[1]=1; 
+  for (int i=2; i<10; i++) 
+      F[i]= F[i-1] + F[i-2]; 
+  scanf("%d", &n); 
+  if (3*n+10 == F[n]) printf ("YES"); 
+  } 
+Odp.:  ………………………….. 
+Uzasadnienie 
+Niech w(n) = 3*n + 10. Poniższą tabelkę wypełniamy od lewej 
+do prawej, aż uzyskamy w(n) = F(n): 
+F[n] 
+1 
+1 
+2 
+3 
+5 
+8 
+13 
+21 
+34 
+w(n) 
+10 
+13 
+16 
+19 
+22 
+25 
+28 
+31 
+34 
+n 
+0 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+□ 
+Zad. 3a. (5 pkt.) Uzupełnij poniższą sekwencję instrukcji tak, 
+by była równoważna instrukcji ax %= 2 języka C (załóż, że 
+wartością ax są tylko liczby naturalne): 
+   push cx 
+   push dx 
+   mov  cx, 2 
+   sub  _________ 
+   div  cx 
+   mov  ax, dx 
+   pop  dx 
+   pop  cx 
+Uzasadnienie 
+W instrukcji div dzielna jest 32-bitowa i znajduje się w 
+rejestrach DX:AX. Skoro w naszym przypadku dzielna jest 
+tylko w rejestrze AX (czyli jest 16-bitowa), zatem należy 
+rejestr DX wyzerować. Można to zrobić na wiele sposobów. 
+Oto kilka z nich: 
+(1)  mov dx, 0  ; dx= 0 
+(2)  xor dx, dx ; dx= dx ^ dx 
+(3)  sub dx, dx ; dx= dx - dx 
+W przypadku instrukcji (3) do rejestru dx trafi wartość 
+wyrażenia dx – dx, czyli 0. Ponieważ w naszej sekwencji jest 
+już sub, zatem chodzi o instrukcję (3).  
+□ 
+Zad. 3b. (5 pkt.) Powyższe instrukcje można zastąpić jedną, 
+która robi dokładnie to samo. Napisz ją: 
+Odp.:  ___________________________  
+Uzasadnienie 
+Wartością wyrażenia ax % 2  jest 0 jeśli w AX jest liczba 
+parzysta, albo 1 jeśli w AX jest liczba nieparzysta. Ponieważ 
+AX zawiera reprezentację binarną danej liczby, to wartość 
+wyrażenia ax % 2 jest równa najmniej znaczącemu bitowi tej 
+liczby. Zatem wystarczy wyzerować wszystkie bity AX poza 
+skrajnie prawym (najmniej znaczącym), co można osiągnąć za 
+pomocą instrukcji 
+and ax, 1 ; 1 = 0x0001 
+□ 
+Zad. 4. (10 pkt.) Plik tekstowy zawiera poniższy nagłówek: 
+Dane osobowe: 
+oraz ciąg wierszy, z których każdy zawiera nazwisko i adres 
+mailowy albo adres mailowy i nazwisko. Należy napisać 
+program w języku AWK, który uporządkuje dane w wierszach 
+tak, aby zawsze najpierw było nazwisko, a potem adres 
+mailowy. Na przykład dla pliku wejściowego: 
+Dane osobowe: 
+Nawrocki  jan.nawrocki@firma.pl 
+ewa.kowal@money.pl  Kowal 
+powinniśmy uzyskać następujący plik wynikowy: 
+Nawrocki  jan.nawrocki@firma.pl 
+Kowal  ewa.kowal@money.pl   
+Jak widać, nagłówek został pominięty.  
+Uzupełnij poniższy program w AWK tak, aby uporządkował 
+wiersze w opisany powyżej sposób. 
+$1 ~ /@/   
+{ print $2, $1; } 
+$2 ~ /@/   
+{ print $1, $2; } 
+ 
+ 
+dx, dx 
+8 
+and ax, 1 
+
+=== PAGE 2 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin popr. – 2024-02-19 
+- 2 - 
+ 
+ 
+Uzasadnienie 
+Są dwa znaki, które występują w adresie mailowym, ale nie 
+występują w nazwisku: kropka i ampersand. Znaki te nie 
+występują również w pierwszym wierszu.  
+Jeśli któryś z tych znaków występuje w pierwszym polu ($1), 
+to pola trzeba przestawić wykonując instrukcję 
+{ print $2, $1; }, jeśli zaś któryś z tych znaków występuje w 
+drugim polu ($2), należy wykonać instrukcję { print $1, $2; }. 
+Zatem oprócz wcześniej przedstawionego rozwiązania, 
+poprawnym rozwiązaniem jest również następujący program: 
+$1 ~ /\./ {print $2, $1;} 
+$2 ~ /\./ {print $1, $2;} 
+a także: 
+$1 ~ /[.]/ {print $2, $1;} 
+$2 ~ /[.]/ {print $1, $2;} 
+oraz jego odmiana ze znakiem ampersand (nieco 
+nadmiarowa): 
+$1 ~ /[@]/ {print $2, $1;} 
+$2 ~ /[@]/ {print $1, $2;} 
+□ 
+Zad. 5. (10 pkt.) Para rejestrów DX:AX zawiera liczbę 
+rzeczywistą reprezentowaną zgodnie ze standardem IEEE 754 
+(wykładnik, ang. exponent, jest w rejestrze DX). Poniższa 
+sekwencja instrukcji ma zmienić znak reprezentowanej liczby 
+na przeciwny. Na przykład, jeśli na początku rejestry DX:AX 
+zawierały liczbę -4.0, to po wykonaniu tych instrukcji 
+rejestry te powinny zawierać liczbę 4.0).  
+   mov  bx, dx 
+   and  dx, 0x7FFF 
+   ???  bx, ****** 
+   or   dx, bx 
+Jaką nazwę instrukcji należy wstawić w miejsce ??? i operand 
+w miejsce *****, aby te instrukcje spełniały swoją rolę? 
+Odp.: W miejsce ??? należy wstawić: ______   
+           W miejsce ***** należy wstawić: __________  
+Uzasadnienie 
+Z treści zadania wynika, że bit znaku liczby jest najbardziej 
+znaczącym (skrajnie lewym) bitem rejestru DX i to ten bit 
+należy zanegować. Druga instrukcja (and) powoduje 
+wyzerowanie tego bitu, a pozostałe bity DX pozostają 
+niezmienione. Aby instrukcja ostatnia instrukcja (or) 
+poprawnie wpisała zanegowaną wartość tego bitu, 
+najbardziej znaczący bit BX musi być negacją początkowego 
+bitu znaku, a pozostałe bity BX muszą być równe zeru – dzięki 
+temu tylko najstarszy bit DX zmieni swoją wartość. Do 
+negowania fragmentów sekwencji bitów (np. fragmentu 
+rejestru BX) bardzo dobrze nadaje się instrukcja xor. Ma ona 
+dwa argumenty. Jeśli jeden z nich potraktujemy jako maskę i 
+pewne jej bity ustawimy na 1 a inne na 0, to tam gdzie będzie 
+jedynka nastąpi zanegowanie bitu, a tam gdzie w masce 
+będzie 0 wartość nie ulegnie zmianie (wynika to z tabeli 
+prawdy dla operacji XOR, ang. exclusive or). Ponieważ nam 
+chodzi o zanegowanie najstarszego bitu BX, możemy to 
+osiągnąć za pomocą instrukcji 
+   xor  bx, 0x8000 
+(liczba 0x8000 ma najstarszy bit ustawiony na 1, a pozostałe 
+są zerami).  
+□ 
+Zad. 6. (10 pkt.) W poniższym programie pominięto 
+deklaracje import i definicję funkcji run2par (jest taka sama, 
+jak prezentowana na wykładzie), ale dodano numery linii.  
+(01) def reader(n): 
+(02)     global numRe 
+(03)     mutex.acquire() 
+(04)     numRe += 1 
+(05)     if numRe == 1: 
+(06)        db.acquire() 
+(07)     mutex.release() 
+(08)     if n == 1: time.sleep(1) 
+(09)     numRe -= 1 
+(10)     if numRe == 0: 
+(11)        db.release() 
+(12) def writer(n): 
+(13)     global writerNum 
+(14)     db.acquire() 
+(15)     writerNum += 1 
+(16)     if writerNum == 2: 
+(17)        print("Error: 2 writers") 
+(18)     if n == 1: time.sleep(1) 
+(19)     writerNum -= 1 
+(20)     db.release() 
+(21) mutex = threading.Semaphore(1) 
+(22) db    = threading.Semaphore(1) 
+(23) numRe = 0 
+(24) writerNum = 0 
+(25) run2par(reader, 1, reader, 2) 
+(26) run2par(writer, 1, writer, 2) 
+Po wykonaniu tego programu standardowe wyjście jest 
+puste. Podaj numer linii, przed którą wystarczy wstawić 
+    if n==2: time.sleep(2) 
+aby na standardowym wyjściu pojawił się tekst: 
+     Error: 2 writers 
+Odp.: Instrukcję tę należy wstawić przed linię numer ____ 
+xor 
+0x8000 
+10 
+
+=== PAGE 3 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do inf. – Egzamin popr. – 2024-02-19 
+- 3 - 
+ 
+ 
+Uzasadnienie 
+Tekst Error: 2 writers pojawi się tylko wtedy, gdy do sekcji 
+krytycznej wejdą naraz obaj pisarze (writers), bo tylko wtedy 
+zmienna writerNum będzie miała wartość 2. Aby tak się stało, 
+czytelnicy (readers) muszą podnieść semafor db na poziom 2, 
+a tak się stanie, jeśli dla każdego z nich tuż przed wykonaniem 
+db.release() zmienna numRe będzie miała wartość 0. Jak do 
+tego doprowadzić?   
+Z definicji funkcji reader wynika, że czytelnik reader(1) 
+wykonuje operację db.acquire() i zasypia, co powoduje 
+przejście systemu do wykonywania wątku reader(2). Obaj 
+pisarze, jeśli nawet dojdzie do ich uruchomienia, zostaną 
+natychmiast zablokowani na semaforze db, który został 
+opuszczony przez reader(1), a reader(2) omija ten semafor, 
+bo przy sprawdzeniu warunku w linii (05) wartość numRe jest 
+równa 2. Aby dla obu czytelników wartość numRe w 
+momencie wykonania instrukcji if z linii (10) była równa 0, 
+reader(2) musi zasnąć między liniami kodu (09) a (10), czyli 
+po zmniejszeniu wartości numRe do 1, ale przed 
+sprawdzeniem warunku wykonania db.release. Wtedy 
+reader(1), po obudzeniu, zmniejszy wartość numRe do zera i 
+w związku z tym wykona operację db.release z linii (11). 
+Podobnie reader(2) po obudzeniu, będąc między liniami (09) 
+a (10), będzie miał wartość numRe równą 0 i wykona 
+operację db.release().  
+Z powyższej analizy wynika, że instrukcję  
+    if n==2: time.sleep(2) 
+która powoduje zaśnięcie czytelnika reader(2) na dwie 
+sekundy, należy wstawić przed linię (10). 
+ 

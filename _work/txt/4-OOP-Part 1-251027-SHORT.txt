@@ -1,0 +1,1550 @@
+=== PAGE 1 ===
+Object-oriented Programming – Part 1
+1
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+Object-oriented
+Programming
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://vietnamnews.vn/opinion/op-ed/464464/reduced-class-size-a-must-to-
+better-education-quality.html
+Class
+Part 1
+Introduction to Computing
+(2) 
+OO Programming (2) 
+Previous lecture
+Computers
+and
+Assembly Language
+Jerzy Nawrocki
+jerzy.nawrocki@put.poznan.pl
+Faculty of Computing & Telecom.
+Poznan University of Technology
+Introduction to Computing
+(4) 
+Aim of the course
+https://www.vecteezy.co
+m
+The aim is to help the students acquire 
+• programming skills, at least at the extended matura exam 
+level;
+• understand how programming constructs are implemented;
+• familiarize themselves with the most important computing 
+concepts
+NASM
+(5) 
+16-bit registers
+int ax, bx, cx, dx, si, di;
+AX
+3
+BX
+0
+CX
+7
+DX
+1
+SI 
+8
+DI
+2
+16 bits
+(6) 
+int eax, ebx, ecx, edx, esi, edi;
+EAX
+3
+EBX
+0
+ECX
+7
+EDX
+1
+ESI 
+8
+EDI
+2
+32 bits
+32-bit registers
+
+=== PAGE 2 ===
+Object-oriented Programming – Part 1
+2
+© Jerzy Nawrocki, Introduction to Computing
+(7) 
+Question
+mov  ax, 1
+; ax = 1;
+mov eax, 3
+; eax= 3;
+printReg ax
+; printf("%x\n", ax);
+return0      ; return 0;
+ax = 0003
+(8) 
+Overlap of the registers
+EAX
+3
+EBX
+0
+ECX
+7
+EDX
+1
+ESI 
+8
+EDI
+2
+32 bits
+3
+0
+7
+1
+8
+2
+AX
+BX
+CX
+DX
+SI 
+DI
+16 bits
+(9) 
+Basic NASM instructions
+d = s;
+ADD  d, s
+MOV  d, s
+SUB  d, s
+d = d + s;
+d = d – s;
+(dx:ax) = ax * z;
+DIV  z
+MUL  z
+ax = (dx:ax) / z;
+dx = (dx:ax) % z;
+c = -c;
+NEG  c
+JE  e
+JNL e
+JG  e
+JNE e
+JL  e
+JNG e
+JMP e
+Computers (10) 
+Conditional jumps
+if (c > z) 
+{
+. . .
+}
+CMP
+c, z
+JNG
+e
+. . .
+e: 
+CoMPare
+Jump if not greater
+SF ZF
+. . .
+. . .
+a <= b
+S or Z
+(11) 
+ax = gcd (ax, bx);
+whi: cmp ax, bx
+je  fin    ; while (ax != bx){
+jle els
+;    if (ax > bx){
+sub ax, bx ;       ax -= bx;
+jmp od     ;    }else{
+els: sub bx, ax ;       bx -= ax; }
+od: jmp whi
+; }
+fin: return0
+(12) 
+Symbolic execution
+add ax, 1
+mov bx, 3 
+mov dx, 0 
+div bx
+ax = 0005
+dx = 0001
+What was 
+the initial value 
+of AX?
+; ax==x
+; ax==x+1
+; ax==x+1     && bx==3
+; ax==x+1     && bx==3 && dx==0
+; ax==(x+1)/3 && bx==3 && dx==(x+1)%3
+;  5==(x+1)/3 && bx==3 &&  1==(x+1)%3
+
+=== PAGE 3 ===
+Object-oriented Programming – Part 1
+3
+© Jerzy Nawrocki, Introduction to Computing
+(13) 
+Symbolic execution
+add ax, 1
+mov bx, 3 
+mov dx, 0 
+div bx
+ax = 0005
+dx = 0001
+What was 
+the initial value 
+of AX?
+; ax==x
+; ax==x+1
+; ax==x+1     && bx==3
+; ax==x+1     && bx==3 && dx==0
+; ax==(x+1)/3 && bx==3 && dx==(x+1)%3
+;  5==(x+1)/3 && bx==3 &&  1==(x+1)%3
+(x+1)/3  =  5 r 1
+x+1  =  3*5 + 1
+x  =  15
+(14) 
+A Turing machine
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+Infinite tape
+Head
+. . .
+S0
+State
+read/write
+σ1
+σ2
+σ3
+S0
+<w, m, s>
+<w, m, s>
+<w, m, s>
+S1
+<w, m, s>
+<w, m, s>
+<w, m, s>
+What to write (σ)
+Where to move (L, R)
+New state (Si)
+UK
+Introduction to Computing
+(15) 
+OO Programming (15) 
+https://ekursy.put.poznan.pl/course/view.php?id=3734
+Key= 27X
+Repetitio est mater studiorum
+Introduction to Computing
+(16) 
+OO Programming (16) 
+https://ekursy.put.poznan.pl/course/view.php?id=3734
+Key= 27X
+Repetitio est mater studiorum
+Introduction to Computing
+Object-Oriented  
+Programming
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://vietnamnews.vn/opinion/op-ed/464464/reduced-class-size-a-must-to-
+better-education-quality.html
+Class
+Introduction to Computing
+(18) 
+OO Programming (18) 
+def GCD(a, b):
+while a != b:
+if a > b:
+a-= b
+else:
+b-= a
+return a
+x = int(input())
+y = int(input())
+print(GCD(x, y))
+x = int(input())
+y = int(input())
+while x != y:
+if x > y:
+x-= y
+else:
+y-= x
+print(x)
+Why to bother with subprograms?
+
+=== PAGE 4 ===
+Object-oriented Programming – Part 1
+4
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(19) 
+OO Programming (19) 
+Code understandability
+„Software understandability 
+[…] closely relate to 
+software maintainability”1
+Maintenance ≈ 4 ∙ 1st_release
+1) Celia Chen et al., Assessing Software 
+Understandability in Systems by Leveraging 
+Fuzzy Method and Linguistic Analysis, Procedia 
+Computer Science, 153 (2019)
+Introduction to Computing
+(20) 
+OO Programming (20) 
+Code understandability
+How to take care of 
+code understandability?
+Introduction to Computing
+(21) 
+OO Programming (21) 
+Comment: Text neglected by computer
+# any text until end of line
+/* any text different from --> */
+C
+// any text until end of line
+Introduction to Computing
+(22) 
+OO Programming (22) 
+Are those programs correct?
+C
+/* H = heads of cows & hens
+L = legs  of cows & hens
+Given: H and L.
+Find: the number of hens.
+*/
+#include <stdio.h>
+int main(){
+int H, L, r;
+scanf("%d", &H);
+scanf("%d", &L);
+r = 2*H - L/2;
+printf("%d\n", r);
+}
+# H = heads of cows & hens
+# L = legs  of cows & hens
+# Given: H and L.
+# Find: the number of hens.
+H = int(input())
+L = int(input()
+r = 2*H - L//2
+print(r)
+Introduction to Computing
+(23) 
+OO Programming (23) 
+Are those programs correct?
+C
+/* H = heads of cows & hens
+L = legs  of cows & hens
+Given: H and L.
+Find: the number of hens.
+*/
+#include <stdio.h>
+int main(){
+int H, L, r;
+scanf("%d", &H);
+scanf("%d", &L);
+r = 2*H - L/2;
+printf("%d\n", r);
+}
+# H = heads of cows & hens
+# L = legs  of cows & hens
+# Given: H and L.
+# Find: the number of hens.
+H = int(input())
+L = int(input()
+r = 2*H - L//2
+print(r)
+Introduction to Computing
+(24) 
+OO Programming (24) 
+Code understandability
+Anything else besides 
+comments?
+• Subprograms
+• Classes (OOP)
+
+=== PAGE 5 ===
+Object-oriented Programming – Part 1
+5
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(25) 
+OO Programming (25) 
+Aim of the lecture
+Help the students to understand: 
+• subroutines
+• classes and object-oriented 
+programming (OOP).
+Introduction to Computing
+(26) 
+OO Programming (26) 
+Agenda
+• Stack
+• Subprogram implementation
+• Subprogram’s parameters
+• Records
+• Classes
+Class
+Introduction to Computing
+(27) 
+OO Programming (27) 
+Stack of books
+Push
+Pop
+Introduction to Computing
+(28) 
+OO Programming (28) 
+Stack implemented as an array
+int Top=99, Stack[100];
+C
+Introduction to Computing
+(29) 
+OO Programming (29) 
+111
+. . .
+77
+3
+.
+.
+.
+222
+0
+1
+k
+k+1
+k+1
+Top
+push(5);
+111
+. . .
+5
+3
+.
+.
+.
+222
+0
+1
+k
+k+1
+k
+Top
+Introduction to Computing
+(30) 
+OO Programming (30) 
+push(5);
+Top –= 1;
+Stack[Top] = 5;
+
+=== PAGE 6 ===
+Object-oriented Programming – Part 1
+6
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(31) 
+OO Programming (31) 
+111
+. . .
+5
+3
+.
+.
+.
+222
+0
+1
+k
+k+1
+k
+Top
+111
+. . .
+5
+3
+.
+.
+.
+222
+0
+1
+k
+k+1
+k+1
+Top
+e = pop()
+Introduction to Computing
+(32) 
+OO Programming (32) 
+e = pop()
+e= Stack[Top];
+Top += 1;
+Introduction to Computing
+(33) 
+OO Programming (33) 
+Top= 99
+Stack= [0]*100
+def push(e):
+global Top
+Top -= 1
+Stack[Top] = e
+return
+def pop():
+global Top
+e= Stack[Top]
+Top += 1
+return e
+x= int(input())
+y= int(input())
+push(x)
+push(y)
+print(pop())
+print(pop())
+#include <stdio.h>
+int Top=99, Stack[100];
+void push (int e){
+Top -= 1;
+Stack[Top] = e;
+return;}
+int pop (){
+int e;
+e= Stack[Top];
+Top= Top + 1;
+return e;}
+int main(){
+int x, y;
+scanf("%d", &x);
+scanf("%d", &y);
+push(x);
+push(y);
+printf("%d\n", pop());
+printf("%d\n", pop());}
+C
+Introduction to Computing
+(34) 
+OO Programming (34) 
+Function vs procedure
+Pure
+function
+Procedure
+Returns a value
+Does not return 
+a value
+No side-effect
+Has a side-effect
+Function 
+with 
+side effect
+Returns a value
+Has a side-effect
+pop
+push
+GCD
+Introduction to Computing
+(35) 
+OO Programming (35) 
+Hardware implemented
+stack
+Introduction to Computing
+(36) 
+OO Programming (36) 
+Architecture of IBM PC
+Microprocessor
+System bus
+Memory
+Input-output device
+Input-output device
+Instruc-
+tions
+Stack
+Data
+SP
+Top
+
+=== PAGE 7 ===
+Object-oriented Programming – Part 1
+7
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(37) 
+OO Programming (37) 
+Hardware stack
+push source
+pop   destination
+Introduction to Computing
+(38) 
+OO Programming (38) 
+Quiz
+mov  ax, 3
+mov  bx, 7
+push ax
+push bx
+pop  ax
+pop  bx
+What is the value of AX?
+AX
+BX
+Stack
+Introduction to Computing
+(39) 
+OO Programming (39) 
+Quiz
+mov  ax, 3
+mov  bx, 7
+push ax
+push bx
+pop  ax
+pop  bx
+AX
+BX
+3
+7
+7
+3
+Stack
+What is the value of AX?
+Computers
+and
+Assembly Language
+Jerzy Nawrocki
+jerzy.nawrocki@put.poznan.pl
+Faculty of Computing & Telecom.
+Poznan University of Technology
+Introduction to Computing
+Introduction to Computing
+(41) 
+OO Programming (41) 
+Old question
+mov bx, ax
+add ax, ax
+add ax, ax
+sub ax, bx
+ax = 3 * ax;
+ax
+bx
+3
+5
+3
+3
+6
+3
+12
+3
+9
+3
+What’s 
+wrong?
+Introduction to Computing
+(42) 
+OO Programming (42) 
+New question
+mov bx, ax
+add ax, ax
+add ax, ax
+sub ax, bx ; ax= 3*ax
+push bx
+mov  bx, ax
+add  ax, ax
+add  ax, ax
+sub  ax, bx
+pop  bx     ; ax= 3*ax
+How to fix 
+it?
+
+=== PAGE 8 ===
+Object-oriented Programming – Part 1
+8
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(43) 
+OO Programming (43) 
+Quiz
+mov  ax, sp
+mov  bx, 1
+push bx
+sub  ax, sp
+printReg ax
+What result 
+is expected?
+; sp=x
+; sp=x   & ax=x
+; sp=x   & ax=x & bx=1
+; sp=x-2 & ax=x & bx=1
+; sp=x-2 & ax=2 & bx=1
+;          ax=2
+ax – sp =
+x – (x-2) = 2
+Introduction to Computing
+(44) 
+OO Programming (44) 
+Agenda
+• Stack
+• Subprogram implementation
+• Subprogram’s parameters
+• Records
+• Classes
+Class
+Introduction to Computing
+(45) 
+OO Programming (45) 
+How many digits?
+Given: A natural number x.
+Question: How many decimal and octal digits 
+are necessary to represent x?
+Assume x is hard-coded.
+Introduction to Computing
+(46) 
+OO Programming (46) 
+How many digits?
+65
+2
+3
+?
+6510 = 1018
+Introduction to Computing
+(47) 
+OO Programming (47) 
+How many digits?
+def length(n, b):
+# number of digits of n in base b 
+# n, b are natural numbers; b > 1
+L= 1
+while n > b-1:
+n //= b
+L+= 1
+return L
+digits= length(65, 10)
+print(digits)
+digits= length(65,  8)
+print(digits) 
+Introduction to Computing
+(48) 
+OO Programming (48) 
+How many digits?
+#include <stdio.h>
+int length(int n, int b){
+// number of digits of n in base b 
+// n, b are natural numbers; b > 1
+int L;
+L= 1;
+while (n > b-1){
+n /= b;
+L+= 1; }
+return L; }
+int main(){
+int digits;
+digits= length(65, 10);
+printf("%d\n", digits);
+digits= length(65,  8);
+printf("%d\n", digits);}
+C
+
+=== PAGE 9 ===
+Object-oriented Programming – Part 1
+9
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(49) 
+OO Programming (49) 
+How many digits?
+def length(n, b):
+# number of digits of n in base b 
+# n, b are natural numbers; b > 1
+L= 1
+while n > b-1:
+n //= b
+L+= 1
+return L
+digits= length(65, 10)
+print(digits)
+digits= length(65,  8)
+print(digits) 
+Introduction to Computing
+(50) 
+OO Programming (50) 
+How many digits?
+L= 1
+while n > b-1:
+n //= b
+L+= 1
+leng: push dx    ; tmp
+push si    ; tmp
+push ax
+; param n
+push bx
+; param b   
+mov  cx, 1 ; L= 1
+loop: mov  si, bx
+sub  si, 1
+cmp
+ax, si
+jng
+pool  ; while n > b-1:
+mov  dx, 0
+div  bx    ;    n //= b
+add  cx, 1 ;    L += 1
+jmp
+loop
+pool: pop  bx    ; param b
+pop  ax    ; param n
+pop  si
+; tmp
+pop  dx    ; tmp
+ax = n
+bx = b
+cx = L = result
+Introduction to Computing
+(51) 
+OO Programming (51) 
+How many digits?
+def length(n, b):
+# number of digits of n in base b 
+# n, b are natural numbers; b > 1
+L= 1
+while n > b-1:
+n //= b
+L+= 1
+return L
+digits= length(65, 10)
+print(digits)
+digits= length(65,  8)
+print(digits) 
+Introduction to Computing
+(52) 
+OO Programming (52) 
+How many digits?
+digits= length(65, 10)
+print(digits)
+digits= length(65,  8)
+print(digits) 
+leng: push dx    ; tmp
+push si    ; tmp
+push ax
+; param n
+push bx
+; param b   
+mov  cx, 1 ; L= 1
+loop: mov  si, bx
+sub  si, 1
+cmp
+ax, si
+jng
+pool  ; while n > b-1:
+mov  dx, 0
+div  bx    ;    n //= b
+add  cx, 1 ;    L += 1
+jmp
+loop
+pool: pop  bx    ; param b
+pop  ax    ; param n
+pop  si
+; tmp
+pop  dx    ; tmp
+mov  ax, 65
+mov  bx, 10
+jmp
+leng
+printReg cx  
+mov  bx, 8
+jmp
+leng
+printReg cx  
+What’s missing?
+Introduction to Computing
+(53) 
+OO Programming (53) 
+How many digits?
+digits= length(65, 10)
+print(digits)
+digits= length(65,  8)
+print(digits) 
+leng: push dx    ; tmp
+push si    ; tmp
+push ax
+; param n
+push bx
+; param b   
+mov  cx, 1 ; L= 1
+loop: mov  si, bx
+sub  si, 1
+cmp
+ax, si
+jng
+pool  ; while n > b-1:
+mov  dx, 0
+div  bx    ;    n //= b
+add  cx, 1 ;    L += 1
+jmp
+loop
+pool: pop  bx    ; param b
+pop  ax    ; param n
+pop  si
+; tmp
+pop  dx    ; tmp
+jmp
+???
+mov  ax, 65
+mov  bx, 10
+jmp
+leng
+printReg cx  
+mov  bx, 8
+jmp
+leng
+printReg cx  
+Introduction to Computing
+(54) 
+OO Programming (54) 
+CALL & RET (Intel x86 family)
+CALL label
+L1: ...
+RET
+push* L1
+jmp label
+≡
+pop* reg
+jmp reg
+≡
+* PUSH/POP with AX, BX, etc., manipulates 2-byte data.
+CALL/RET store/retrieve 4-byte addresses.
+
+=== PAGE 10 ===
+Object-oriented Programming – Part 1
+10
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(55) 
+OO Programming (55) 
+How many digits?
+digits= length(65, 10)
+print(digits)
+digits= length(65,  8)
+print(digits) 
+leng: push dx    ; tmp
+push si    ; tmp
+push ax
+; param n
+push bx
+; param b   
+mov  cx, 1 ; L= 1
+loop: mov  si, bx
+sub  si, 1
+cmp
+ax, si
+jng
+pool  ; while n > b-1:
+mov  dx, 0
+div  bx    ;    n //= b
+add  cx, 1 ;    L += 1
+jmp
+loop
+pool: pop  bx    ; param b
+pop  ax    ; param n
+pop  si
+; tmp
+pop  dx    ; tmp
+ret
+mov  ax, 65
+mov  bx, 10
+call leng
+printReg cx  
+mov  bx, 8
+call leng
+printReg cx  
+Introduction to Computing
+(56) 
+OO Programming (56) 
+How many digits?
+digits= length(65, 10)
+print(digits)
+digits= length(65,  8)
+print(digits) 
+leng: push dx    ; tmp
+push si    ; tmp
+push ax
+; param n
+push bx
+; param b   
+mov  cx, 1 ; L= 1
+loop: mov  si, bx
+sub  si, 1
+cmp
+ax, si
+jng
+pool  ; while n > b-1:
+mov  dx, 0
+div  bx    ;    n //= b
+add  cx, 1 ;    L += 1
+jmp
+loop
+pool: pop  bx    ; param b
+pop  ax    ; param n
+pop  si
+; tmp
+pop  dx    ; tmp
+ret
+mov  ax, 65
+mov  bx, 10
+call leng
+printReg cx  
+mov  bx, 8
+call leng
+printReg cx  
+Introduction to Computing
+(57) 
+OO Programming (57) 
+Agenda
+• Stack
+• Subprogram implementation
+• Subprogram’s parameters
+• Records
+• Classes
+Class
+Introduction to Computing
+(58) 
+OO Programming (58) 
+Subroutine parameters
+def swap1(a, b):
+tmp= a
+a= b
+b= tmp
+return
+X= 1
+Y= 2
+print(X, Y)
+swap1(X, Y)
+print(X, Y)
+#include <stdio.h>
+void swap1(int a, int b){
+int  tmp;
+tmp= a;
+a= b;
+b= tmp;
+return; }
+int main(void){
+int X, Y;
+X= 1;  Y= 2;
+printf("%d %d\n", X, Y);
+swap1(X, Y);
+printf("%d %d\n", X, Y);}
+1  2
+1  2
+1  2
+1  2
+C
+Introduction to Computing
+(59) 
+OO Programming (59) 
+Parameter passing by value
+def swap(a, b)
+int swap(int a, int b)
+a
+b
+swap(X, Y)
+X
+Y
+Introduction to Computing
+(60) 
+OO Programming (60) 
+After swap execution
+swap(X, Y)
+X
+Y
+
+=== PAGE 11 ===
+Object-oriented Programming – Part 1
+11
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(61) 
+OO Programming (61) 
+Subroutine parameters
+def swap1(a, b):
+tmp= a
+a= b
+b= tmp
+return
+X= 1
+Y= 2
+print(X, Y)
+swap1(X, Y)
+print(X, Y)
+1  2
+1  2
+def swap2(a, b):
+return b, a
+X= 1
+Y= 2
+print(X, Y)
+X, Y = Y, X
+print(X, Y)
+1  2
+2  1
+Introduction to Computing
+(62) 
+OO Programming (62) 
+Subroutine parameters
+def swap1(a, b):
+tmp= a
+a= b
+b= tmp
+return
+X= 1
+Y= 2
+print(X, Y)
+swap1(X, Y)
+print(X, Y)
+1  2
+1  2
+def swap2(a, b):
+return b, a
+X= 1
+Y= 2
+print(X, Y)
+X, Y = swap2(X, Y)
+print(X, Y)
+1  2
+2  1
+Introduction to Computing
+(63) 
+OO Programming (63) 
+Parameter passing by value
+def swap(a, b)
+int swap(int a, int b)
+a
+b
+swap(X, Y)
+X
+Y
+Introduction to Computing
+(64) 
+OO Programming (64) 
+Parameter passing by reference
+int swap(int a, int b)
+a
+b
+swap(X, Y)
+X
+Y
+Xaddr
+Yaddr
+&X = address
+of X
+*X = value of 
+address
+X
+C
+Introduction to Computing
+(65) 
+OO Programming (65) 
+Parameter passing by reference
+#include <stdio.h>
+void swap1(int a, int b){
+int  tmp;
+tmp= a;
+a= b;
+b= tmp;
+return; }
+int main(void){
+int X, Y;
+X= 1;  Y= 2;
+printf("%d %d; ", X, Y);
+swap1(X, Y);
+printf("%d %d\n", X, Y);}
+1  2
+1  2
+C
+#include <stdio.h>
+void swap1(int *a, int *b){
+int  tmp;
+tmp= *a;
+*a= *b;
+*b= tmp;
+return; }
+int main(void){
+int X, Y;
+X= 1;  Y= 2;
+printf("%d %d\n", X, Y);
+swap1(&X, &Y);
+printf("%d %d\n", X, Y);}
+1  2
+2  1
+C
+Variable of 
+address a
+Address of 
+variable X
+Introduction to Computing
+(66) 
+OO Programming (66) 
+Parameter passing by reference
+#include <stdio.h>
+void swap1(int a, int b){
+int  tmp;
+tmp= a;
+a= b;
+b= tmp;
+return; }
+int main(void){
+int X, Y;
+X= 1;  Y= 2;
+printf("%d %d; ", X, Y);
+swap1(X, Y);
+printf("%d %d\n", X, Y);}
+1  2
+1  2
+C
+#include <stdio.h>
+void swap1(int *a, int *b){
+int  tmp;
+tmp= *a;
+*a= *b;
+*b= tmp;
+return; }
+int main(void){
+int X, Y;
+X= 1;  Y= 2;
+printf("%d %d\n", X, Y);
+swap1(&X, &Y);
+printf("%d %d\n", X, Y);}
+1  2
+2  1
+C
+scanf("%d", &x);
+
+=== PAGE 12 ===
+Object-oriented Programming – Part 1
+12
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(67) 
+OO Programming (67) 
+Quiz
+#include <stdio.h>
+int main(void){
+int A, B, *Adr;  
+A=3;
+B=4;
+Adr= &A;  
+// *Adr == A
+B= B + *Adr; 
+printf("%d %d\n", A, B);}
+C
+Introduction to Computing
+(68) 
+OO Programming (68) 
+Arrays as parameters (by reference)
+def swap(a):
+tmp = a[0]
+a[0]= a[1]
+a[1]= tmp
+return
+X= [0]*3
+X[0]= 1
+X[1]= 2
+print(X[0],X[1])
+swap (X)
+print(X[0],X[1])
+#include <stdio.h>
+void swap(int a[]){
+int  tmp;
+tmp = a[0];
+a[0]= a[1];
+a[1]= tmp;
+return; }
+int main(void){
+int X[3];
+X[0]= 1;  X[1]= 2;
+printf("%d %d\n", X[0],X[1]);
+swap(X);
+printf("%d %d\n", X[0],X[1]);}
+1  2
+2  1
+1  2
+2  1
+C
+Introduction to Computing
+(69) 
+OO Programming (69) 
+Functions as parameters
+Σ f(j)
+j= From
+To
+Σ j!
+j= 1
+4
+Σ fact(j)
+j= 1
+4
+=
+Sigma(From, To, f)
+Introduction to Computing
+(70) 
+OO Programming (70) 
+Functions as parameters
+def Sigma(From, To, F):
+Sum= 0
+j= From
+while j <= To:
+Sum+= F(j)
+j+= 1
+return Sum
+def fact(n):
+if n==0:
+return 1
+return n*fact(n-1)
+print(Sigma(1, 4, fact))
+#include <stdio.h>
+int Sigma(int From, int To,
+int (*F)(int n)){
+int j, Sum;
+Sum= 0;
+j= From;
+while (j<=To){
+Sum+= F(j);
+j+= 1; }
+return Sum; }
+int fact(int n){
+if (n==0)
+return 1;
+return n*fact(n-1);}
+int main(){
+printf("%d\n",
+Sigma(1, 4, fact)); }
+C
+Introduction to Computing
+(71) 
+OO Programming (71) 
+Functions as parameters
+def Sigma(From, To, F):
+Sum= 0
+j= From
+while j <= To:
+Sum+= F(j)
+j+= 1
+return Sum
+def fact(n):
+if n==0:
+return 1
+return n*fact(n-1)
+print(Sigma(1, 4, fact))
+#include <stdio.h>
+int Sigma(int From, int To,
+int (*F)(int n)){
+int j, Sum;
+Sum= 0;
+j= From;
+while (j <= To){
+Sum+= F(j);
+j+= 1; }
+return Sum; }
+int fact(int n){
+if (n==0)
+return 1;
+return n*fact(n-1);}
+int main(){
+printf("%d\n",
+Sigma(1, 4, fact)); }
+C
+Introduction to Computing
+(72) 
+OO Programming (72) 
+Functions as parameters
+def Sigma(From, To, F):
+Sum= 0
+j= From
+while j <= To:
+Sum+= F(j)
+j+= 1
+return Sum
+def fact(n):
+if n==0:
+return 1
+return n*fact(n-1)
+print(Sigma(1, 4, fact))
+#include <stdio.h>
+int Sigma(int From, int To,
+int (*F)(int n)){
+int j, Sum;
+Sum= 0;
+j= From;
+while (j<=To){
+Sum+= F(j);
+j+= 1; }
+return Sum; }
+int fact(int n){
+if (n==0)
+return 1;
+return n*fact(n-1);}
+int main(){
+printf("%d\n",
+Sigma(1, 4, fact)); }
+?
+?
+
+=== PAGE 13 ===
+Object-oriented Programming – Part 1
+13
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(73) 
+OO Programming (73) 
+Agenda
+• Stack
+• Subprogram implementation
+• Subprogram’s parameters
+• Records
+• Classes
+Class
+Introduction to Computing
+(74) 
+OO Programming (74) 
+Records vs. arrays
+Name
+Born
+Person
+"Einstein"
+1879
+Name
+"Einstein"
+Born
+1879
+Introduction to Computing
+(75) 
+OO Programming (75) 
+Accessing record fields in C
+#include <stdio.h>
+struct Person {int Born;
+int Cash;
+};
+int main(void){
+struct Person Einstein;
+Einstein.Born= 1879;
+printf("%d", Einstein.Born); }
+Born
+Cash
+Person
+Born
+Cash
+Einstein
+1879
+RecordVar . Field
+C
+Introduction to Computing
+(76) 
+OO Programming (76) 
+typedef
+typedef oldType newName ;
+typedef int Natural;
+Natural x, y;
+C
+Introduction to Computing
+(77) 
+OO Programming (77) 
+typedef
+typedef oldType newName ;
+struct Person {int Born;
+int Cash;
+};
+typedef struct Person Men
+Men Einstein;
+Einstein.Born= 1879;
+struct Person {int Born;
+int Cash;
+};
+struct Person Einstein;
+Einstein.Born= 1879;
+C
+Introduction to Computing
+(78) 
+OO Programming (78) 
+Dictionary 
+{ key : value ,
+key : value ,
+. . .
+key : value }
+
+=== PAGE 14 ===
+Object-oriented Programming – Part 1
+14
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(79) 
+OO Programming (79) 
+Accessing dictionary fields in Python
+Einstein= {"Born": 0,
+"Cash": 0}
+Einstein["Born"]= 1879
+print(Einstein["Born"])
+DictionaryVar [ Field ]
+Born
+Cash
+Person
+Born
+Cash
+Einstein
+1879
+Introduction to Computing
+(80) 
+OO Programming (80) 
+A puzzle: What will the result be?
+data= [{"Id": 0}]*10
+data[0]["Id"]= 1
+print(data[0]["Id"])
+data[1]["Id"]= 2
+print(data[0]["Id"])
+print(data[1]["Id"])
+Introduction to Computing
+(81) 
+OO Programming (81) 
+A puzzle: What will the result be?
+data= [{"Id": 0}]*10
+data[0]["Id"]= 1
+print(data[0]["Id"])
+data[1]["Id"]= 2
+print(data[0]["Id"])
+print(data[1]["Id"])
+Introduction to Computing
+(82) 
+OO Programming (82) 
+Surprise
+Introduction to Computing
+(83) 
+OO Programming (83) 
+Summary
+Class
+Introduction to Computing
+(84) 
+OO Programming (84) 
+Agenda
+• Stack
+• Subprogram implementation
+• Subprogram’s parameters
+• Records
+• Classes
+Class
+
+=== PAGE 15 ===
+Object-oriented Programming – Part 1
+15
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(85) 
+OO Programming (85) 
+Next lecture
+Introduction to Computing
+(86) 
+OO Programming (86) 
+https://ekursy.put.poznan.pl/course/view.php?id=3734
+Your opinion matters!

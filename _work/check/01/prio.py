@@ -1,0 +1,16 @@
+if 1 == 2 < 1:
+    print("TAK")
+else:
+    print("NIE")
+print(1 == 2 < 1)
+print(2 < 1)
+print(1 == (2 < 1))
+print(3 > 2 > 1, 0 == 0 < 1, 1 < 2 == 1)
+print(5 > 4 > 3, 3 == 3 == 1)
+print(2 + 3 * 4 % 5 - 6 // 4)
+print(5 > 3, (5 > 3) + 1, True + True)
+print((not 0) + (not 5))
+print(-7 // 2 * 2)
+print(1 + 2 == 3)
+print(2 > 1 and 1 > 2 or 3 > 2)
+print(not 1 == 2)

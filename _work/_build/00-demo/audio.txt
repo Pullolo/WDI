@@ -1,0 +1,5 @@
+file 'E:/BigProjects/learning-wdi/_work/_build/00-demo/a0000.wav'
+file 'E:/BigProjects/learning-wdi/_work/_build/00-demo/a0001.wav'
+file 'E:/BigProjects/learning-wdi/_work/_build/00-demo/a0002.wav'
+file 'E:/BigProjects/learning-wdi/_work/_build/00-demo/a0003.wav'
+file 'E:/BigProjects/learning-wdi/_work/_build/00-demo/a0004.wav'

@@ -1,0 +1,2171 @@
+=== PAGE 1 ===
+Object-oriented Programming – Part 2
+1
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+Object-oriented  
+Programming
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://vietnamnews.vn/opinion/op-ed/464464/reduced-class-size-a-must-to-
+better-education-quality.html
+Class
+Part 2
+(2) 
+(3) 
+Votes distribution
+5 (56%)
+4 (44%)
+(4) 
+Your remarks
+What was bad?
+---
+(5) 
+Your remarks
+What should I try?
+• Inne rytmy klaskania
+• I find C/C++ code with braces used even for simple if 
+conditions and loops easier to read, for example
+if (empty()) {
+throw underflow_error("Stack empty");
+}
+This is safer
+(6) 
+Challenge 5.1 and 5.2
+Dominik Pakuła
+Mateusz Godlewski
+
+=== PAGE 2 ===
+Object-oriented Programming – Part 2
+2
+© Jerzy Nawrocki, Introduction to Computing
+(7) 
+Repetitio est mater studiorum
+Introduction to Computing
+Object-oriented  
+Programming
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://vietnamnews.vn/opinion/op-ed/464464/reduced-class-size-a-must-to-
+better-education-quality.html
+Class
+Part 1
+Introduction to Computing
+(9) 
+OO Programming (9) 
+Agenda
+• More on loops 
+• Records and dictionaries
+• Dynamic storage allocation
+• Classes as software modules
+Class
+Introduction to Computing
+(10) 
+OO Programming (10) 
+The for loop in Python
+init;
+while (cond){
+body;
+next;
+}
+for(init; cond; next){
+body;
+}
+≡
+var= a
+while var > b:
+body
+var= var + c
+for var in range(a, b, c):
+body
+≡
+var= a
+while var < b:
+body
+var= var + c
+for var in range(a, b, c):
+body
+≡
+a < b
+c > 0
+a > b
+c < 0
+Introduction to Computing
+(11) 
+OO Programming (11) 
+Three variants of range
+for  variable in  range( expr1, expr2, expr3 ) :
+instructions
+for  variable in  range( expr2 ) :
+instructions
+start = 0
+step = 1
+step = 1
+start
+limit
+step
+limit
+for  variable in  range( expr1, expr2 ) :
+instructions
+start
+limit
+Introduction to Computing
+(12) 
+OO Programming (12) 
+Reading unknown number of data?
+1  2
+3
+import sys
+sum= 0
+for line in sys.stdin:
+for x in line.split():
+sum+= int(x)
+print(sum)
+6
+
+=== PAGE 3 ===
+Object-oriented Programming – Part 2
+3
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(13) 
+OO Programming (13) 
+scanf is a function
+scanf(" format ", addresses_of_vars)
+Value of scanf = number of items read or
+EOF if end-of-file is reached 
+Function can be called as a procedure – then its 
+value is neglected.
+Introduction to Computing
+(14) 
+OO Programming (14) 
+Reading unknown number of data?
+1  2
+3
+#include <stdio.h>
+int main(void){
+int x, sum; 
+sum= 0;
+while (scanf("%d", &x) == 1){
+sum+= x;}
+printf("%d\n", sum);}
+6
+Introduction to Computing
+(15) 
+OO Programming (15) 
+Agenda
+• More on loops 
+• Records and dictionaries
+• Dynamic storage allocation
+• Classes as software modules
+Class
+Introduction to Computing
+(16) 
+OO Programming (16) 
+Accessing record fields in C
+#include <stdio.h>
+struct Person {int Born;
+int Cash;
+};
+int main(void){
+struct Person Einstein;
+Einstein.Born= 1879;
+printf("%d", Einstein.Born); }
+Born
+Cash
+Person
+Born
+Cash
+Einstein
+1879
+RecordVar . Field
+Introduction to Computing
+(17) 
+OO Programming (17) 
+typedef
+struct Person {int Born;
+int Cash;
+};
+typedef struct Person Men;
+Men Einstein;
+Einstein.Born= 1879;
+struct Person {int Born;
+int Cash;
+};
+struct Person Einstein;
+Einstein.Born= 1879;
+typedef oldType newName ;
+Introduction to Computing
+(18) 
+OO Programming (18) 
+Dictionary 
+{ key : value ,
+key : value ,
+. . .
+key : value }
+
+=== PAGE 4 ===
+Object-oriented Programming – Part 2
+4
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(19) 
+OO Programming (19) 
+Accessing dictionary fields in Python
+Einstein= {"Born": 0,
+"Cash": 0}
+Einstein["Born"]= 1879
+print(Einstein["Born"])
+DictionaryVar [ Field ]
+Born
+Cash
+Person
+Born
+Cash
+Einstein
+1879
+Introduction to Computing
+(20) 
+OO Programming (20) 
+A puzzle: What will the result be?
+data= [{"Id": 0}]*10
+data[0]["Id"]= 1
+print(data[0]["Id"])
+data[1]["Id"]= 2
+print(data[0]["Id"])
+print(data[1]["Id"])
+Introduction to Computing
+(21) 
+OO Programming (21) 
+A puzzle: What will the result be?
+data= [{"Id": 0}]*10
+data[0]["Id"]= 1
+print(data[0]["Id"])
+data[1]["Id"]= 2
+print(data[0]["Id"])
+print(data[1]["Id"])
+Introduction to Computing
+(22) 
+OO Programming (22) 
+Surprise
+(23) 
+Puzzle
+data= [0]*10
+print(data[0])
+print(data[1])
+print(data[2])
+print("-----")
+data[1]= 1
+print(data[0])
+print(data[1])
+print(data[2])
+0
+0
+0
+-----
+0
+1
+0
+data= [{"Id": 0}]*10
+print(data[0]["Id"])
+print(data[1]["Id"])
+print(data[2]["Id"])
+print("-----")
+data[1]["Id"]= 1 
+print(data[0]["Id"])
+print(data[1]["Id"])
+print(data[2]["Id"])
+0
+0
+0
+-----
+1
+1
+1
+Id
+0
+(24) 
+Puzzle
+data= [{"Id": 0}]*10
+print(data[0]["Id"])
+print(data[1]["Id"])
+print(data[2]["Id"])
+print("-----")
+data[1]= {"Id": 1}
+print(data[0]["Id"])
+print(data[1]["Id"])
+print(data[2]["Id"])
+0
+0
+0
+-----
+0
+1
+0
+Id
+0
+Id
+1
+
+=== PAGE 5 ===
+Object-oriented Programming – Part 2
+5
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(25) 
+OO Programming (25) 
+Agenda
+• More on loops 
+• Records and dictionaries
+• Dynamic storage allocation
+• Classes as software modules
+Class
+Introduction to Computing
+(26) 
+OO Programming (26) 
+The role of DSA
+Dynamic storage allocation
+Dynamic data structures
+(e.g., lists)
+Objects
+Introduction to Computing
+(27) 
+OO Programming (27) 
+Dynamic storage allocation (DSA)
+type *pointer;
+pointer= malloc(size);
+free(pointer);
+type *pointer;
+pointer= new type;
+delete pointer;
+Introduction to Computing
+(28) 
+OO Programming (28) 
+DSA with garbage collection
+int *pointer;
+pointer= malloc(size);
+free(pointer);
+Introduction to Computing
+(29) 
+OO Programming (29) 
+Agenda
+• More on loops 
+• Records and dictionaries
+• Dynamic storage allocation
+• Classes as software modules
+Class
+Introduction to Computing
+(30) 
+OO Programming (30) 
+Special assignment expressions
+Variable++
+Variable--
+++Variable
+--Variable
+Returns old value
+Returns new value
+
+=== PAGE 6 ===
+Object-oriented Programming – Part 2
+6
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(31) 
+OO Programming (31) 
+Origins: Simula 67 (Norwegian Computing Center) 
+Kristen Nygaard
+Ole-Johan Dahl
+Introduction to Computing
+(32) 
+OO Programming (32) 
+Encapsulation
+Class = Record + Functions
+https://www.geeksforgeeks.org/e
+ncapsulation-in-c/
+Introduction to Computing
+(33) 
+OO Programming (33) 
+Class as a software module
+Class as an object template
+Introduction to Computing
+(34) 
+OO Programming (34) 
+Information hiding
+David Parnas
+1941 -
+Information hiding is characterized 
+by the idea of “secrets”, design and 
+implementation decisions that a 
+software developer hides in one 
+place from the rest of a program.
+-- Steve McConnell
+(IEEE Software, March 1996)
+Introduction to Computing
+(35) 
+OO Programming (35) 
+#include <cstdio>
+#include <stdexcept>
+using namespace std;
+class Stack{
+static constexpr int MAX = 100;
+inline static int  Top=MAX, S[MAX];
+public:
+static void push(int e){
+if (Top == 0)
+throw overflow_error("Stack full");
+S[--Top]= e; }
+static int  pop(){
+if (empty())
+throw underflow_error("Stack empty");
+return S[Top++]; }
+static bool empty(){
+return Top == MAX; }
+};
+int main(void){
+int x; 
+while (scanf("%d", &x) == 1)
+Stack::push(x); 
+while (!Stack::empty())
+printf("%d  ", Stack::pop());
+printf("\n"); }
+17
+Introduction to Computing
+(36) 
+OO Programming (36) 
+import sys
+class Stack:
+MAX = 100
+Top = MAX
+S = [0]*MAX
+@staticmethod
+def push(e):
+if Stack.Top == 0:
+raise OverflowError("Stack full")
+Stack.Top -= 1
+Stack.S[Stack.Top] = e
+@staticmethod
+def pop():
+if Stack.empty():
+raise IndexError("Stack empty")
+e = Stack.S[Stack.Top]
+Stack.Top += 1
+return e
+@staticmethod
+def empty():
+return Stack.Top == Stack.MAX
+for line in sys.stdin:
+for x in line.split():
+Stack.push(int(x))
+while not Stack.empty(): print(Stack.pop(), end="  ")
+
+=== PAGE 7 ===
+Object-oriented Programming – Part 2
+7
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(37) 
+OO Programming (37) 
+Quiz
+Introduction to Computing
+Object-oriented  
+Programming
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://vietnamnews.vn/opinion/op-ed/464464/reduced-class-size-a-must-to-
+better-education-quality.html
+Class
+Part 2
+Introduction to Computing
+(39) 
+OO Programming (39) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(40) 
+OO Programming (40) 
+class Stack{
+static constexpr int MAX= 10;
+inline static int Top= MAX;
+inline static int S[MAX];
+public:
+static void push(int e){
+S[--Top]= e; }
+static int  pop(){
+return S[Top++]; }
+static bool empty(){
+return Top == MAX;}
+};
+17
+class Stack{
+int MAX;
+int Top;
+int *S;
+public:
+void push (int e){
+S[--Top]= e; }
+int
+pop (){
+return S[Top++]; }
+bool empty(){
+return Top == MAX;}
+...
+};
+Class as an object template
+Class as a module
+Constructor, 
+Destructor
+Introduction to Computing
+(41) 
+OO Programming (41) 
+Construction →Use →Destruction
+Introduction to Computing
+(42) 
+OO Programming (42) 
+class Stack{
+static constexpr int MAX= 10;
+inline static int Top= MAX;
+inline static int S[MAX];
+public:
+static void push(int e){
+S[--Top]= e; }
+static int  pop(){
+return S[Top++]; }
+static bool empty(){
+return Top == MAX;}
+};
+17
+class Stack{
+int MAX;
+int Top;
+int *S;
+public:
+void push (int e){
+S[--Top]= e; }
+int
+pop (){
+return S[Top++]; }
+bool empty(){
+return Top == MAX;}
+Stack(int max){
+Top= max;
+MAX= max;
+S= new int[max];}
+~Stack(){
+delete[] S; }
+};
+Class as an object template
+Class as a module
+
+=== PAGE 8 ===
+Object-oriented Programming – Part 2
+8
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(43) 
+OO Programming (43) 
+class Stack{
+static constexpr int MAX= 10;
+inline static int Top= MAX;
+inline static int S[MAX];
+public:
+static void push(int e){
+S[--Top]= e; }
+static int  pop(){
+return S[Top++]; }
+static bool empty(){
+return Top == MAX;}
+};
+17
+Class as a module
+int main(void){
+int x; 
+while (scanf("%d", &x) == 1)
+Stack::push(x); 
+while (!Stack::empty()){
+x= Stack::pop();
+printf("%d  ", x); }
+printf("\n"); }
+Introduction to Computing
+(44) 
+OO Programming (44) 
+17
+class Stack{
+int MAX, Top, *S;
+public:
+void push (int e){ S[--Top]= e; }
+int
+pop () { return S[Top++];  }
+bool empty(){ return Top == MAX;}
+Stack(int max){ Top= MAX= max;
+S= new int[max];}
+~Stack(){ delete[] S; }
+};
+Class as an object template
+int main(void){
+int x;
+Stack small(10);
+while (scanf("%d", &x) == 1){
+small.push(x); }
+while (!small.empty()){
+x= small.pop();
+printf("%d ", x); }
+printf("\n"); }
+Class (Stack)
+as a type
+Introduction to Computing
+(45) 
+OO Programming (45) 
+17
+class Stack{
+int MAX, Top, *S;
+public:
+void push (int e){ S[--Top]= e; }
+int
+pop () { return S[Top++];  }
+bool empty(){ return Top == MAX;}
+Stack(int max){ Top= MAX= max;
+S= new int[max];}
+~Stack(){ delete[] S; }
+};
+Class as an object template
+int main(void){
+int x;
+Stack *big = new Stack(1000);
+while (scanf("%d", &x) == 1){
+(*big).push(x); }
+while (!(*big).empty()){
+x= (*big).pop();
+printf("%d ", x); }
+printf("\n"); }
+Class (Stack)
+as a type
+Introduction to Computing
+(46) 
+OO Programming (46) 
+Alternative notation
+(*big).push(x);
+big->push(x);
+≡
+Introduction to Computing
+(47) 
+OO Programming (47) 
+class Stack:
+MAX = 100
+Top = MAX
+S = [0]*MAX
+@staticmethod
+def push(e):
+Stack.Top -= 1
+Stack.S[Stack.Top] = e
+@staticmethod
+def pop():
+e = Stack.S[Stack.Top]
+Stack.Top += 1
+return e
+@staticmethod
+def empty():
+return Stack.Top == Stack.MAX
+class Stack:
+def __init__(self, capac):
+self.MAX = capac
+self.Top = capac
+self.S = [0]*capac
+def push(self, e):
+self.Top -= 1
+self.S[self.Top] = e
+def pop(self):
+e = self.S[self.Top]
+self.Top += 1
+return e
+def empty(self):
+return self.Top == self.MAX
+Class as an object template
+Class as a module
+Introduction to Computing
+(48) 
+OO Programming (48) 
+class Stack:
+MAX = 100
+Top = MAX
+S = [0]*MAX
+@staticmethod
+def push(e):
+Stack.Top -= 1
+Stack.S[Stack.Top] = e
+@staticmethod
+def pop():
+e = Stack.S[Stack.Top]
+Stack.Top += 1
+return e
+@staticmethod
+def empty():
+return Stack.Top == Stack.MAX
+class Stack:
+def __init__(self, capac):
+self.MAX = capac
+self.Top = capac
+self.S = [0]*capac
+def push(self, e):
+self.Top -= 1
+self.S[self.Top] = e
+def pop(self):
+e = self.S[self.Top]
+self.Top += 1
+return e
+def empty(self):
+return self.Top == self.MAX
+Class as an object template
+Class as a module
+
+=== PAGE 9 ===
+Object-oriented Programming – Part 2
+9
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(49) 
+OO Programming (49) 
+Construction →Use  →( Destruction )
+Introduction to Computing
+(50) 
+OO Programming (50) 
+class Stack:
+...
+@staticmethod
+def push(e):
+Stack.Top -= 1
+Stack.S[Stack.Top] = e
+@staticmethod
+def pop():
+e = Stack.S[Stack.Top]
+Stack.Top += 1
+return e
+@staticmethod
+def empty():
+return Stack.Top == Stack.MAX
+Class as a module
+import sys
+for line in sys.stdin:
+for x in line.split():
+Stack.push(int(x))
+while not Stack.empty():
+print(Stack.pop(), end="  ")
+Introduction to Computing
+(51) 
+OO Programming (51) 
+Stack small(10);
+Stack *big;
+...
+big= new Stack(1000);
+Class as an object template
+;
+small = Stack(10)
+big = Stack(1000)
+Introduction to Computing
+(52) 
+OO Programming (52) 
+class Stack:
+def __init__(self, capac):
+self.MAX = capac
+self.Top = capac
+self.S = [0]*capac
+def push(self, e):
+self.Top -= 1
+self.S[self.Top] = e
+def pop(self):
+e = self.S[self.Top]
+self.Top += 1
+return e
+def empty(self):
+return self.Top == self.MAX
+Class as an object template
+small= Stack(10)
+for line in sys.stdin:
+for x in line.split():
+small.push(int(x))
+while not small.empty():
+print( small.pop(), end=" ")
+print()
+Introduction to Computing
+(53) 
+OO Programming (53) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(54) 
+OO Programming (54) 
+Inheritance
+An inheriting class (son) 
+extends 
+the inherited class (father)
+
+=== PAGE 10 ===
+Object-oriented Programming – Part 2
+10
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(55) 
+OO Programming (55) 
+Inheritance in C++ (1 of 2)
+class WindowStack: public Stack{
+protected:
+int Window;
+public:
+void Start(){
+Window= Top;
+return; }
+int  LookUp(){
+return S[Window++];}
+bool Bottom(){
+return Window == MAX;}
+WindowStack(){
+return;}
+};
+class Stack{
+protected:
+int
+Top, S[MAX];
+public:
+void push (int e){
+S[--Top]= e;
+return; }
+int
+pop (){
+return S[Top++]; }
+bool empty(){
+return Top == MAX; }
+Stack(){
+Top= MAX; }
+};
+Subclass of Stack
+Introduction to Computing
+(56) 
+OO Programming (56) 
+Access specifiers
+public
+private
+protected
+name
+__name
+_name
+Introduction to Computing
+(57) 
+OO Programming (57) 
+Inheritance in C++ (2 of 2)
+int main(){
+int x; 
+WindowStack s;
+while(scanf("%d",&x) != EOF)
+s.push(x);
+s.Start();
+printf("%d  ", s.LookUp());
+printf("%d\n", s.LookUp());
+while(!s.empty())
+printf("%d  ",s.pop());
+printf("\n"); }
+Introduction to Computing
+(58) 
+OO Programming (58) 
+Results
+LookUp()
+LookUp()
+Pop()  Pop() …
+Introduction to Computing
+(59) 
+OO Programming (59) 
+Inheritance in Python (1 of 2)
+class Stack:
+def __init__(self):
+self.S= [0]*MAX
+self.Top= MAX
+def Push(self, e):
+self.Top-= 1
+self.S[self.Top]= e
+def Pop(self):
+e= self.S[self.Top]
+self.Top += 1
+return e
+def Empty(self):
+return self.Top == MAX
+class WindowStack(Stack):
+def __init__(self):
+super().__init__()
+self.Window= 0
+def Start(self):
+self.Window= self.Top
+def LookUp(self):
+TMP= self.S[self.Window]
+self.Window += 1
+return TMP
+def Bottom(self):
+return self.Window == MAX
+Subclass of Stack
+Introduction to Computing
+(60) 
+OO Programming (60) 
+Inheritance in Python (2 of 2)
+s= WindowStack()
+for line in sys.stdin:
+for x in line.split():
+s.Push(x)
+s.Start()
+print(s.LookUp())
+print(s.LookUp())
+while not s.Empty():
+print(s.Pop()," ",end="")
+
+=== PAGE 11 ===
+Object-oriented Programming – Part 2
+11
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(61) 
+OO Programming (61) 
+Results
+LookUp()
+LookUp()
+Pop()  Pop() …
+Introduction to Computing
+(62) 
+OO Programming (62) 
+Class diagram
+Class name
+Attributes
+Methods
+Introduction to Computing
+(63) 
+OO Programming (63) 
+Class diagram
+Stack
+#Top
+#S 
++push(e)
++pop()
++empty()
++ Public
+– Private
+# Protected 
+Introduction to Computing
+(64) 
+OO Programming (64) 
+Class diagram
+Stack
++push(e)
++pop()
++empty()
++ Public
+– Private
+# Protected 
+Introduction to Computing
+(65) 
+OO Programming (65) 
+Class diagram – Inheritance
+Stack
++push(e)
++pop()
++empty()
++ Public
+– Private
+# Protected 
+WindowStack
++Start()
++LookUp()
++Bottom()
+Introduction to Computing
+(66) 
+OO Programming (66) 
+Semester 3
+
+=== PAGE 12 ===
+Object-oriented Programming – Part 2
+12
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(67) 
+OO Programming (67) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(68) 
+OO Programming (68) 
+Static lists
+L= [2, 3, 5, 7]
+L[1]= 9
+Midl= (L[1]+L[3])//2
+print("Middle=", Midl)
+2
+3
+5
+7
+0
+1
+2
+3
+L
+Introduction to Computing
+(69) 
+OO Programming (69) 
+Static lists
+L= [2, 3, 5, 7]
+L[1]= 9
+Midl= (L[1]+L[3])//2
+print("Middle=", Midl)
+2
+9
+5
+7
+0
+1
+2
+3
+L
+Introduction to Computing
+(70) 
+OO Programming (70) 
+Static lists
+L= [2, 3, 5, 7]
+L[1]= 9
+Midl= (L[1]+L[3]) // 2
+print("Middle=", Midl)
+2
+9
+5
+7
+0
+1
+2
+3
+L
+Midl
+8
+Introduction to Computing
+(71) 
+OO Programming (71) 
+Static lists
+L= [2, 3, 5, 7]
+L[1]= 9
+Midl= (L[1]+L[3]) // 2
+print("Middle=", Midl)
+2
+9
+5
+7
+0
+1
+2
+3
+L
+Midl
+8
+Middle= 8
+Introduction to Computing
+(72) 
+OO Programming (72) 
+Total of a list's items
+17
+L= [2, 3, 5, 7]
+sum= 0
+for i in range(4):
+sum+= L[i]
+print(sum)
+
+=== PAGE 13 ===
+Object-oriented Programming – Part 2
+13
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(73) 
+OO Programming (73) 
+The len() function
+17
+L= [2, 3, 5, 7]
+sum= 0
+for i in range(4):
+sum+= L[i]
+print(sum)
+L= [2, 3, 5, 7]
+sum= 0
+for i in range(len(L)):
+sum+= L[i]
+print(sum)
+17
+len = length
+Introduction to Computing
+(74) 
+OO Programming (74) 
+The in operator
+L= [2, 3, 5, 7]
+sum= 0
+for el in L:
+sum+= el
+print(sum)
+17
+L= [2, 3, 5, 7]
+sum= 0
+for i in range(len(L)):
+sum+= L[i]
+print(sum)
+17
+Introduction to Computing
+(75) 
+OO Programming (75) 
+Dynamic lists
+L= []
+L.insert(0, 7)
+print(L)
+L.insert(0, 5)
+print(L)
+L.pop(0)
+print(L)
+[7]
+[5, 7]
+[7]
+[] = empty list
+list.insert(indx, elem)
+list.pop(indx)
+Introduction to Computing
+(76) 
+OO Programming (76) 
+Dynamic lists
+L=[]
+L.append(7)
+print(L)
+L.append(5)
+print(L)
+L.append(3)
+print(L)
+[7]
+[7, 5]
+[7, 5, 3]
+[] = empty list
+list.insert(indx, elem)
+list.pop(indx)
+list.append(elem)
+Introduction to Computing
+(77) 
+OO Programming (77) 
+Dynamic lists
+L=[]
+L.insert(len(L),7)
+print(L)
+L.insert(len(L),5)
+print(L)
+L.insert(len(L),3)
+print(L)
+[7]
+[7, 5]
+[7, 5, 3]
+[] = empty list
+list.insert(indx, elem)
+list.pop(indx)
+list.append(elem)
+=list.insert(len(list),elem)
+Introduction to Computing
+(78) 
+OO Programming (78) 
+Dynamic lists
+[] = empty list
+list.insert(indx, elem)
+list.pop(indx)
+
+=== PAGE 14 ===
+Object-oriented Programming – Part 2
+14
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(79) 
+OO Programming (79) 
+Dynamic storage allocation (DSA)
+int *pointer;
+pointer= malloc(size);
+free(pointer);
+Introduction to Computing
+(80) 
+OO Programming (80) 
+Implementing lists in C
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Ele item;
+struct Ele {int   val;
+item *nxt;  };
+#define itemSize sizeof(item)
+item head= {0, NULL};
+val
+nxt
+NULL
+0
+head
+Introduction to Computing
+(81) 
+OO Programming (81) 
+void insert(int indx, int v){
+item *elemAdr, *ptr, *tmp;
+elemAdr= malloc(itemSize);
+elemAdr->val= v;
+ptr= &head;
+while(indx > 0 && (*ptr).nxt != NULL){
+ptr= (*ptr).nxt;
+indx-= 1; }
+tmp= (*ptr).nxt;
+(*ptr).nxt= elemAdr;
+(*elemAdr).nxt= tmp;
+return; }
+val
+nxt
+0
+head
+0
+1
+7
+NULL
+5
+val
+nxt
+val
+nxt
+v
+elemAdr
+Introduction to Computing
+(82) 
+OO Programming (82) 
+void insert(int indx, int v){
+item *elemAdr, *ptr, *tmp;
+elemAdr= malloc(itemSize);
+elemAdr->val= v;
+ptr= &head;
+while(indx > 0 && (*ptr).nxt != NULL){
+ptr= (*ptr).nxt;
+indx-= 1; }
+tmp= (*ptr).nxt;
+(*ptr).nxt= elemAdr;
+(*elemAdr).nxt= tmp;
+return; }
+val
+nxt
+0
+head
+0
+1
+7
+NULL
+5
+val
+nxt
+ptr
+val
+nxt
+v
+elemAdr
+Introduction to Computing
+(83) 
+OO Programming (83) 
+void insert(int indx, int v){
+item *elemAdr, *ptr, *tmp;
+elemAdr= malloc(itemSize);
+elemAdr->val= v;
+ptr= &head;
+while(indx > 0 && (*ptr).nxt != NULL){
+ptr= (*ptr).nxt;
+indx-= 1; }
+tmp= (*ptr).nxt;
+(*ptr).nxt= elemAdr;
+(*elemAdr).nxt= tmp;
+return; }
+val
+nxt
+0
+head
+7
+NULL
+5
+0
+1
+val
+nxt
+ptr
+tmp
+val
+nxt
+v
+elemAdr
+Introduction to Computing
+(84) 
+OO Programming (84) 
+void insert(int indx, int v){
+item *elemAdr, *ptr, *tmp;
+elemAdr= malloc(itemSize);
+elemAdr->val= v;
+ptr= &head;
+while(indx > 0 && (*ptr).nxt != NULL){
+ptr= (*ptr).nxt;
+indx-= 1; }
+tmp= (*ptr).nxt;
+(*ptr).nxt= elemAdr;
+(*elemAdr).nxt= tmp;
+return; }
+val
+nxt
+0
+head
+7
+NULL
+5
+0
+1
+val
+nxt
+ptr
+tmp
+val
+nxt
+v
+elemAdr
+
+=== PAGE 15 ===
+Object-oriented Programming – Part 2
+15
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(85) 
+OO Programming (85) 
+void insert(int indx, int v){
+item *elemAdr, *ptr, *tmp;
+elemAdr= malloc(itemSize);
+elemAdr->val= v;
+ptr= &head;
+while(indx > 0 && (*ptr).nxt != NULL){
+ptr= (*ptr).nxt;
+indx-= 1; }
+tmp= (*ptr).nxt;
+(*ptr).nxt= elemAdr;
+(*elemAdr).nxt= tmp;
+return; }
+val
+nxt
+0
+head
+7
+NULL
+5
+0
+2
+val
+nxt
+ptr
+tmp
+val
+nxt
+v
+elemAdr
+1
+Introduction to Computing
+(86) 
+OO Programming (86) 
+void insert(int indx, int v){
+item *elemAdr, *ptr, *tmp;
+elemAdr= malloc(itemSize);
+elemAdr->val= v;
+ptr= &head;
+while(indx > 0 && (*ptr).nxt != NULL){
+ptr= (*ptr).nxt;
+indx-= 1; }
+tmp= (*ptr).nxt;
+(*ptr).nxt= elemAdr;
+(*elemAdr).nxt= tmp;
+return; }
+val
+nxt
+0
+head
+7
+NULL
+5
+0
+2
+val
+nxt
+v
+1
+Introduction to Computing
+(87) 
+OO Programming (87) 
+int pop(int indx){
+item *elemAdr, *prev, *tmp;
+int  value;
+prev= &head;
+elemAdr= head.nxt;
+while(indx > 0 && (*elemAdr).nxt != NULL){
+prev= elemAdr;
+elemAdr= (*elemAdr).nxt;
+indx-= 1; }
+value= (*elemAdr).val;
+(*prev).nxt= (*elemAdr).nxt;
+free(elemAdr);
+return value;  }
+val
+nxt
+0
+head
+7
+NULL
+5
+0
+2
+val
+nxt
+v
+1
+?
+Introduction to Computing
+(88) 
+OO Programming (88) 
+Agenda
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class
+Introduction to Computing
+(89) 
+OO Programming (89) 
+Queues
+• FIFO queue
+• LIFO queue
+• Priority queue
+Introduction to Computing
+(90) 
+OO Programming (90) 
+FIFO queue: First In First Out
+• insert(e):  append(e)
+• take():     pop(0)
+
+=== PAGE 16 ===
+Object-oriented Programming – Part 2
+16
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(91) 
+OO Programming (91) 
+Queues
+• FIFO queue
+• LIFO queue
+• Priority queue
+Introduction to Computing
+(92) 
+OO Programming (92) 
+LIFO queue: Last In First Out
+• insert(e):  insert(0, e)
+• take():     pop(0)
+Introduction to Computing
+(93) 
+OO Programming (93) 
+Queues
+• FIFO queue
+• LIFO queue
+• Priority queue
+10
+21
+3
+1 16
+Introduction to Computing
+(94) 
+OO Programming (94) 
+insert(1879);
+Priority queue
+1990
+First
+NULL
+1984
+1879
+NULL
+1984
+First
+1990
+• insert(e)
+• takeMax()
+10
+21
+3
+1 16
+Introduction to Computing
+(95) 
+OO Programming (95) 
+x = takeMax();
+Priority queue
+1990
+First
+NULL
+1984
+1879
+NULL
+1984
+First
+1879
+• insert(e)
+• takeMax()
+10
+21
+3
+1 16
+Introduction to Computing
+(96) 
+OO Programming (96) 
+A priority queue 
+can be implemented using 
+a heap.
+
+=== PAGE 17 ===
+Object-oriented Programming – Part 2
+17
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(97) 
+OO Programming (97) 
+High school curriculum
+https://depositphotos.com/pl/
+vectors/szko%C5%82a.html
+Extended level:
+• Graphs
+Introduction to Computing
+(98) 
+OO Programming (98) 
+Undirected graph
+G = <V, E>
+Introduction to Computing
+(99) 
+OO Programming (99) 
+Undirected graph
+G = <V, E>
+E    {{a,b}: a    V, 
+b   V,
+a≠b }
+Introduction to Computing
+(100) 
+OO Programming (100) 
+Path
+G = <V, E>
+E    {{a,b}: a    V, 
+b   V,
+a≠b }
+Introduction to Computing
+(101) 
+OO Programming (101) 
+Path
+G = <V, E>
+E    {{a,b}: a    V, 
+b   V,
+a≠b }
+Introduction to Computing
+(102) 
+OO Programming (102) 
+Shortest Path Problem
+2
+3
+9
+4
+G = <V, E>
+E    {{a,b}: a    V, 
+b   V,
+a≠b }
+
+=== PAGE 18 ===
+Object-oriented Programming – Part 2
+18
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(103) 
+OO Programming (103) 
+Tree
+Tree
+There is one path between any two vertices.
+Introduction to Computing
+(104) 
+OO Programming (104) 
+Tree
+Tree
+Father
+Children
+Introduction to Computing
+(105) 
+OO Programming (105) 
+Tree
+Tree
+Father
+Children
+Introduction to Computing
+(106) 
+OO Programming (106) 
+Tree
+Leaf
+Root
+Leaf
+Leaf
+Leaf
+Leaf
+Leaf
+Introduction to Computing
+(107) 
+OO Programming (107) 
+Path length
+2
+3
+1
+Introduction to Computing
+(108) 
+OO Programming (108) 
+Height of a tree
+3
+2
+Height of a tree = length of the longest path
+
+=== PAGE 19 ===
+Object-oriented Programming – Part 2
+19
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(109) 
+OO Programming (109) 
+Balanced tree
+2
+3
+1
+2
+1
+Unbalanced
+Balanced
+Introduction to Computing
+(110) 
+OO Programming (110) 
+Binary tree
+Non-binary tree
+Binary tree
+Introduction to Computing
+(111) 
+OO Programming (111) 
+Max-heap
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+Value (Father) ≥Value (Son)
+Binary balanced tree
+Introduction to Computing
+(112) 
+OO Programming (112) 
+Abstract data types
+Priority queue as a max-heap
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+Value (Father) ≥Value (Son)
+Insert(int e)
+int TakeMax(void)
+Introduction to Computing
+(113) 
+OO Programming (113) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+150
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(114) 
+OO Programming (114) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+150
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+
+=== PAGE 20 ===
+Object-oriented Programming – Part 2
+20
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(115) 
+OO Programming (115) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+150
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+40
+≤
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(116) 
+OO Programming (116) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+150
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+40
+≤
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(117) 
+OO Programming (117) 
+Insert(150)
+150
+300
+250
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≤
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(118) 
+OO Programming (118) 
+Insert(150)
+150
+300
+250
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≤
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(119) 
+OO Programming (119) 
+Insert(150)
+90
+300
+250
+120
+160
+60
+40
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+≥
+150
+Value (Father) ≥Value (Son)
+Priority queue as a max-heap
+Introduction to Computing
+(120) 
+OO Programming (120) 
+TakeMax()
+150
+300
+250
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≤
+≥
+Priority queue as a max-heap
+
+=== PAGE 21 ===
+Object-oriented Programming – Part 2
+21
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(121) 
+OO Programming (121) 
+TakeMax()
+150
+250
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≤
+≥
+Priority queue as a max-heap
+Introduction to Computing
+(122) 
+OO Programming (122) 
+TakeMax()
+150
+250
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≥
+Priority queue as a max-heap
+Introduction to Computing
+(123) 
+OO Programming (123) 
+TakeMax()
+150
+250
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≥
+Priority queue as a max-heap
+Introduction to Computing
+(124) 
+OO Programming (124) 
+TakeMax()
+150
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≥
+250
+Priority queue as a max-heap
+Introduction to Computing
+(125) 
+OO Programming (125) 
+TakeMax()
+150
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≥
+250
+Priority queue as a max-heap
+Introduction to Computing
+(126) 
+OO Programming (126) 
+TakeMax()
+150
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≥
+250
+Priority queue as a max-heap
+
+=== PAGE 22 ===
+Object-oriented Programming – Part 2
+22
+© Jerzy Nawrocki, Introduction to Computing
+Introduction to Computing
+(127) 
+OO Programming (127) 
+TakeMax()
+150
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≥
+250
+Priority queue as a max-heap
+Introduction to Computing
+(128) 
+OO Programming (128) 
+TakeMax()
+150
+120
+160
+60
+90
+70
+22
+18
+130
+≤
+≤
+≤
+≤
+≥
+≥
+≥
+≥
+40
+≤
+≥
+250
+Priority queue as a max-heap
+Introduction to Computing
+(129) 
+OO Programming (129) 
+Summary
+• Classes and objects
+• Inheritance
+• Lists in Python and C 
+• Priority queue and heap
+Class

@@ -1,0 +1,93 @@
+=== PAGE 1 ===
+Ocena zadań: |____|____|____|____|____|____|= |______|                    Wprowadzenie do informatyki – Test – 2023-12-21-B 
+- 1 - 
+ 
+Imię i nazwisko: ………………..………………..………… Indeks: ……………….. Grupa: …….. 
+Zad. 1. (10 pkt.) Dany jest program w języku C: 
+#include <stdio.h> 
+int main(){ 
+    union Real { 
+          float x; 
+          unsigned char y[4]; }; 
+    union Real z; 
+    scanf("%f", &z.x); 
+    z.x /= 2; 
+    printf("%x, %x, %x, %x\n", 
+           z.y[0],z.y[1],z.y[2],z.y[3]);} 
+Po jego wykonaniu otrzymano następujący wynik: 
+0, 0, 20, 40 
+Jaka liczba była na wejściu? 
+Odp.:  5 
+Zad 2. (10 pkt.) Jaka będzie heksadecymalna wartość rejestru 
+SI po wykonaniu następującej sekwencji instrukcji 
+(wykonanie zaczyna się od instrukcji o etykiecie _start): 
+f:   cmp cx, 0 
+     jg  els 
+     sub si, sp 
+     ret 
+els: sub cx, 1 
+     call f 
+     mov dx, ax 
+     add dx, bx 
+     mov ax, bx 
+     mov bx, dx 
+     ret 
+_start: 
+     mov cx, 3 
+     mov ax, 1 
+     mov bx, 1 
+     mov si, sp 
+     call f 
+     printReg si 
+Odp.: SI = 0010 
+Zad. 3a. (5 pkt.) Za pomocą notacji "duże O" opisz – 
+w możliwie najprostszy sposób - liczbę cyfr dziesiętnych, n, 
+potrzebnych do zapisania liczby naturalnej K. 
+Odp.: n jest  O(log K)  
+Zad. 3b. (5 pkt.) Dana jest następująca funkcja w j. Python: 
+def GCD(a, b): 
+    while a != b: 
+       if a > b: a-= b 
+       else:     b-= a 
+    return a 
+Zakładając, że: 
+• danymi wejściowymi są liczby naturalne dodatnie, 
+• każda z danych wejściowych ma maksymalnie n cyfr 
+dziesiętnych, 
+opisz - w możliwie najprostszy sposób - złożoność czasową 
+najgorszego przypadku (ang. worst-case time complexity) 
+funkcji GCD w zależności od n. Skorzystaj z notacji „duże O”. 
+Odp.: Złożoność GCD jest O(10n) 
+Zad. 4. (10 pkt.) Dany jest następujący program w AWK: 
+/^1+0*1$/ && /^110/ {OK= 1;} 
+ OK == 1  && /101$/ {print "OK"; 
+                     OK=0; next;} 
+                    {print $0;} 
+Plik wejściowy zawiera tylko liczby naturalne (może być ich 
+kilka w jednym wierszu). Podaj zawartość pliku wejściowego, 
+który spowodował pojawienie się następujących wyników:  
+1101 1101 
+11000 
+OK 
+Odp.:   
+1101 1101 
+11000 
+1101 
+Zad. 5. (10 pkt.) Dany jest następujący układ cyfrowy:  
+ 
+W momencie t0 wartości sygnałów G, Q0, Q1, Q2 są równe 
+zeru. Oto przebieg sygnału G w czasie: 
+ 
+Jaka będzie wartość sygnałów Q0, Q1, Q2 w momencie t2?  
+Dla uproszczenia proszę przyjąć, że czas propagacji sygnału 
+dla przerzutnika typu D (czyli od zmiany na wejściu CL do 
+zmiany na wyjściu Q) jest dłuższy niż czas propagacji sygnału 
+dla sekwencji bramek NOT-AND.  
+Odp.:  Q0 =  1    ,  Q1 = 1   ,  Q2 = 0 
+Zad. 6. (10 pkt.) Jaki wynik da poniższy program? 
+def f(n, k, g): 
+    if n > 2: 
+      return f(n-k, k, g) + f(n-g(1,1,g), k, g) 
+    else: return 3 
+print(f(5, 1, f)) 
+Odp.:  12 

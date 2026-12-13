@@ -1,0 +1,1968 @@
+=== PAGE 1 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+1
+Computers
+and
+Assembly Language
+Jerzy Nawrocki
+jerzy.nawrocki@put.poznan.pl
+Faculty of Computing & Telecom.
+Poznan University of Technology
+Introduction to Computing
+Computers (2) 
+Architecture of IBM PC
+System  bus
+Microprocessor
+Memory
+Input-output 
+device
+Input-output 
+device
+Computers (3) 
+Previous lecture
+Control Unit
+Instr. counter
+Status word
+Arithmetic 
+and 
+Logical 
+Unit
+Register
+Register
+Register
+Register
+Calculator,
+not a computer
+Computers (4) 
+This lecture
+Control Unit
+Instr. counter
+Status word
+Arithmetic 
+and 
+Logical 
+Unit
+Register
+Register
+Register
+Register
+Computers (5) 
+Computer
+10011111
+11001110
+10111001
+Binary code
+Assembly language
+High-level language
+add ax, ax
+add ax, ax
+add ax, 1
+X= 4*X + 1
+Computers (6) 
+Assembler
+add ax, ax
+add ax, ax
+add ax, 1
+10011111
+11001110
+10111001
+Assembly 
+language
+Binary code
+
+=== PAGE 2 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+2
+Computers (7) 
+A Turing machine
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+S0
+State
+Agenda
+• Von Neumann’s concept
+• Introduction to assembly language
+• Jump instructions
+• Turing machine
+4-bit adder
+Adder 1
+Half 
+adder
+Adder 1
+Adder 1
+A3 B3
+A2 B2
+A0 B0
+A1 B1
+S3
+S2
+S1
+S0
+Hint
+https://www.hiclipart.com/
+How to build a device computing 
+the value of
+2 ∙ A + 3
+?
+Z = A + A
+S = Z + 3
+4-bit adder
+B3
+A2
+A0
+A1
+S3
+S2
+S1
+S0
+B1
+B0
+B2
+A3
+This is what we have
+4-bit adder
+B3
+A2
+A0
+A1
+S3
+S2
+S1
+S0
+B1
+B0
+B2
+A3
+Programming of pre-von-Neumann computers
+https://www.hackerearth.com/blog/developers/top-women-programmers-history/
+
+=== PAGE 3 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+3
+von Neumann’s concept
+How to get rid of the wires?
+• Encode operations with binary numbers.
+• Store the operation codes in memory.
+John Luis von Neumann
+1903 – 1957 
+Institute for Advanced Studies
+Los Alamos Laboratory
+. . .
+A + B
+A – B
+A * B
+Result
+Result
+Result
+B
+A
+Out
+4 bits
+4 bits
+. . .
+A + B
+A – B
+A * B
+B
+A
+Out
+4 bits
+4 bits
+1 bit
+1 bit
+1 bit
+3
+Reading from a 1-bit register
+2
+1
+0
+M
+Y
+A1 A0
+M = Multiplexer
+. . .
+A + B
+A – B 
+A * B
+B
+A
+Out
+4 bits
+4 bits
+M
+0 0
+2
+1
+0
+. . .
+A + B
+A – B
+A * B
+B
+A
+Out
+4 bits
+4 bits
+M
+2
+1
+0
+0 1
+
+=== PAGE 4 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+4
+. . .
+A + B
+A – B
+A * B
+Result
+Result
+Result
+B
+A
+Out
+4 bits
+4 bits
+3
+2
+1
+0
+M
+M
+M
+M
+Y3
+Y2
+Y1
+Y0
+A1 A0
+M = Multiplexer
+Reading from a 4-bit register
+. . .
+A + B
+A – B 
+A * B
+B
+A
+Out
+4 bits
+4 bits
+2
+1
+0
+M
+M
+M
+M
+Op code
+von Neumann’s concept
+How to get rid of the wires?
+• Encode operations with binary numbers.
+• Store the operation codes in memory.
+John Luis von Neumann
+1903 – 1957 
+Institute for Advanced Studies
+Los Alamos Laboratory
+. . .
+A + B
+A – B 
+A * B
+B
+A
+Out
+4 bits
+4 bits
+2
+1
+0
+M
+M
+M
+M
+Op code
+Binary number
+Architecture of IBM PC
+System  bus
+Microprocessor
+Input-output 
+device
+Input-output 
+device
+Memory
+
+=== PAGE 5 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+5
+Architecture of IBM PC
+System  bus
+Microprocessor
+Input-output 
+device
+Input-output 
+device
+Op code
+Argument 1
+Argument 2
+Op code
+Argument
+10
+11
+12
+13
+14
+. . .
+. . .
+. . .
+. . .
+Instruction
+Instruction
+Exemplary codes
+Op 
+code
+Operation
+(Instruction schema)
+Example
+Code
+Meaning
+0
+Rd Rd + Rs
+0 0 1
+R0 R0 + R1
+1
+Rd Rd + Const
+1 0 11
+R0 R0 + 11
+2
+Rd Rd – Rs
+2 0 1
+R0 R0 – R1 
+3
+Rd Rd – Const
+3 1 10
+R1 R1 – 10 
+4
+Rd Const
+4 1 11
+R1 11
+. . .
+. . .
+. . .
+. . .
+R1 1
+R0 R0 + R1
+4
+1
+1
+10
+11
+12
+13
+14
+. . .
+. . .
+. . .
+. . .
+15
+4 1 1
+0 0 1
+0
+0
+1
+Architecture of IBM PC
+System  bus
+Microprocessor
+Input-output 
+device
+Input-output 
+device
+Op code
+Argument 1
+Argument 2
+Op code
+Argument
+10
+11
+12
+13
+14
+. . .
+. . .
+. . .
+. . .
+Instruction
+Instruction
+Control Unit
+Instr. counter
+Status word
+Arithmetic 
+and 
+Logical 
+Unit
+Register
+Register
+Register
+Register
+Microprocessor
+Architecture of IBM PC
+System  bus
+Microprocessor
+Input-output 
+device
+Input-output 
+device
+Op code
+Argument 1
+Argument 2
+Op code
+Argument
+10
+11
+12
+13
+14
+. . .
+. . .
+. . .
+. . .
+Instruction
+Instruction
+Instr. counter
+Architecture of IBM PC
+System  bus
+Microprocessor
+Input-output 
+device
+Input-output 
+device
+Op code
+Argument 1
+Argument 2
+Op code
+Argument
+10
+11
+12
+13
+14
+. . .
+. . .
+. . .
+. . .
+Instruction
+Instruction
+Instr. counter
+1. Fetching
+2. Next instruction
+3. Decoding
+4. Executing
+
+=== PAGE 6 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+6
+Von Neumann’s architecture
+1
+0
+1
+10
+4
+0
+2
+13
+6
+3
+16
+18
+10
+Instr. counter
+?
+Op code
+?
+Oper 1
+?
+Oper 2
+1. Fetching
+Memory
+Von Neumann’s architecture
+1
+0
+1
+10
+4
+0
+2
+13
+6
+3
+16
+18
+10
+Instr. counter
+1
+Op code
+0
+Oper 1
+1
+Oper 2
+1. Fetching
+Memory
+Von Neumann’s architecture
+1
+0
+1
+10
+4
+0
+2
+13
+6
+3
+16
+18
+10
+Instr. counter
+1
+Op code
+0
+Oper 1
+1
+Oper 2
+1. Fetching
+2. Next instruction
+Memory
+Von Neumann’s architecture
+1
+Op code
+0
+Oper 1
+1
+Oper 2
+1. Fetching
+2. Next instruction
+3. Decoding
+Exemplary codes
+Op 
+code
+Operation
+(Instruction schema)
+Example
+Code
+Meaning
+0
+Rd Rd + Rs
+0 0 1
+R0 R0 + R1
+1
+Rd Rd + Const
+1 0 11
+R0 R0 + 11
+2
+Rd Rd – Rs
+2 0 1
+R0 R0 – R1 
+3
+Rd Rd – Const
+3 1 10
+R1 R1 – 10 
+4
+Rd Const
+4 1 11
+R1 11
+. . .
+. . .
+. . .
+. . .
+Von Neumann’s architecture
+1
+Op code
+0
+Oper 1
+1
+Oper 2
+1. Fetching
+2. Next instruction
+3. Decoding
+
+=== PAGE 7 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+7
+Von Neumann’s architecture
+1
+Op code
+0
+Oper 1
+1
+Oper 2
+1. Fetching
+2. Next instruction
+3. Decoding
+4. Executing
+R0
+R1
+5
+3
+. . .
+A + B
+B
+=1
+A
+=3
+4
+M
+2
+1
+0
+0 1
+R0
+R1
+5
+3
+Von Neumann’s architecture
+1
+Op code
+0
+Oper 1
+1
+Oper 2
+1. Fetching
+2. Next instruction
+3. Decoding
+4. Executing
+R0
+R1
+5
+4
+Agenda
+• Von Neumann’s concept
+• Introduction to assembly language
+• Jump instructions
+• Turing machine
+Exemplary codes
+Op 
+code
+Operation
+(Instruction schema)
+Example
+Code
+Meaning
+0
+Rd Rd + Rs
+0 0 1
+R0 R0 + R1
+1
+Rd Rd + Const
+1 0 11
+R0 R0 + 11
+2
+Rd Rd – Rs
+2 0 1
+R0 R0 – R1 
+3
+Rd Rd – Const
+3 1 10
+R1 R1 – 10 
+4
+Rd Const
+4 1 11
+R1 11
+. . .
+. . .
+. . .
+. . .
+Computers (42) 
+Assembler
+mov ax, 2
+add ax, 1
+sub ax, 3
+100111110…
+11001110…
+101110010…
+Assembly 
+language
+Binary code
+
+=== PAGE 8 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+8
+Computers (43) 
+Microprocessor
+Control Unit
+Instr. counter
+Status word
+Arithmetic 
+and 
+Logical 
+Unit
+Register
+Register
+Register
+Register
+Memory
+Arithm.
+Computers (44) 
+Simple program - Registers
+int ax, bx, cx, dx, si, di;
+AX
+3
+BX
+0
+CX
+7
+DX
+1
+SI 
+8
+DI
+2
+16 bits
+Computers (45) 
+Basic instructions
+d = s;
+ADD  d, s
+mov bx, ax
+add ax, ax
+add ax, ax
+sub ax, bx
+MOV  d, s
+SUB  d, s
+d = d + s;
+d = d – s;
+d = destination
+s = source
+ax
+bx
+3
+5
+Computers (46) 
+Basic instructions
+d = s;
+ADD  d, s
+mov bx, ax
+add ax, ax
+add ax, ax
+sub ax, bx
+MOV  d, s
+SUB  d, s
+d = d + s;
+d = d – s;
+d = destination
+s = source
+ax
+bx
+3
+5
+3
+3
+Computers (47) 
+Basic instructions
+mov bx, ax
+add ax, ax
+add ax, ax
+sub ax, bx
+ax
+bx
+3
+5
+3
+3
+6
+3
+d = s;
+ADD  d, s
+MOV  d, s
+SUB  d, s
+d = d + s;
+d = d – s;
+d = destination
+s = source
+Computers (48) 
+Basic instructions
+mov bx, ax
+add ax, ax
+add ax, ax
+sub ax, bx
+ax
+bx
+3
+5
+3
+3
+6
+3
+12
+3
+d = s;
+ADD  d, s
+MOV  d, s
+SUB  d, s
+d = d + s;
+d = d – s;
+d = destination
+s = source
+
+=== PAGE 9 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+9
+Computers (49) 
+Basic instructions
+mov bx, ax
+add  ax, ax
+add  ax, ax
+sub ax, bx
+ax
+bx
+3
+5
+3
+3
+6
+3
+12
+3
+9
+3
+ax = 3 * ax;
+d = s;
+ADD  d, s
+MOV  d, s
+SUB  d, s
+d = d + s;
+d = d – s;
+d = destination
+s = source
+Computers (50) 
+Basic instructions
+mov bx, ax
+add ax, ax
+add ax, ax
+sub ax, bx
+ax = 3 * ax;
+Could be 
+shorter?
+Computers (51) 
+Basic instructions
+mov bx, ax
+add ax, ax
+add ax, ax bx
+sub ax, bx
+ax = 3 * ax;
+Could be 
+shorter?
+Computers (52) 
+Basic instructions
+mov bx, ax
+add ax, ax
+add ax, bx
+ax = 3 * ax;
+Why?
+This code is 
+smelly. 
+Computers (53) 
+Multiplication and division
+DIV  s
+MUL s
+A
+B
+A*B
+9
+9
+81
+99
+9
+891
+999
+9
+8 991
+9999
+9
+89 991
+99
+99
+9 801
+999
+99
+98 901
+9999
+99
+989 901
+999
+999
+998 001
+Computers (54) 
+Multiplication & division
+(dx:ax) = ax * z;
+DIV  z
+mul ax
+mov bx, 10
+div bx
+mov bx, dx
+MUL z
+ax = (dx:ax) / z;
+dx = (dx:ax) % z;
+dx ax bx
+7
+7
+7
+
+=== PAGE 10 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+10
+Computers (55) 
+Multiplication & division
+(dx:ax) = ax * z;
+DIV  z
+mul ax
+mov bx, 10
+div bx
+mov bx, dx
+MUL z
+ax = (dx:ax) / z;
+dx = (dx:ax) % z;
+dx ax bx
+7
+7
+7
+0
+49
+7
+0
+49
+10
+9
+4
+10
+9
+4
+9
+bx = (ax*ax)%10;
+Computers (56) 
+Structure of a simple program
+%include AuxMacros.asm
+section .text
+global _start
+_start:
+mov dx, 258     ; dx= 258;
+printReg dx     ; printf(("%h\n", dx);
+return0
+; return 0;
+section
+.data
+HexDig
+db
+'0', '1', '2', '3'
+db
+'4', '5', '6', '7'
+db
+'8', '9', 'A', 'B'
+db
+'C', 'D', 'E', 'F'
+msg
+db
+'12 = 0000', 0xa
+len
+equ $ - msg
+Computers (57) 
+Auxiliary macros
+%macro Print1Hex 2
+%deftok Reg %1
+push Reg
+push ax
+shr Reg, %2*4
+and Reg, 0xF
+mov al, [HexDig + Reg]
+mov [msg + len - 2 - %2], al
+pop ax
+pop Reg
+%endmacro
+%macro printReg 1
+%defstr Regi %1
+%strcat eRegi 'e', Regi
+push eax
+Print1Hex eRegi, 0
+Print1Hex eRegi, 1
+Print1Hex eRegi, 2
+Print1Hex eRegi, 3
+mov ax, Regi
+mov [msg], ax ; msg= 'rr = hhhh'
+push ebx
+push ecx
+push edx
+mov edx, len
+mov ecx, msg
+mov ebx, 1
+mov eax, 4
+int
+0x80      ;sys_write
+pop edx
+pop ecx
+pop ebx
+pop eax
+%endmacro
+%macro return0 0
+mov
+eax, 1
+int
+0x80        ;sys_exit
+%endmacro
+%include AuxMacros.asm
+section .text
+global _start
+_start:
+mov dx, 258     ; dx= 258;
+printReg dx     ; printf(("%h\n", dx);
+return0
+; return 0;
+section
+.data
+HexDig
+db
+'0', '1', '2', '3'
+db
+'4', '5', '6', '7'
+db
+'8', '9', 'A', 'B'
+db
+'C', 'D', 'E', 'F'
+msg
+db
+'12 = 0000', 0xa
+len
+equ $ - msg
+AuxMacros.asm
+Computers (58) 
+Example of a simple program
+%include AuxMacros.asm
+section .text
+global _start
+_start:
+mov ax, 2      ; input data
+mov bx, ax
+add ax, ax
+add ax, bx
+printReg dx    ; printf(("%h\n", dx);
+return0 
+; return 0;
+section
+.data
+HexDig  db  '0', '1', '2', '3'
+db  '4', '5', '6', '7'
+db  '8', '9', 'A', 'B'
+db  'C', 'D', 'E', 'F'
+msg     db  '12 = 0000', 0xa
+len     equ $ - msg
+mov bx, ax
+add ax, ax
+add ax, bx
+Computers (59) 
+c = -c;
+NEG  c
+negation
+Algebraic negation (changing the sign)
+Agenda
+• Von Neumann’s concept
+• Introduction to assembly language
+• Jump instructions
+• Turing machine
+
+=== PAGE 11 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+11
+Computers (61) 
+Translation problem
+while (ax != bx)
+{
+if (ax > bx){
+ax= ax - bx;
+}else{
+bx= bx - ax;
+}
+}
+How to 
+implement?
+euclid.c
+?
+euclid.exe
+Computers (62) 
+Translation problem
+while (ax != bx)
+{
+if (ax > bx){
+ax= ax - bx;
+}else{
+bx= bx - ax;
+}
+}
+euclid.c
+?
+euclid.exe
+How to 
+implement?
+Computers (63) 
+Jump instructions
+JE
+e
+jump if equal
+JNL e
+JG
+e
+jump if greater
+JNE e
+jump if not equal
+JL
+e
+jump if less
+JNG e
+jump if not greater
+jump if not less
+JMP e
+jump
+Computers (64) 
+Architecture of IBM PC
+System  bus
+Microprocessor
+Memory
+Input-output 
+device
+Input-output 
+device
+Computers (65) 
+Microprocessor
+Control Unit
+Instr. counter
+Status word
+Arithmetic 
+and 
+Logical 
+Unit
+Register
+Register
+Register
+Register
+16 bits
+Computers (66) 
+Microprocessor
+Control Unit
+Instr. counter
+Status word
+Arithmetic 
+and 
+Logical 
+Unit
+Register
+Register
+Register
+Register
+SF
+ZF
+. . .
+. . .
+SF = Sign Flag
+ZF = Zero Flag
+
+=== PAGE 12 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+12
+Computers (67) 
+Compare
+r = a – b 
+Comparison by means of Sign Flag (SF) and Zero Flag (ZF)
+a < b
+S
+a <= b
+S or Z
+a == b
+Z
+a != b
+not Z
+a >= b
+not S
+a > b
+not S and not Z
+SF ≡  r < 0
+ZF ≡r = 0
+a
+b
+≡  a < b
+≡  a = b
+Computers (68) 
+Conditional jumps
+if (c > z) 
+{
+. . .
+}
+CMP
+c, z
+JNG
+e
+. . .
+e: 
+CoMPare
+Jump if not greater
+SF
+ZF
+. . .
+. . .
+a <= b
+S or Z
+Computers (69) 
+Cnditional jumps – Example 
+mov ax, bx
+cmp ax, cx
+jng ok
+mov ax, cx
+ok: return0
+ax = bx;
+if (ax > cx)
+{
+ax = cx;
+}
+ax
+bx
+5
+cx
+3
+ax = min {bx, cx};
+Computers (70) 
+Cnditional jumps – Example 
+mov ax, bx
+cmp ax, cx
+jng ok
+mov ax, cx
+ok: return0
+ax = min {bx, cx};
+ax
+bx
+5
+cx
+3
+5
+Computers (71) 
+Cnditional jumps – Example 
+mov ax, bx
+cmp ax, cx
+jng ok
+mov ax, cx
+ok: return0
+ax = min {bx, cx};
+ax
+bx
+5
+5
+cx
+3
+SF, ZF
+>
+Computers (72) 
+Cnditional jumps – Example 
+mov ax, bx
+cmp ax, cx
+jng ok
+mov ax, cx
+ok: return0
+ax = min {bx, cx};
+ax
+bx
+5
+SF, ZF
+>
+5
+cx
+3
+
+=== PAGE 13 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+13
+Computers (73) 
+Cnditional jumps – Example 
+mov ax, bx
+cmp ax, cx
+jng ok
+mov ax, cx
+ok: return0
+ax = min {bx, cx};
+ax
+bx
+5
+SF, ZF
+>
+5
+cx
+3
+3
+Computers (74) 
+Cnditional jumps – Example 
+mov ax, bx
+cmp ax, cx
+jng ok
+mov ax, cx
+ok: return0
+ax = min {bx, cx};
+ax
+bx
+5
+SF, ZF
+>
+5
+cx
+3
+3
+Computers (75) 
+Conditional jumps
+JE
+e
+jump if equal
+if (c != z) ...
+JNL e
+jump if not less
+if (c < z) ...
+JG
+e
+jump if greater
+if (c <= z) ...
+JNE e
+jump if not equal
+if (c == z) ...
+JL
+e
+jump if less
+if (c >= z) ...
+Computers (76) 
+Jump instructions
+JE
+e
+jump if equal
+JNL e
+JG
+e
+jump if greater
+JNE e
+jump if not equal
+JL
+e
+jump if less
+JNG e
+jump if not greater
+jump if not less
+JMP e
+jump
+Computers (77) 
+Unconditional jump
+while (c == z)
+{
+...
+}
+beg:
+CMP c, z
+JNE fini
+...
+JMP beg
+fini: 
+c = z
+. . .
+Yes
+No
+jump
+Computers (78) 
+Unconditional jump
+if (c > z)
+{
+ins1
+} else {
+ins2
+}
+CMP  c, z
+JNG  els
+ins1
+JMP  fini
+els: ins2
+fini: 
+c = z
+ins1
+Yes
+No
+ins2
+
+=== PAGE 14 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+14
+Computers (79) 
+Unconditional jump – Example
+whi: cmp ax, bx
+je  fin
+jle els
+sub ax, bx
+jmp od
+els: sub bx, ax
+od: jmp whi
+fin: return0
+while (ax != bx)
+{
+if (ax > bx){
+ax= ax - bx;
+}else{
+bx= bx - ax;
+}
+}
+ax = gcd (ax, bx);
+What does
+it do?
+Computers (80) 
+Unconditional jump – Example
+whi: cmp ax, bx
+je  fin
+jng els
+sub ax, bx
+jmp od
+els: sub bx, ax
+od: jmp whi
+fin: return0
+ax
+bx
+PSW
+9
+6
+?
+Computers (81) 
+Unconditional jump – Example
+ax = gcd (ax, bx);
+whi: cmp ax, bx
+je  fin    ; while (ax != bx){
+jle els
+;    if (ax > bx){
+sub ax, bx ;       ax -= bx;
+jmp od     ;    }else{
+els: sub bx, ax ;       bx -= ax; }
+od: jmp whi
+; }
+fin: return0
+Computers (82) 
+How JMP is 
+implemented?
+Von Neumann’s architecture
+1
+0
+1
+10
+4
+0
+2
+13
+6
+3
+16
+18
+10
+IC
+1. Fetching
+2. Next instruction
+3. Decoding
+4. Executing
+Memory
+Von Neumann’s architecture
+1
+0
+1
+10
+4
+0
+2
+13
+6
+3
+16
+18
+99
+IC
+1. Fetching
+2. Next instruction
+3. Decoding
+4. Executing
+Memory
+mov IC, 99
+99
+
+=== PAGE 15 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+15
+Von Neumann’s architecture
+1
+0
+1
+10
+4
+0
+2
+13
+6
+3
+16
+18
+99
+IC
+1. Fetching
+2. Next instruction
+3. Decoding
+4. Executing
+Memory
+mov IC, 99
+99
+Von Neumann’s architecture
+1
+0
+1
+10
+4
+0
+2
+13
+6
+3
+16
+18
+99
+IC
+1. Fetching
+2. Next instruction
+3. Decoding
+4. Executing
+Memory
+99
+mov IC, adr ≡jmp adr
+Agenda
+• Von Neumann’s concept
+• Introduction to assembly language
+• Jump instructions
+• Turing machine
+Computers (88) 
+1880, Prussian Academy of Sciences:
+Seven World Riddles
+3 of them declared as ignoramus et ignorabimus
+("we do not know and will not know"):
+• the ultimate nature of matter and force,
+• the origin of motion,
+• the origin of simple sensations.
+Emil du Bois-Reymond
+1818 – 1896
+University of Berlin
+Computers (89) 
+1900, Paris, International Congress of Mathematicians
+"In mathematics there is no ignorabimus"
+1928, Entscheidungsproblem (decision problem):
+Input: 
+• a set of axioms
+• a statement of a first-order logic.
+2x2 + 3x +1  ≤ 5x2
+x≥2˄
+David Hilbert
+1862 – 1943
+University of Göttingen
+Mathematical challenge:
+Find an algorithm that would solve the 
+Entscheidungsproblem in an automatic way.
+Computers (90) 
+Alan Turing (1912-1954)
+https://en.wikipedia.org/wiki/Alan_Turing
+On Computable Numbers, with an 
+Application to the Entscheidungsproblem, 
+Proceedings of the London Mathematical 
+Society, 1936
+
+=== PAGE 16 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+16
+Computers (91) 
+Mathematical challenge:
+Find an algorithm that would solve the 
+Entscheidungsproblem in an automatic way.
+Such an algorithm 
+does not exist.
+Computers (92) 
+A Turing machine
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+Infinite tape
+Head
+. . .
+read/write
+Computers (93) 
+A Turing machine
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+Infinite tape
+Head
+. . .
+read/write
+Computers (94) 
+A Turing machine
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+Infinite tape
+Head
+. . .
+S0
+State
+read/write
+σ1
+σ2
+σ3
+S0
+<w, m, s>
+<w, m, s>
+<w, m, s>
+S1
+<w, m, s>
+<w, m, s>
+<w, m, s>
+What to write (σ)
+Where to move (L, R)
+New state (Si)
+Computers (95) 
+Is a binary number an even one?
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+S0
+State
+Computers (96) 
+Is a binary number an even one?
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+Odd
+State
+Even
+
+=== PAGE 17 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+17
+Computers (97) 
+Is a binary number an even one?
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+S0
+State
+Computers (98) 
+Is a binary number an even one?
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+S0
+State
+Computers (99) 
+Is a binary number an even one?
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+S0
+State
+Computers (100) 
+Is a binary number an even one?
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+S0
+State
+Computers (101) 
+Is a binary number an even one?
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+S1
+State
+Computers (102) 
+Is a binary number an even one?
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+1
+0
+1
+b
+b
+b
+b
+b
+b
+b
+Infinite tape
+Head
+. . .
+Odd
+State
+
+=== PAGE 18 ===
+© Jerzy Nawrocki, Introduction to Computing
+Computers and Assembly Language
+18
+Computers (103) 
+Universal Turing Machine
+R
+S0
+1
+1
+R
+S0 …
+Δ
+1
+0
+S0
+0
+0
+1
+b
+Transition table
+Data
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+Computers (104) 
+Universal Turing Machine
+R
+S0
+1
+1
+R
+S0 …
+Δ
+1
+0
+S0
+0
+0
+1
+b
+Data
+0
+1
+b
+S0
+<0, R, S0>
+<1, R, S0>
+<b, L, S1>
+S1
+<0, R, Even>
+<1, R, Odd>
+-
+Computers (105) 
+Universal Turing Machine
+R
+S0
+1
+1
+R
+S0 …
+Δ
+1
+0
+S0
+0
+0
+1
+b
+Program
+Data

@@ -1,0 +1,2220 @@
+=== PAGE 1 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+1
+Numerical 
+Methods
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+Introduction to Computing
+(2) 
+(3) 
+Votes distribution
+3 (100%)
+(4) 
+Your remarks
+What was bad?
+• A list of corrections to my handouts (Lecture 1, 2, 5, 6).
+(5) 
+Priority of arithmetic and logical operators
+C/C++
+Python
+Parentheses
+( )
+( )
+Power
+**
+Unary minus, C/C++: logical NOT
+-x !
+-x
+Multiplication, division, modulus
+*  /  %
+*  //  %
+Addition, subtraction
++  -
++  -
+Comparison
+==  !=  >  >=  <  <=
+==  !=  >  >=  <  <=
+Python: Logical NOT
+not
+Logical AND
+&&
+and
+Logical OR
+||
+or
+Highest
+Lowest
+Lecture 2
+(6) 
+C/C++
+Python
+Parentheses
+( )
+( )
+Power
+**
+Unary minus, C/C++: logical NOT
+-x !
+-x
+Multiplication, division, modulus
+*  /  %
+*  //  %
+Addition, subtraction
++  -
++  -
+Comparison
+> 
+>=
+<  <=
+==  !=  >  >=  <  <=
+Equality
+== 
+!= 
+Python: Logical NOT
+not
+Logical AND
+&&
+and
+Logical OR
+||
+or
+Highest
+Lowest
+Priority of arithmetic and logical operators
+Lecture 2
+
+=== PAGE 2 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+2
+(7) 
+if ( 1 == 2 < 1 )
+{ ... }
+Integer
+Boolean
+Lecture 2
+(8) 
+Your remarks
+What should I try?
+• więcej krótkich zadań w stylu quizu albo przykładów
+• I think that mentioning the P = NP problem as a short 
+anecdote would be interesting
+(9) 
+A Turing machine
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+σ
+Infinite tape
+Head
+. . .
+S0
+State
+read/write
+σ1
+σ2
+σ3
+S0
+<w, m, s>
+<w, m, s>
+<w, m, s>
+S1
+<w, m, s>
+<w, m, s>
+<w, m, s>
+What to write (σ)
+Where to move (L, R)
+New state (Si)
+(10) 
+Repetitio est mater studiorum
+Computational 
+Complexity
+Jerzy Nawrocki
+Faculty of Computing & Telecommunications
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+https://suewhite.com.au/wp-
+content/uploads/2013/05/Timer-stopwatch-347x300.jpg/
+Numerical methods (12) 
+Introduction to Computing
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+
+=== PAGE 3 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+3
+Introduction to Computing
+(13) 
+Computational Complexity (13) 
+Array-based heap
+Pointer-less binary tree
+c
+a
+b
+e
+d
+g
+f
+k
+j
+i
+h
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+a
+1    2    3    4    5     6    7    8    9   10  11
+Introduction to Computing
+(14) 
+Computational Complexity (14) 
+Array-based heap
+a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+1    2    3    4    5     6    7    8    9   10  11
+Pointer-less binary tree
+0
+V
+2
+Last
+Heap contains 2 items.
+a
+b
+Introduction to Computing
+(15) 
+Computational Complexity (15) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Introduction to Computing
+(16) 
+Computational Complexity (16) 
+In this lecture
+Worst
+Average
+case
+time complexity
+execution time
+space complexity
+memory consumption
+Introduction to Computing
+(17) 
+Computational Complexity (17) 
+Combined computation
+O(max(f(n), g(n)))
+Computation
+1
+O(f(n))
+Computation
+2
+O(g(n))
+Introduction to Computing
+(18) 
+Computational Complexity (18) 
+Puzzle
+What is the time complexity of the push function?
+#define MAX 100
+int Top, Stack[MAX];
+void push (int e){
+Top= Top – 1;
+Stack[Top] = e;
+return;
+}
+O(1)
+
+=== PAGE 4 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+4
+Introduction to Computing
+(19) 
+Computational Complexity (19) 
+Heapsort
+1)  insert, insert, ... insert
+2)  takeMax, takeMax, ..., takeMax
+1   16   2   2    10
+16   10   2   2   1
+Worst-case time complexity of heapsort?
+O(n log n)
+Introduction to Computing
+(20) 
+Computational Complexity (20) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+Polynomial-time 
+reduction
+Introduction to Computing
+(21) 
+Computational Complexity (21) 
+Problem reduction
+wi = si
+vi = si
+C = 0.5 Σ si
+K = 0.5 Σ si
+No polynomial-
+time algorithm
+Polynomial-time
+?
+Introduction to Computing
+(22) 
+Computational Complexity (22) 
+Agenda
+• Heap implementation
+• Big O notation
+• Complexity of algorithms
+• Complexity of problems
+• Limits of computability
+The halting 
+problem
+Introduction to Computing
+(23) 
+Computational Complexity (23) 
+Computational intractability
+Permutation of a set = a sequence of all its elements (each one appears 
+only once)
+Permutations of {A}: A
+Permutations of {A, B}: BA, AB
+Permutations of {A, B, C}: CBA, BCA, BAC
+CAB, ACB, ABC
+C(1) = 1 ns
+C(2) = 2 • C(1) = 2 ns
+C(3) = 3 • C(2) = 6 ns
+C(n) = n • C(n-1) = n! • C(1)
+. . .
+C(26) = …?
+C(26)  ≈  12  788  288  741  years
+Introduction to Computing
+(24) 
+Computational Complexity (24) 
+Halting problem
+prog= '''
+while WillHalt(prog):
+pass
+print(13)
+'''
+def WillHalt(p):
+The halting problem is 
+undecidable.
+
+=== PAGE 5 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+5
+Introduction to Computing
+(25) 
+Computational Complexity (25) 
+Polynomial
+p(x) =      aj xj
+Σ
+j=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+p(2) =  ?
+p(x) =  1 + 2∙x + 3∙x2
+Introduction to Computing
+(26) 
+Computational Complexity (26) 
+Quiz
+Numerical methods (27) 
+Introduction to Computing
+Jaki będzie wynik 
+działania poniższych 
+instrukcji?
+Last= 0; 
+insert(1);
+insert(1); 
+insert(2); 
+insert(3); 
+insert(5);
+printf("%d\n", V[Last]);
+1. Sterta (heap) jest 
+implementowana jak 
+na wykładzie. Oto 
+ilustracja pustej 
+sterty:
+1    2     3    4    5
+0
+V
+0
+Last
+…
+def power(b, e):
+# b**e; e mnożeń
+if e==0: return 1
+else:
+return b*power(b, e-1)
+def p(x,a):
+s= 0
+n= len(a)-1
+for j in range(n+1):
+s+= a[j]*power(x,j)
+return s
+Stosując notację O(…) opisz liczbę 
+mnożeń przy obliczaniu p(x,a)w 
+zależności od stopnia n.
+2. Oto wzór na wielomian:
+∑aj*xj
+j=0
+n
+Funkcja p(x,a) oblicza wartość 
+wielomianu dla x i listy współczyn-
+ników, a.
+Numerical methods (28) 
+Introduction to Computing
+Quiz
+Answers
+Numerical methods (29) 
+Introduction to Computing
+Jaki będzie wynik działania poniższych instrukcji?
+Last= 0; 
+insert(1);
+insert(1); 
+insert(2); 
+insert(3); 
+insert(5);
+printf("%d\n", V[Last]);
+1. Sterta (heap) jest implementowana jak na wykładzie. 
+Oto ilustracja pustej sterty:
+5
+1
+1
+2
+3
+5
+1    2     3    4    5
+0
+V
+5
+Last
+3
+1
+1
+2
+…
+Numerical methods (30) 
+Introduction to Computing
+def power(b, e):
+# b**e; e mnożeń
+if e==0: return 1
+else:
+return b*power(b, e-1)
+def p(x,a):
+s= 0
+n= len(a)-1
+for j in range(n+1):
+s+= a[j]*power(x,j)
+return s
+Stosując notację O(…) opisz liczbę mnożeń przy obliczaniu 
+p(x,a)w zależności od stopnia n.
+2. Oto wzór na wielomian:
+∑aj*xj
+j=0
+n
+Funkcja p(x,a) oblicza wartość wielomianu dla x i listy 
+współczynników, a.
+
+=== PAGE 6 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+6
+Numerical methods (31) 
+Introduction to Computing
+def power(b, e):
+# b**e; e mnożeń
+if e==0: return 1
+else:
+return b*power(b, e-1) 
+def p(x,a):
+s= 0
+n= len(a)-1
+for j in range(n+1):
+j+1 mnożeń
+return s
+Stosując notację O(…) opisz liczbę mnożeń przy obliczaniu 
+p(x,a)w zależności od stopnia n.
+2. Oto wzór na wielomian:
+∑aj*xj
+j=0
+n
+Funkcja p(x,a) oblicza wartość wielomianu dla x i listy 
+współczynników, a.
+Liczba mnożeń:
+1 + 2 + 3 + .. + n+1
+= (n+2)(n+1)/2
+= ½ (n2 + 3n +2)
+L. mnożeń jest O(n2)
+Numerical 
+Methods
+Jerzy Nawrocki
+Faculty of Computing & Telecomm.
+Poznan University of Technology
+jerzy.nawrocki@put.poznan.pl
+Introduction to Computing
+Numerical methods (33) 
+Introduction to Computing
+Numerical methods
+What is the remainder of dividing the 
+20-digit number
+20202020202020202020
+by 808?
+Numerical methods (34) 
+Introduction to Computing
+Numerical methods
+Reszta z dzielenia liczby 20-cyfrowej 
+20202020202020202020 przez 808 jest 
+równa
+Numerical methods (35) 
+Introduction to Computing
+Numerical methods
+Reszta z dzielenia liczby 20-cyfrowej 
+20202020202020202020 przez 808 jest 
+równa
+?
+C
+Numerical methods (36) 
+Introduction to Computing
+Aim of the lecture
+To present: 
+• problems with machine 
+representation of real numbers 
+(more about C and Python)
+
+=== PAGE 7 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+7
+Numerical methods (37) 
+Introduction to Computing
+a
+b
+a2 + b2
+c = 
+a2 + b2 = a2 1 + (b/a)∙(b/a)
+a2 + b2
+Length of hypotenuse
+=  a2 (1 + b2/a2)
+a2 + b2 =  a2 (1 + (b/a)2 )
+a2 + b2 = a1 + (b/a)∙(b/a)
+Sometimes it fails!
+Numerical methods (38) 
+Introduction to Computing
+Aim of the lecture
+To present: 
+• problems with machine 
+representation of real numbers 
+(more about C and Python)
+IEEE 754
+Numerical methods (39) 
+Introduction to Computing
+Aim of the lecture
+To present: 
+• problems with machine 
+representation of real numbers 
+(more about C and Python),
+• some numerical methods.
+How to compute cos(x)?
+Numerical methods (40) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real numbers
+• Numerical stability
+• Polynomials and Horner scheme
+• Newton method and √x
+• Maclaurin series and functions 
+ex, cos x
+Numerical methods (41) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real numbers
+• Numerical stability
+• Polynomials and Horner scheme
+• Newton method and √x
+• Maclaurin series and functions 
+ex, cos x
+Numerical methods (42) 
+Introduction to Computing
+Integers
+C
+Python
+Priority
+Addition
++
++
+Low
+Subtraction
+–
+–
+Low
+Multiplication
+*
+*
+Medium
+Division
+/
+//
+Medium
+Modulus
+%
+%
+Medium
+Power
+**
+High
+
+=== PAGE 8 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+8
+Numerical methods (43) 
+Introduction to Computing
+Introduction to real numbers
+C
+Python
+Priority
+Addition
++
++
+Low
+Subtraction
+–
+–
+Low
+Multiplication
+*
+*
+Medium
+Division
+/
+/
+Medium
+Power
+**
+High
+float
+Format specifiers:
+%f
+%g
+C
+Numerical methods (44) 
+Introduction to Computing
+Simple programs
+#include <stdio.h>
+int main(){
+float
+x= 0.4, y= 7.5;
+printf("%f\n", x*y); }
+3.000000
+C
+3
+#include <stdio.h>
+int main(){
+float
+x= 0.4, y= 7.5;
+printf("%g\n", x*y); }
+C
+Numerical methods (45) 
+Introduction to Computing
+Simple programs
+#include <stdio.h>
+int main(){
+float
+x= 0.4, y= 7.5;
+printf("%f\n", x*y); }
+3.000000
+C
+3.0
+x= 0.4
+y= 7.5
+print(x*y)
+Numerical methods (46) 
+Introduction to Computing
+Scientific notation
+6.626 ∙ 10 –34  
+Max Planck
+Numerical methods (47) 
+Introduction to Computing
+Scientific notation
+Max Planck
+32.259998
+#include <stdio.h>
+int main(){
+float x= 6.626*10-34;
+printf("%f\n", x);}
+C
+32.260000000000005
+x= 6.626*10-34
+print(x)
+Nein!
+Numerical methods (48) 
+Introduction to Computing
+E notation
+5 e -2  == 5*10-2 == 0.05
+5 e 0   == 5*100 == 5
+5 e 2   == 5*102 == 500
+a e b
+≡    a • 10b
+
+=== PAGE 9 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+9
+Numerical methods (49) 
+Introduction to Computing
+Scientific notation
+Max Planck
+6.626e-34
+#include <stdio.h>
+int main(){
+float x= 6.626e-34;
+printf("%g\n", x);}
+C
+6.626e-34
+x= 6.626e-34
+print(x)
+Sehr gut.
+Numerical methods (50) 
+Introduction to Computing
+Mathematical library
+0.5
+0.5
+import math
+a= 3e-1
+b= 4e-1 
+r= math.sqrt(a*a + b*b)
+print(r)
+#include <stdio.h>
+#include <math.h>
+int main(){
+float a= 3e-1;
+float b= 4e-1;
+float r= sqrt(a*a + b*b);
+printf("%g\n", r); }
+C
+More about the mathematical libraries:
+C: https://www.w3schools.com/c/c_math.php
+Python: https://www.w3schools.com/python/module_math.asp
+Numerical methods (51) 
+Introduction to Computing
+Type of result of arithmetical operators
+2.5 2
+2.5 2.5
+a= 10.0 / 4
+b= 10   / 4
+print(a, b)
+#include <stdio.h>
+int main(){
+float a= 10.0 / 4;
+float b= 10   / 4;
+printf("%g %g\n", a, b);}
+C
+Numerical methods (52) 
+Introduction to Computing
+Type of result of arithmetical operators
+2.5 2
+2.5 2.5
+a= 10.0 / 4
+b= 10   / 4
+print(a, b)
+#include <stdio.h>
+int main(){
+float a= 10.0 / 4;
+float b= 10   / 4;
+printf("%g %g\n", a, b);}
+C
+Type of 
+operands
+Operator
+Numerical methods (53) 
+Introduction to Computing
+Real numbers in C
+float
+double
+Real numbers
+C
+Numerical methods (54) 
+Introduction to Computing
+Problem
+
+=== PAGE 10 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+10
+Numerical methods (55) 
+Introduction to Computing
+a
+b
+a2 + b2
+c = 
+Length of hypotenuse
+a2 + b2 = a1 + (b/a)∙(b/a)
+Sometimes it fails!
+Numerical methods (56) 
+Introduction to Computing
+The hypotenuse problem
+a2 + b2
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+Numerical methods (57) 
+Introduction to Computing
+The hypotenuse problem
+a2 + b2
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*sqrt(A*A + B*B);
+printf("m= %g\n",m);
+return(0);
+}
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*A*sqrt(1 + (B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);
+}
+Numerical methods (58) 
+Introduction to Computing
+Almost identical
+a2 + b2
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*sqrt(A*A + B*B);
+printf("m= %g\n",m);
+return(0);
+}
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*A*sqrt(1 + (B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);
+}
+Numerical methods (59) 
+Introduction to Computing
+They seem equivalent
+a2 + b2
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*sqrt(A*A + B*B);
+printf("m= %g\n",m);
+return(0);
+}
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*A*sqrt(1 + (B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);
+}
+m= …
+m= …
+=
+Numerical methods (60) 
+Introduction to Computing
+… but they are not
+a2 + b2
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*sqrt(A*A + B*B);
+printf("m= %g\n",m);
+return(0);
+}
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*A*sqrt(1 + (B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);
+}
+m= 0
+m= 5
+=
+
+=== PAGE 11 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+11
+Numerical methods (61) 
+Introduction to Computing
+Python version
+a2 + b2
+import math
+A= 3e-200
+B= 4e-200
+C= 1e200
+m= C*math.sqrt(A*A + B*B)
+print("m=", m)
+=
+a1 + (b/a)∙(b/a)
+c∙
+c∙
+import math
+A= 3e-200
+B= 4e-200
+C= 1e200
+m= C*A*math.sqrt(1 + (B/A)*(B/A))
+print("m=", m)
+m= 0.0
+m= 5.0
+=
+Numerical methods (62) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real numbers
+• Numerical stability
+• Polynomials and Horner scheme
+• Newton method and √x
+• Maclaurin series and functions 
+ex, cos x
+Numerical methods (63) 
+Introduction to Computing
+What will the result be: 'F' or 'Finished'?
+Finished
+#include <stdio.h>
+int main(){
+float x;
+printf("F");
+for(x= 1.0; x > 0.0; x/= 10)
+;
+printf("inished\n");
+return 0;
+}
+C
+Numerical methods (64) 
+Introduction to Computing
+What will the result be: 'F' or 'Finished'?
+print("F", end="")
+x= 1.0
+while x > 0.0:
+x= x / 10
+print("inished")
+Finished
+Numerical methods (65) 
+Introduction to Computing
+How real numbers might be represented?
+a3
+a2
+a1
+a0
+b1
+b2
+b3
+b4
+a3∙23 + a2∙22 + a1∙21 + a0∙20 + b1∙2-1 + b2∙2-2 + b3∙2-3 + b4∙2-4 )
+s
+(-1) (
+s
+Fixed-point representation
+Numerical methods (66) 
+Introduction to Computing
+Real numbers in C
+float
+double
+Real numbers
+C
+
+=== PAGE 12 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+12
+Numerical methods (67) 
+Introduction to Computing
+Puzzle
+#include <stdio.h>
+int main(){
+float
+x;
+double y;
+printf("%d, %d\n", sizeof x, sizeof y);
+}
+4, 8
+C
+Numerical methods (68) 
+Introduction to Computing
+Question
+Is it
+true?
+Numerical methods (69) 
+Introduction to Computing
+Union type
+#include <stdio.h>
+int main(){
+union  Point1{
+float x;
+float y; };
+struct Point2{
+float x;
+float y; };
+union  Point1 a;
+struct Point2 b;
+printf("%d\n", sizeof (float));
+printf("%d, %d\n", sizeof a, sizeof b);}
+C
+x
+y
+b
+Numerical methods (70) 
+Introduction to Computing
+Union type
+#include <stdio.h>
+int main(){
+union
+Point1{
+float x;
+float y; };
+struct Point2{
+float x;
+float y; };
+union
+Point1 a;
+struct Point2 b;
+printf("%d\n", sizeof (float));
+printf("%d, %d\n", sizeof a, sizeof b);}
+C
+x
+y
+b
+x, y
+a
+Type name
+Numerical methods (71) 
+Introduction to Computing
+Puzzle
+#include <stdio.h>
+int main(){
+union
+Point1{
+float x;
+float y; };
+struct Point2{
+float x;
+float y; };
+union
+Point1 a;
+struct Point2 b;
+printf("%d\n", sizeof (float));
+printf("%d, %d\n", sizeof a, sizeof b);}
+4
+4, 8
+C
+Numerical methods (72) 
+Introduction to Computing
+Internal representation of the float type
+4
+0,0,80,40
+#include <stdio.h>
+int main(){
+union Real {
+float x;
+unsigned char y[4];
+};
+union Real z;
+z.x= 4.0;
+printf("%g\n", z.x);
+printf("%x,%x,%x,%x\n", z.y[0],z.y[1],z.y[2],z.y[3]);
+}
+C
+
+=== PAGE 13 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+13
+Numerical methods (73) 
+Introduction to Computing
+How real numbers might be represented?
+0
+1
+0
+0
+0
+0
+0
+0
+Integer part
+Fraction part
+Fixed-point representation
+Numerical methods (74) 
+Introduction to Computing
+Fixed-point representation – Weakness
+1
+0
+1
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+1
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+1
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+0
+1
+Meaningful 
+block
+≠0
+≠0
+Numerical methods (75) 
+Introduction to Computing
+1
+Numerical methods (76) 
+Introduction to Computing
+2
+Numerical methods (77) 
+Introduction to Computing
+3
+Numerical methods (78) 
+Introduction to Computing
+5
+
+=== PAGE 14 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+14
+Numerical methods (79) 
+Introduction to Computing
+Normalization
+1
+0
+1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+1
+0
+0
+0
+Numerical methods (80) 
+Introduction to Computing
+Normalization
+1
+0
+1
+0
+0
+0
+0
+0
+0
+0
+Numerical methods (81) 
+Introduction to Computing
+Normalization
+0
+1
+0
+1
+0
+0
+0
+0
+0
+1
+Numerical methods (82) 
+Introduction to Computing
+Normalization
+0
+0
+1
+0
+1
+0
+0
+0
+0
+2
+Numerical methods (83) 
+Introduction to Computing
+Normalization
+0
+0
+0
+1
+0
+1
+0
+0
+0
+3
+Numerical methods (84) 
+Introduction to Computing
+Normalization
+0
+0
+0
+0
+0
+0
+0
+1
+0
+0
+1
+-3
+0
+0
+0
+1
+0
+1
+0
+0
+0
+0
+
+=== PAGE 15 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+15
+Numerical methods (85) 
+Introduction to Computing
+Floating point representation
+1
+1
+1
+0
+1
+1
+1
+0
+0
+0
+1
+0
+0
+1
+1
+1
+0
+0
+x 0: x = (-1)s2em
+s {0, 1}  
+e= exponent
+m= mantissa[1, 2)
+e
+m
+s
+Numerical methods (86) 
+Introduction to Computing
+http://www.flickr.com/photos/brit_robin/5574888096/sizes/m/in/photostream/
+IEEE 754-1985
+Intel 8087 (1980)
+Numerical methods (87) 
+Introduction to Computing
+IEEE 754-1985: Single precision
+http://en.wikipedia.org/wiki/IEEE_754-1985
+0.1562510 = 1/8 + 1/32 = 0.001012 = 1.012 • 2-3
+= 124
+.012
+– 3
+127 + (– 3)
+Numerical methods (88) 
+Introduction to Computing
+IEEE 754-1985
+0.1562510 = 1/8 + 1/32 = 0.001012 = 1.012 • 2-3
+.012
+– 3
+127 + (– 3) = 124
+Numerical methods (89) 
+Introduction to Computing
+Internal representation of the float type
+0.15625
+0,0,20,3e
+#include <stdio.h>
+int main(){
+union Real {
+float x;
+unsigned char y[4];
+};
+union Real z;
+z.x= 0.15625;
+printf("%g\n", z.x);
+printf("%x,%x,%x,%x\n", z.y[0],z.y[1],z.y[2],z.y[3]);
+}
+C
+Numerical methods (90) 
+Introduction to Computing
+IEEE 754-1985
+0.15625
+0,0,20,3e
+3
+e
+2
+0
+0
+0
+0
+0
+
+=== PAGE 16 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+16
+Numerical methods (91) 
+Introduction to Computing
+Why the right program is OK?
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C*A*sqrt(1 + (B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);}
+m= 5
+OK
+a1 + (b/a)∙(b/a)
+c∙
+Numerical methods (92) 
+Introduction to Computing
+Why the right program is OK?
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C * A * sqrt(1 + (B/A)*(B/A));
+printf("m= %g\n",m);
+return(0); }
+m= 5
+OK
+1.66
+sqrt
+3
+*
+1.33
+/
+1.33
+/
+2.77
++
+5
+*
+1.77
+*
+Double precision (64 bits)
+Smallest
+fraction
+±2.23∙10-308
+Largest
+number
+±1.8∙10 308
+Numerical methods (93) 
+Introduction to Computing
+Why the left program is wrong?
+a2 + b2
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m= C * sqrt(A*A + B*B);
+printf("m= %g\n",m);
+return(0);}
+c∙
+m= 0
+Wrong!
+Numerical methods (94) 
+Introduction to Computing
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m=
+C * sqrt( A*A + B*B );
+printf("m= %g\n",m);
+return(0);}
+9e-400
+*
+16e-400
+*
+25e-400
++
+5e-200
+sqrt
+5
+*
+Numerical methods (95) 
+Introduction to Computing
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m=
+C * sqrt( A*A + B*B );
+printf("m= %g\n",m);
+return(0);}
+9e-400
+*
+16e-400
+*
+Double precision (64 bits)
+Smallest
+fraction
+±2.23∙10-308
+Largest
+number
+±1.8∙10 308
+Numerical methods (96) 
+Introduction to Computing
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m=
+C * sqrt( A*A + B*B );
+printf("m= %g\n",m);
+return(0);}
+m= 0
+Wrong!
+0
++
+0
+sqrt
+0
+*
+Double precision (64 bits)
+Smallest
+fraction
+±2.23∙10-308
+Largest
+number
+±1.8∙10 308
+0
+*
+0
+*
+
+=== PAGE 17 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+17
+Numerical methods (97) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+Numerical methods (98) 
+Introduction to Computing
+Numerical stability
+In a numerically stable 
+algorithm, errors in the input 
+lessen in significance as the 
+algorithm executes, having 
+little effect on the final 
+output.
+Macura, Wiktor K. "Numerical Stability." From MathWorld--A Wolfram Web Resource, created by Eric W. 
+Weisstein. http://mathworld.wolfram.com/NumericalStability.html
+Numerical methods (99) 
+Introduction to Computing
+Which one is numerically stable?
+OK
+Wrong!
+?
+Numerical methods (100) 
+Introduction to Computing
+Numerical stability
+a1 + (b/a)∙(b/a)
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+m=C*A*sqrt(1+(B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);}
+Is it really stable?
+Numerical methods (101) 
+Introduction to Computing
+Numerical stability
+a1 + (b/a)∙(b/a)
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e+200
+#define C 1e2
+int main (){
+double m;
+m=C*A*sqrt(1+(B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);}
+What is the 
+expected 
+result?
+Numerical methods (102) 
+Introduction to Computing
+Numerical stability
+a1 + (b/a)∙(b/a)
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e+200
+#define C 1e2
+int main (){
+double m;
+m=C*A*sqrt(1+(B/A)*(B/A));
+printf("m= %g\n",m);
+return(0);}
+*
+1+
+
+Double precision (64 bits)
+Smallest
+fraction
+±2.23∙10-308
+Largest
+number
+±1.8∙10 308
+What wil be 
+the real
+result?
+
+=== PAGE 18 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+18
+Numerical methods (103) 
+Introduction to Computing
+Numerical stability
+=
+a1 + (b/a)∙(b/a)
+c∙
+#include <stdio.h>
+#include <math.h>
+#define A 3e-200
+#define B 4e-200
+#define C 1e200
+int main (){
+double m;
+if (A > B)
+m=C*A*sqrt(1+(B/A)*(B/A));
+else
+m=C*B*sqrt((A/B)*(A/B)+1);
+printf("m= %g\n",m);
+return(0);}
+Numerically stable
+b(a/b)∙(a/b) + 1
+c∙
+=
+Numerical methods (104) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+Numerical methods (105) 
+Introduction to Computing
+Polynomial with the Power function
+#include <stdio.h>
+double Power(double b, int k){
+double res= 1.0;
+int i;
+for (i= 1; i <= k; i++)
+res*= b;
+return res; }
+double p(double x, int n, double a[]){
+double result = 0.0;
+int k;
+for (k= 0; k <= n; k++)
+result += a[k]*Power(x,k);
+return result; }
+void main(){
+double a[]= {.., .., ..};
+printf("%g\n", p(..., ..., ...));
+return; }
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+Numerical methods (106) 
+Introduction to Computing
+Polynomial with the Power function
+#include <stdio.h>
+double Power(double b, int k){
+double res= 1.0;
+int i;
+for (i= 1; i <= k; i++)
+res*= b;
+return res; }
+double p(double x, int n, double a[]){
+double result = 0.0;
+int k;
+for (k= 0; k <= n; k++)
+result += a[k]*Power(x,k);
+return result; }
+void main(){
+double a[]= {0, 0, 0, 0, 0, 0, 0, 0, 1e300};
+printf("%g\n", p(1e-50, 8, a));
+return; }
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+p(x) =  10300 x8
+p(10-50) =  ?
+Numerical methods (107) 
+Introduction to Computing
+Polynomial with the Power function
+#include <stdio.h>
+double Power(double b, int k){
+double res= 1.0;
+int i;
+for (i= 1; i <= k; i++)
+res*= b;
+return res; }
+double p(double x, int n, double a[]){
+double result = 0.0;
+int k;
+for (k= 0; k <= n; k++)
+result += a[k]*Power(x,k);
+return result; }
+void main(){
+double a[]= {0, 0, 0, 0, 0, 0, 0, 0, 1e300};
+printf("%g\n", p(1e-50, 8, a));
+return; }
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+0
+p(x) =  10300 x8
+p(10-50) = 10300 10-400 ?
+p(10-50) = 10-100 ?
+Numerical methods (108) 
+Introduction to Computing
+Polynomial with the Power function
+#include <stdio.h>
+double Power(double b, int k){
+double res= 1.0;
+int i;
+for (i= 1; i <= k; i++)
+res*= b;
+return res; }
+double p(double x, int n, double a[]){
+double result = 0.0;
+int k;
+for (k= 0; k <= n; k++)
+result += a[k]*Power(x,k);
+return result; }
+void main(){
+double a[]= {0, 0, 0, 0, 0, 0, 0, 0, 1e300};
+printf("%g\n", p(1e-50, 8, a));
+return; }
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+0
+Why?
+
+=== PAGE 19 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+19
+Numerical methods (109) 
+Introduction to Computing
+Why?
+#include <stdio.h>
+double Power(double b, int k){
+double res= 1.0;
+int i;
+for (i= 1; i <= k; i++)
+res*= b;
+return res; }
+double p(double x, int n, double a[]){
+double result = 0.0;
+int k;
+for (k= 0; k <= n; k++)
+result += a[k]*Power(x,k);
+return result; }
+void main(){
+double a[]= {0, 0, 0, 0, 0, 0, 0, 0, 1e300};
+printf("%g\n", p(1e-50, 8, a));
+return; }
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+0
+Double precision (64 bits)
+Smallest
+fraction
+±2.23∙10-308
+p(x) =  10300 x8
+p(10-50) = 10300 10-400 ?
+p(10-50) = 10-100 ?
+Numerical methods (110) 
+Introduction to Computing
+Polynomial with the Power function
+#include <stdio.h>
+double Power(double b, int k){
+double res= 1.0;
+int i;
+for (i= 1; i <= k; i++)
+res*= b;
+return res; }
+double p(double x, int n, double a[]){
+double result = 0.0;
+int k;
+for (k= 0; k <= n; k++)
+result += a[k]*Power(x,k);
+return result; }
+void main(){
+double a[]= {0, 0, 0, 0, 0, 0, 0, 0, 1e300};
+printf("%g\n", p(1e-50, 8, a));
+return; }
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+0
+Unstable
+p(x) =  10300 x8
+p(10-50) = 10300 10-400 ?
+p(10-50) = 10-100 ?
+Numerical methods (111) 
+Introduction to Computing
+Polynomial with the Power function
+def Power(b, k):
+res= 1.0
+for i in range(1, k+1):
+res*= b
+return res
+def p(x, n, a):
+result= 0.0
+for k in range(0, n+1):
+result+= a[k]*Power(x, k)
+return result
+a=[0, 0, 0, 0, 0, 0, 0, 0, 1e300]
+print(p(1e-50, 8, a))
+p(x) =      ak xk
+Σ
+k=0
+=  a0 x0 + a1 x1 + a2 x2 + …
+n
+0.0
+Unstable
+p(x) =  10300 x8
+p(10-50) = 10300 10-400 ?
+p(10-50) = 10-100 ?
+Numerical methods (112) 
+Introduction to Computing
+Horner scheme
+William George Horner
+1786 – 1837 
+Numerical methods (113) 
+Introduction to Computing
+Horner scheme
+Theorem. Value of a polynomial
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+can be computed using the following recursive function:
+p(x,0) = a0
+p(x,n) = p(x, n-1)x + an
+Numerical methods (114) 
+Introduction to Computing
+Horner scheme – Proof 
+Proof:
+p(x,0) = a0xn + a1xn-1 + .. + an-1x1 + an = a0 x0 = a0
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an = 
+= (a0xn-1 + a1xn-2 + .. + an-1)x + an = p(x, n-1)x + an
+Theorem. Value of a polynomial
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+can be computed using the following recursive function:
+p(x,0) = a0
+p(x,n) = p(x, n-1)x + an
+
+=== PAGE 20 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+20
+Numerical methods (115) 
+Introduction to Computing
+Horner scheme
+double p(double x, int n, double a[ ]){
+if (n == 0) return a[0];
+else return p(x, n-1, a)*x + a[n];
+}
+Theorem. Value of a polynomial
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+can be computed using the following recursive function:
+p(x,0) = a0
+p(x,n) = p(x, n-1)x + an
+C
+Numerical methods (116) 
+Introduction to Computing
+Horner scheme
+#include <stdio.h>
+double p(double x, int n, double a[ ]){
+if (n == 0) return a[0];
+else return p(x, n-1, a)*x + a[n];
+}
+void main(){
+double a[]= {1e300, 0, 0, 0, 0, 0, 0, 0, 0};
+printf("%g\n", p(1e-50, 8, a));
+return;
+}
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+1e-100
+p(10-50,8) = 10-100
+p(x,8) =  10300 x8
+p(10-50,0) = 10300
+p(10-50,1) = 10250
+p(10-50,2) = 10200
+p(10-50,3) = 10150
+p(10-50,4) = 10100
+p(10-50,5) = 1050
+p(10-50,6) = 100
+p(10-50,7) = 10-50
+p(10-50,8) = 10-100
+Horner scheme is numerically stable.
+Numerical methods (117) 
+Introduction to Computing
+Horner scheme
+def p(x, n, a):
+if n==0: 
+return a[0]
+else:
+return p(x, n-1, a)*x + a[n]
+a=[1e300, 0, 0, 0, 0, 0, 0, 0, 0]
+print(p(1e-50, 8, a))
+p(x,n) = a0xn + a1xn-1 + .. + an-1x1 + an
+1.0000000000000003e-100
+p(10-50,8) = 10-100
+p(x,8) =  10300 x8
+p(10-50,0) = 10300
+p(10-50,1) = 10250
+p(10-50,2) = 10200
+p(10-50,3) = 10150
+p(10-50,4) = 10100
+p(10-50,5) = 1050
+p(10-50,6) = 100
+p(10-50,7) = 10-50
+p(10-50,8) = 10-100
+Horner scheme is numerically stable.
+Numerical methods (118) 
+Introduction to Computing
+Ill-conditioned problems
+A problem is ill-conditioned if:
+A small relative error in the data → much larger relative 
+error in the result(s)
+p(x) = a20 x20 + … + a1 x + a0 = Π
+k=1
+20
+(x – k)  =  0
+x = 1, 2, …, 20
+a19 = -210 →  a19 = -(210 + 2-23) 
+x = 15 → x = 13,99 + 2,5i
+Numerical methods (119) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+Numerical methods (120) 
+Introduction to Computing
+Square root
+g(a) = √a
+f(x) = x2 – a = 0
+Transformation to finding zeroes of f(x)
+Geom. interpretation of derivative:
+f’(xk) = f(xk) / (xk – xk+1)
+where f’(x) = 2x. After rewriting:
+xk+1 = ½ (xk + a/xk)
+Newton method:
+xk
+xk+1
+0
+f(xk)
+
+=== PAGE 21 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+21
+Numerical methods (121) 
+Introduction to Computing
+Iterative algorithm
+Heron’s algorithm of 
+computing a square root of a
+a    if   a >= 1
+x1
+=
+1    if   a < 1
+xk+1 = ½ (xk + a/xk)
+Heron of Alexandria
+From a German translation of Pneumatica, 1688 r.
+http://pl.wikipedia.org/wiki/Heron_z_Aleksandrii
+Numerical methods (122) 
+Introduction to Computing
+MaxErr= 0.03
+def SqR(a):
+X= a if a >= 1 else 1
+NewX= 0.5*(X + a/X)
+Err= (NewX - X)/NewX
+if Err < 0: Err= -Err
+while Err > MaxErr:
+X= NewX
+NewX= 0.5*(X + a/X)
+Err= (NewX - X)/NewX
+if Err < 0: Err= -Err
+return NewX
+print("Square root of 2 = ", SqR(2))
+2:  1.41421568627
+Heron’s algorithm of 
+computing a square root
+of a
+a    if a >= 1
+x1
+=
+1    if a < 1
+xk+1 = ½ (xk + a/xk)
+Heron’s method
+Numerical methods (123) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
+Numerical methods (124) 
+Introduction to Computing
+Maclaurin series
+• (ex)’ = ex 
+• e0 = 1
+ex x0/0!  + x1/1!  + x2/2! + x3/3! + ..
+=    1    + x / 1!  + x2/2! + x3/3! + ..
+~
+N
+f(x) = ex
+ex ≈ Σ xk / k!
+k=0
+N
+Colin Maclaurin (1698 – 1746)
+Numerical methods (125) 
+Introduction to Computing
+ex
+ex = 1 + x/1! + x2/2! + x3/3! + x4/4! + ...
+e(1) = 2,71..
+e(0) = 1
+T=
+num
+den
+x
+1!
+x2
+2!
+x3
+3!
+1
+1
+Numerical methods (126) 
+Introduction to Computing
+ex
+#include <stdio.h>
+#define N 7
+double e(double x){
+double Sum=0, T;
+double num= 1.0;
+double den=1.0;
+int i;
+for (i=1; i<=N; i++){
+T= num/den;
+Sum+= T;
+num*= x;
+den*= i;
+}
+return Sum;}
+int main (){
+printf("%g \n", e(1));}
+2.71806
+x
+1!
+x2
+2!
+x3
+3!
+1
+1
+*x
+*x
+*x
+*1
+*2
+*3
+C
+
+=== PAGE 22 ===
+© Jerzy Nawrocki, Introduction to Computing
+Numerical methods
+22
+Numerical methods (127) 
+Introduction to Computing
+ex
+N= 7
+def e(x):
+Sum= 0.0
+num= 1.0
+den= 1.0
+for i in range(1, N+1):
+Term= num/den
+Sum+= Term
+num*= x
+den*= i
+return Sum
+print(e(1))
+2.7180555555555554
+x
+1!
+x2
+2!
+x3
+3!
+1
+1
+*x
+*x
+*x
+*1
+*2
+*3
+Numerical methods (128) 
+Introduction to Computing
+Maclaurin series
+• (cos x)(0) = cos x
+• (cos x)’ = – sin x 
+• (cos x)’’ = – cos x 
+• (cos x)(3) = sin x 
+• (cos x)(4) = cos x 
+• . . .
+~
+N
+f(x) = cos x
+1
+0
+-1
+0
+1
+cos x ≈ 1 + 0 – x2/2! + 0 + x4/4! + .. 
+Colin Maclaurin (1698 – 1746)
+Numerical methods (129) 
+Introduction to Computing
+cos(x)
+cos(0) = 1
+cos(1,57..) = 0
+T =
+num
+den
+-x2
+2!
+x4
+4!
+1
+1
+cos x ≈ 1 + 0 – x2/2! + 0 + x4/4! + .. 
+Numerical methods (130) 
+Introduction to Computing
+cos(x)
+cos(0) = 1
+cos(1,57..) = 0
+T =
+num
+den
+-x2
+2!
+x4
+4!
+1
+1
+cos x ≈ 1 + 0 – x2/2! + 0 + x4/4! + .. 
+*(-x2)
+*1*2
+*(-x2)
+*3*4
+Numerical methods (131) 
+Introduction to Computing
+Summary
+Numerical methods (132) 
+Introduction to Computing
+Agenda
+• Real numbers in C and Python
+• Representation of real 
+numbers
+• Numerical stability
+• Polynomials and Horner
+scheme
+• Newton method and √x
+• Maclaurin series and 
+functions ex, cos x
