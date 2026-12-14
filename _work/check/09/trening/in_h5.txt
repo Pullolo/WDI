@@ -1,0 +1,6 @@
+   mov ax, 5
+   mov bx, ax
+   add ax, bx
+   sub ax, 2
+   add ax, 10
+   mov cx, ax

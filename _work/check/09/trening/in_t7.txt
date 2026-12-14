@@ -1,0 +1,6 @@
+start: mov ax, 1
+   mov bx, 2
+petla: add ax, bx
+   dec cx
+   jnz petla
+koniec: ret
