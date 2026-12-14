@@ -1,11 +1,12 @@
 # Wspólne wytyczne dla autorów (subagentów) — WDI
 
 Projekt: materiały do nauki na **test indywidualny z „Wprowadzenia do informatyki” (WDI)**, prof. Jerzy Nawrocki,
-Politechnika Poznańska, 1. rok. Test obejmuje **tematy 1–10** wykładu, termin wstępnie ok. 16.12.2026.
+Politechnika Poznańska, 1. rok. Test obejmuje **tematy 1–9** wykładu (pliki PDF 1–9), termin ok. 16.12.2026.
+**AWK i semafory/współbieżność NIE wchodzą** (były na testach 2022–2024, ale nie ma ich w wykładach 1–9) — pomijaj je.
 Odbiorca: student, który **nie zna tematu wcale**. Cel: po przeczytaniu notatek i obejrzeniu animacji ma zdać test
 na ~90% (może mieć notatki obok). Najważniejsze: **prostota i 100% poprawność merytoryczna**.
 
-Folder projektu: `E:/BigProjects/learning-wdi/`
+Folder projektu: `/home/user/WDI/`
 
 ## Jak wygląda test (to jest najważniejsza informacja — ucz pod to!)
 
@@ -19,16 +20,24 @@ Test = ok. 7 zadań otwartych po ~10 pkt. Prawie każde zadanie to **„jaki bę
 6. Python `re.search` z wyrażeniami regularnymi → ile napisów pasuje.
 7. Układ cyfrowy z przerzutnikami D i wykresem czasowym → wartość wyjść w chwili t.
 Wcześniejsze lata: tablice prawdy bramek (także bramki Toffoli), multipleksery, `call/ret` i rejestr SP,
-AWK, sterta (kopiec) i licznik operacji, „ile kroków” pętli, NWD przez odejmowanie i O(10^n), Horner, semafory.
+sterta (kopiec) i licznik operacji, „ile kroków” pętli, NWD przez odejmowanie i O(10^n), Horner.
 
 Wszystkie dawne testy (z odpowiedziami, część z uzasadnieniami prowadzącego) są w `testy/` (PDF — czytaj narzędziem
 Read; rysunki układów są tylko na obrazach) oraz jako tekst w `_work/txt/zerowka_*.txt`, `_work/txt/egzamin_*.txt`,
 `_work/txt/Test-Wdi-2026-CLEAR.txt`. **Uzasadnienia prowadzącego** (`*Explain*`, `*Justification*`) pokazują jego
 sposób myślenia i notację — trzymaj się jej.
 
+## PRIORYTET: ZADANIA (wymaganie użytkownika)
+
+Użytkownik chce przede wszystkim **ćwiczyć na zadaniach**. Teoria ma być zwięzła, ale kompletna (od zera), a **główna
+objętość rozdziału to zadania**: wszystkie dawne zadania z tematu rozwiązane krok po kroku + **dużo nowych zadań
+treningowych** (patrz pkt 7 części A) w dokładnie takim stylu, jak na teście (kod → „jaki wynik?” oraz odwrotnie
+„jakie wejście dało taki wynik?”, „jaka była wartość rejestru?”, „ile napisów pasuje?”, „jaka wartość wyjść w chwili t?”).
+Każde nowe zadanie musi mieć jednoznaczną odpowiedź sprawdzoną obliczeniowo (uruchomionym kodem / symulatorem).
+
 ## Materiały źródłowe
 
-- Wykłady (PDF, po angielsku): `E:/BigProjects/learning-wdi/1-...pdf` … `9-...pdf`. **Uwaga: nazwy plików nie pokrywają się
+- Wykłady (PDF, po angielsku): `/home/user/WDI/1-...pdf` … `9-...pdf`. **Uwaga: nazwy plików nie pokrywają się
   z treścią** — każdy plik zaczyna się powtórką poprzedniego wykładu („Repetitio est mater studiorum”), a tytuł pliku
   bywa mylący (np. `4-OOP-Part 1` to w większości podprogramy/stos). Zakres stron dla Twojego tematu masz w zadaniu.
 - **Slajdy jako osobne obrazy w wysokiej rozdzielczości:** `_work/slides/W<nr pliku>/s<strona PDF>_<nr slajdu na stronie>.png`
@@ -38,19 +47,22 @@ sposób myślenia i notację — trzymaj się jej.
 
 ## Narzędzia do weryfikacji (OBOWIĄZKOWE — każdy wynik musi być sprawdzony obliczeniowo)
 
-- **C:** `gcc` (MSYS2, x86-64, little-endian — tak jak na wykładzie). Kompiluj i uruchamiaj każdy program z notatek/animacji.
-- **Python:** `python` (3.12). Uruchamiaj każdy fragment.
-- **Asembler:** `python E:/BigProjects/learning-wdi/_work/tools/asm_sim.py plik.asm --trace [--set bx=5]`
+- **C:** `gcc` (Linux x86-64, little-endian — tak jak na wykładzie). Kompiluj i uruchamiaj każdy program z notatek/animacji
+  (`gcc -o /tmp/x plik.c && /tmp/x <<< "dane"`; binarek nie zostawiaj w repozytorium).
+- **Python:** `python3` (3.13). Uruchamiaj każdy fragment.
+- **Asembler:** `python3 /home/user/WDI/_work/tools/asm_sim.py plik.asm --trace [--set bx=5]`
   — symulator podzbioru 8086 zgodny z konwencjami wykładu (push/pop = 2 bajty, call/ret = 4 bajty, stos rośnie w dół,
   `mul`/`div` przez DX:AX, `printReg`, `return0`, `_start:`). Sprawdzony na wszystkich zadaniach z asemblera z dawnych
   testów (wyniki zgodne z oficjalnymi). Z Pythona: `from asm_sim import run; out, regs = run(src, init={"bx": 5})`.
-- **AWK:** `awk` (GNU Awk 5) w Git Bash.
-- **IEEE 754:** `python -c "import struct; print(struct.pack('<f', 0.15625).hex())"` itp.
+- **IEEE 754:** `python3 -c "import struct; print(struct.pack('<f', 0.15625).hex())"` itp.
 - Pliki robocze do sprawdzania trzymaj w `_work/check/<NN>/` (Twój numer tematu). Nie zaśmiecaj innych katalogów.
+  W `_work/check/<NN>/` mogą już leżeć skrypty z poprzedniej (przerwanej) sesji — możesz z nich korzystać, ale ufaj tylko
+  temu, co sam uruchomisz.
+- Nie wykonuj `git commit`/`git push` — robi to koordynator.
 
 ## Część A — rozdział notatek (Markdown)
 
-Plik: `E:/BigProjects/learning-wdi/_work/notatki_src/NN-temat.md` (NN i nazwa podane w zadaniu).
+Plik: `/home/user/WDI/_work/notatki_src/NN-temat.md` (NN i nazwa podane w zadaniu).
 
 Struktura rozdziału (trzymaj się jej):
 1. `# N. Tytuł tematu` + 2–3 zdania „o co tu chodzi i jakie zadania z tego bywają na teście”.
@@ -65,9 +77,12 @@ Struktura rozdziału (trzymaj się jej):
    odpowiedzią obowiązkowa — jeśli wychodzi Ci inaczej, sprawdź jeszcze raz i opisz rozbieżność w raporcie.
 5. **Typowe błędy / pułapki** (np. `/` vs `//`, dzielenie całkowite w C, kolejność bajtów little-endian, `mul` zeruje/ustawia DX…).
 6. **Ściąga** — tabela/lista najważniejszych faktów z rozdziału (do szybkiego zerknięcia na teście).
-7. **Zadania do samodzielnego rozwiązania** (6–10, w stylu testu) z rozwiązaniami schowanymi w
+7. **Trening — 20–30 NOWYCH zadań** w stylu testu, podzielonych na poziomy: `### Rozgrzewka` (5–8 prostych, jedno pojęcie
+   na raz), `### Poziom testu` (10–15, jak prawdziwe zadania, różne warianty i pułapki), `### Trudniejsze` (4–6).
+   Każde z odpowiedzią i **rozwiązaniem krok po kroku** (tabelka śledzenia / rachunek — nie samo „Odp.: 5”) schowanym w
    `<details><summary>Rozwiązanie</summary>` … `</details>` (po `<summary>…</summary>` zostaw pustą linię, żeby Markdown działał).
-   Każda odpowiedź sprawdzona przez uruchomienie kodu.
+   Każda odpowiedź sprawdzona przez uruchomienie kodu (zapisz skrypty sprawdzające w `_work/check/NN/trening/`).
+   Zadania mają ćwiczyć dokładnie te umiejętności, które są na teście, i pokrywać typowe pułapki.
 
 Formatowanie (budowane do HTML przez markdown-it + KaTeX + highlight.js):
 - Kod w blokach z językiem: ` ```c `, ` ```cpp `, ` ```python `, ` ```asm `, ` ```awk `, ` ```text `.
@@ -84,26 +99,26 @@ Formatowanie (budowane do HTML przez markdown-it + KaTeX + highlight.js):
 - W miejscu, gdzie pasuje film, wstaw osobną linię: `@[video](NN-temat.mp4)` (nazwa pliku Twojej animacji).
 - Język: polski, poprawna terminologia (przerzutnik, multiplekser, rejestr, stos, wskaźnik, przekazywanie przez wartość/
   przez referencję, sterta/kopiec, złożoność pesymistyczna, cecha i mantysa, wyrażenie regularne…).
-- Długość: tyle, ile trzeba, żeby człowiek od zera zrozumiał — zwykle 700–1500 linii Markdown. Pisz przyjaźnie,
-  krótkimi zdaniami. Lepiej więcej przykładów niż więcej teorii.
+- Długość: tyle, ile trzeba — zwykle 900–1800 linii Markdown, z czego **ponad połowa to zadania z rozwiązaniami**.
+  Pisz przyjaźnie, krótkimi zdaniami. Lepiej więcej przykładów i zadań niż więcej teorii.
 
 Jeśli slajd prowadzącego ma błąd/literówkę (zdarzają się — prowadzący sam publikował listy poprawek) — pisz poprawnie i
 dodaj krótką uwagę „na slajdzie jest X, poprawnie jest Y”. Trzymaj się notacji prowadzącego.
 
 ## Część B — animacja z lektorem
 
-Silnik: `E:/BigProjects/learning-wdi/_work/mdanim.py` — **przeczytaj docstring na górze pliku** (elementy: Text, Tex,
+Silnik: `/home/user/WDI/_work/mdanim.py` — **przeczytaj docstring na górze pliku** (elementy: Text, Tex,
 Table, Box, Image, Figure, Row, Spacer, **Code**; operacje kroku: add/remove/update/highlight/clear/pause/sub).
 Przykład: `_work/anim_src/00_demo.py` (śledzenie asemblera strzałką + komentarze ze stanem rejestrów; kod obok siebie).
-Lektor = darmowy neuronowy głos Microsoft Edge (edge-tts, pl-PL-MarekNeural), generowany automatycznie z pola `say`
-(z cache). Ekran 1280×720, treść zaczyna się na y≈118.
+Lektor = darmowy neuronowy głos offline **Piper** (model pl_PL-darkman-medium, fonetyzacja przez espeak-ng), generowany
+automatycznie z pola `say` (z cache). Angielskie słowa czyta po polsku — dlatego pisz je w `say` fonetycznie. Ekran 1280×720, treść zaczyna się na y≈118.
 
-Skrypt: `E:/BigProjects/learning-wdi/_work/anim_src/NN_temat.py` → uruchom `python _work/anim_src/NN_temat.py`
-z katalogu projektu (render trwa kilka minut — uruchamiaj w tle / z dużym timeoutem). Wynik: `animacje/NN-temat.mp4`
+Skrypt: `/home/user/WDI/_work/anim_src/NN_temat.py` → uruchom `python3 _work/anim_src/NN_temat.py`
+z katalogu projektu (render trwa ok. 1–3 minut). Wynik: `animacje/NN-temat.mp4`
 + napisy `.srt` + podgląd klatek `animacje/_podglad/NN-temat/krokXXX.png`.
 
 Wymagania:
-- Długość ok. **4–7 minut**. Krótko i zrozumiale: najpierw idea (intuicja, obrazek), potem kluczowe reguły, potem
+- Długość ok. **4–6 minut**. Krótko i zrozumiale: najpierw idea (intuicja, obrazek), potem kluczowe reguły, potem
   **pełne rozwiązanie zadania w stylu testu krok po kroku** (najlepiej prawdziwego zadania z dawnego testu z Twojego
   tematu — pokaż kod, śledź go strzałką/podświetleniem, stan zmiennych/rejestrów w tabelce lub `notes=`), na koniec
   1–2 zdania podsumowania („zapamiętaj: …”).
@@ -114,7 +129,7 @@ Wymagania:
   - Operatory słownie: „x modulo dwa”, „dzielenie całkowite”, „gwiazdka x, czyli wartość wskazywana przez x”,
     „ampersand A, czyli adres zmiennej A”.
   - Angielskie słowa kluczowe/instrukcje możesz zapisać fonetycznie, jeśli syntezator mógłby je przekręcić
-    (np. say="instrukcja pusz", „printef”, „skanef”) — wtedy podaj poprawny zapis do napisów w `sub=`
+    (np. say="instrukcja pusz", „print ef”, „skan ef”, „ritern”, „dżamp”) — wtedy podaj poprawny zapis do napisów w `sub=`
     (np. `sub="Instrukcja push…"`). Napisy muszą być poprawne ortograficznie.
 - Ekran: mało tekstu, duże elementy, kod przez `Code` (rozmiar 22–30), kolor do wyróżnień ([yellow] nowe pojęcie,
   [green] wynik/dobrze, [red] pułapka/źle). Wzory przez `Tex` (matplotlib mathtext; **bez** `\text{}` z polskimi
@@ -129,3 +144,23 @@ Wymagania:
 ## Raport końcowy (Twoja odpowiedź)
 Krótko: ścieżki plików, długość filmu, lista sekcji notatek, lista zadań z testów i przykładów, co i czym sprawdziłeś
 obliczeniowo (gcc/python/asm_sim/awk), wątpliwości/rozbieżności ze slajdami lub oficjalnymi odpowiedziami.
+
+## Mapa rozdziałów (tematy 1–9) i źródła
+
+Każdy plik PDF zaczyna się powtórką poprzedniego wykładu — **sam ustal dokładny zakres stron** dla swojego tematu
+(przejrzyj `_work/txt/<plik>.txt` i slajdy `_work/slides/W<n>/`). Orientacyjnie:
+
+| NN | Rozdział (plik .md / animacja) | Główne źródła | Typowe zadania testowe |
+|----|-------------------------------|---------------|------------------------|
+| 01 | `01-programowanie-imperatywne` — C i Python od zera: zmienne, wejście/wyjście (`printf/scanf`, `input/print`), operatory, dzielenie całkowite, warunki, pętle, tablice, funkcje | W1 (+ „More on loops” z W6) | „co wypisze”, „jakie wejście”, „ile razy wykona się pętla” |
+| 02 | `02-uklady-cyfrowe` — bity, bramki, tablice prawdy, sumator, multiplekser, przerzutniki (D), wykresy czasowe, bramka Toffoli | W2 (+ początek W3) | wartość wyjść układu, przerzutniki D + przebieg czasowy |
+| 03 | `03-asembler` — architektura von Neumanna, rejestry 8086, `mov/add/sub/mul/div/inc/dec/cmp`, skoki, pętle, maszyna Turinga | W3 | „jaka była/będzie wartość rejestru” (hex) |
+| 04 | `04-stos-i-podprogramy` — stos, `push/pop`, SP, `call/ret`, parametry podprogramów, przekazywanie przez wartość/referencję, wskaźniki w C (`*`, `&`) | W4, W5 | asembler ze stosem, wskaźniki w C |
+| 05 | `05-rekurencja-rekordy-pamiec` — rekurencja (drzewo wywołań), rekordy (`struct`), słowniki, dynamiczna alokacja pamięci, funkcje jako parametry | W5, W6 | rekurencja w Pythonie/C, „co wypisze” |
+| 06 | `06-klasy-listy-kopiec` — klasy i obiekty, dziedziczenie, listy w Pythonie i C, kolejka priorytetowa, kopiec (sterta) | W6, W7 | kopiec (wstawianie/usuwanie), klasy w Pythonie |
+| 07 | `07-zlozonosc` — notacja O, złożoność algorytmów i problemów (pesymistyczna), granice obliczalności | W7, W8 | O() funkcji/problemu, „ile kroków” |
+| 08 | `08-liczby-rzeczywiste` — float/double, IEEE 754, `union` float/bajty, stabilność numeryczna, schemat Hornera, Newton/Heron, szereg Maclaurina | W8, W9 | bajty IEEE 754 ↔ liczba, Horner |
+| 09 | `09-przetwarzanie-tekstu` — znaki, ASCII, `getchar/putchar`, konwersje typów, napisy, wyrażenia regularne (`re.search`) | W9 | „ile napisów pasuje do regex”, programy na znakach |
+
+Dodatkowo (osobni autorzy): `10-testy-z-lat-ubieglych` (wszystkie dawne testy rozwiązane, w kolejności testów) oraz
+`11-zestawy-cwiczeniowe` (nowe pełne zestawy próbne w formacie testu z kluczem i rozwiązaniami).

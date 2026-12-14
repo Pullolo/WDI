@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-mdanim — mały silnik do animowanych wyjaśnień z lektorem (edge-tts, głos pl-PL-MarekNeural).
+mdanim — mały silnik do animowanych wyjaśnień z lektorem (Piper offline pl_PL-darkman; opcjonalnie edge-tts).
 
 Użycie (skrypt tematu):
 
-    import sys; sys.path.insert(0, r"E:/BigProjects/learning-wdi/_work")
+    import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     from mdanim import *
 
     v = Video("01-logika", "Elementy logiki")
@@ -76,6 +76,10 @@ CACHE = os.path.join(ROOT, "_tts_cache")
 BUILD = os.path.join(ROOT, "_build")
 
 FONT_DIR = r"C:/Windows/Fonts"
+for _fd in (r"C:/Windows/Fonts", "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu"):
+    if os.path.exists(os.path.join(_fd, "DejaVuSans.ttf")):
+        FONT_DIR = _fd
+        break
 F_REG = os.path.join(FONT_DIR, "DejaVuSans.ttf")
 F_BOLD = os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf")
 
@@ -509,20 +513,56 @@ class Code(El):
         return img
 
 # ---------------------------------------------------------------- TTS
-VOICE = "pl-PL-MarekNeural"   # darmowy neuronowy głos Microsoft Edge (edge-tts)
+# Dwa darmowe lektory:
+#   "piper" (domyślny) — neuronowy głos offline Piper, model pl_PL-darkman-medium
+#                         (licencja otwarta; model: MDANIM_PIPER_MODEL albo /home/user/tts/...)
+#   "edge"              — darmowy głos Microsoft Edge pl-PL-MarekNeural (wymaga dostępu do
+#                         speech.platform.bing.com). Wybór: zmienna środowiskowa MDANIM_TTS=edge|piper.
+TTS_ENGINE = os.environ.get("MDANIM_TTS", "piper")
+VOICE = "pl-PL-MarekNeural"   # edge-tts
 VOICE_RATE = "+5%"
+PIPER_MODEL = os.environ.get(
+    "MDANIM_PIPER_MODEL",
+    "/home/user/tts/vits-piper-pl_PL-darkman-medium/pl_PL-darkman-medium.onnx")
+PIPER_LENGTH = 1.0            # >1 = wolniej
+_piper_voice = None
+
+
+def _tts_piper(text, out_mp3):
+    global _piper_voice
+    import wave, warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        from piper import PiperVoice, SynthesisConfig
+    if _piper_voice is None:
+        _piper_voice = PiperVoice.load(PIPER_MODEL)
+    wav = out_mp3 + ".wav"
+    with wave.open(wav, "wb") as wf:
+        _piper_voice.synthesize_wav(text, wf, syn_config=SynthesisConfig(
+            length_scale=PIPER_LENGTH, sentence_silence=0.25))
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", wav, "-ac", "1", "-ar", "24000",
+                    "-c:a", "libmp3lame", "-b:a", "64k", out_mp3], check=True, stdin=subprocess.DEVNULL)
+    os.remove(wav)
 
 
 def tts(text):
     os.makedirs(CACHE, exist_ok=True)
-    h = hashlib.sha1(f"edge|{VOICE}|{VOICE_RATE}|{text}".encode("utf-8")).hexdigest()[:16]
+    if TTS_ENGINE == "piper":
+        key = f"piper|{os.path.basename(PIPER_MODEL)}|{PIPER_LENGTH}|{text}"
+    else:
+        key = f"edge|{VOICE}|{VOICE_RATE}|{text}"
+    h = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
     mp3 = os.path.join(CACHE, h + ".mp3")
     if not os.path.exists(mp3):
-        import time, asyncio, edge_tts
-        tmp = mp3 + f".{os.getpid()}.tmp"
+        import time
+        tmp = mp3 + f".{os.getpid()}.tmp.mp3"
         for attempt in range(6):
             try:
-                asyncio.run(edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(tmp))
+                if TTS_ENGINE == "piper":
+                    _tts_piper(text, tmp)
+                else:
+                    import asyncio, edge_tts
+                    asyncio.run(edge_tts.Communicate(text, VOICE, rate=VOICE_RATE).save(tmp))
                 if os.path.getsize(tmp) < 500:
                     raise RuntimeError("pusty plik audio")
                 os.replace(tmp, mp3)
@@ -531,7 +571,7 @@ def tts(text):
                 print("  TTS retry", attempt, e)
                 time.sleep(3 + attempt * 5)
         else:
-            raise RuntimeError("edge-tts failed")
+            raise RuntimeError("TTS failed")
     return mp3
 
 

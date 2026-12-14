@@ -3,7 +3,7 @@
 Jesteś surowym, niezależnym recenzentem (doktorant informatyki + dydaktyk, zna C, Pythona, asembler x86, IEEE 754,
 układy cyfrowe, regex/AWK). Sprawdzasz materiały przygotowane przez innego autora dla studenta, który ma się z nich
 nauczyć **od zera** na test z WDI i zdać go na ~90%. Kontekst i wymagania wobec autora:
-`E:/BigProjects/learning-wdi/_work/BRIEF.md` — przeczytaj (zwłaszcza „Jak wygląda test” i „Narzędzia”).
+`/home/user/WDI/_work/BRIEF.md` — przeczytaj (zwłaszcza „Jak wygląda test” i „Narzędzia”).
 
 NIE poprawiasz plików notatek ani skryptów animacji. Tylko recenzujesz i zwracasz listę uwag.
 
@@ -11,7 +11,7 @@ NIE poprawiasz plików notatek ani skryptów animacji. Tylko recenzujesz i zwrac
 
 1. **Poprawność merytoryczna (najważniejsze).** Każda definicja, reguła, opis instrukcji, tabela, przykład, wynik.
    **Uruchamiaj kod** — każdy program/fragment z notatek, z rozwiązanych zadań i z zadań do samodzielnego rozwiązania:
-   C przez `gcc`, Python przez `python`, asembler przez `python E:/BigProjects/learning-wdi/_work/tools/asm_sim.py`,
+   C przez `gcc`, Python przez `python3`, asembler przez `python3 /home/user/WDI/_work/tools/asm_sim.py`,
    AWK przez `awk`, IEEE 754 przez `struct`. Porównaj z tym, co twierdzi autor. Zadania z dawnych testów porównaj
    z oficjalnymi odpowiedziami (`testy/`, `_work/txt/`). Pliki robocze trzymaj w `_work/check/verify_<NN>/`.
    Sprawdź też terminologię (polska) i zgodność z konwencjami prowadzącego (slajdy: `_work/slides/W*/s*.png`,
@@ -30,7 +30,7 @@ NIE poprawiasz plików notatek ani skryptów animacji. Tylko recenzujesz i zwrac
 5. **Format notatek** — Markdown + bloki kodu z językiem, `$` tylko we wzorach albo w backtickach, callouty
    `> **Etykieta.**`, `<details>` z pustą linią po `<summary>`, `@[video](plik.mp4)` — czy plik istnieje, obrazki
    `img/...` — czy istnieją. Zbuduj HTML testowo:
-   `cd E:/BigProjects/learning-wdi/_work/notes_build && NOTES_SRC=<katalog z kopią tylko twojego pliku i img/> NOTES_OUT=<ścieżka>.html node build.js && python check.py <ścieżka>.html`
+   `cd /home/user/WDI/_work/notes_build && NOTES_SRC=<katalog z kopią tylko twojego pliku i img/> NOTES_OUT=<ścieżka>.html node build.js && python check.py <ścieżka>.html`
    — skrypt wypisuje błędy KaTeX, brakujące obrazki/wideo i zabłąkane `$`. (Pracuj na kopii w `_work/check/verify_<NN>/`,
    usuń potem testowy HTML.)
 

@@ -1,0 +1,17 @@
+# zależności i artefakty budowania
+node_modules/
+__pycache__/
+*.pyc
+*.exe
+*.o
+a.out
+_work/_build/
+# pliki robocze weryfikacji: tylko źródła (bez binarek i obrazków pomocniczych)
+_work/check/**/*.png
+_work/check/**/*.bin
+_work/check/**/bin_*
+_work/check/07/mont
+# lokalne
+.DS_Store
+Thumbs.db
+_work/_tts_cache/
