@@ -471,6 +471,23 @@ OK  P16 ['ax = 000C']
 | `jg zew` | 000C (12) | 0000 (0) | 0000 (0) |
 
    P16: dec dx wykonane 12 razy
+OK  P17 ['ax = 0007', 'cx = 0002'] 
+| instrukcja | AX | CX | SP |
+|---|---|---|---|
+| `mov ax, 7` | 0007 (7) | 0000 (0) | 1000 (4096) |
+| `mov cx, 0` | 0007 (7) | 0000 (0) | 1000 (4096) |
+| `pet: neg ax` | FFF9 (65529) | 0000 (0) | 1000 (4096) |
+| `inc cx` | FFF9 (65529) | 0001 (1) | 1000 (4096) |
+| `cmp ax, 0` | FFF9 (65529) | 0001 (1) | 1000 (4096) |
+| `jng pet` | FFF9 (65529) | 0001 (1) | 1000 (4096) |
+| `pet: neg ax` | 0007 (7) | 0001 (1) | 1000 (4096) |
+| `inc cx` | 0007 (7) | 0002 (2) | 1000 (4096) |
+| `cmp ax, 0` | 0007 (7) | 0002 (2) | 1000 (4096) |
+| `jng pet` | 0007 (7) | 0002 (2) | 1000 (4096) |
+| `call kon` | 0007 (7) | 0002 (2) | 0FFC (4092) |
+| `kon: printReg ax` | 0007 (7) | 0002 (2) | 0FFC (4092) |
+
+   P17: SP = 0FFC, po neg AX = FFF9, wariant z wykonanym komentarzem -> cx = 0004
 H1 rozwiązania (<40000): ['2', '8', '8002', '8008']
    H1 wszystkie mod 65536: ['2', '8', '8002', '8008']
 OK  H1 [] 
@@ -548,3 +565,7 @@ OK  H6 ['ax = 0024']
 
 
 WSZYSTKO OK
+OK  810*810/10: przepełnienie DIV (iloraz 65610 > 0xFFFF): div bx
+OK  kontrprzykłady: div(-6)/2 = 7FFD, DX po mul(-6*2) = 0001, zad. 28 z mov dx,0 -> 098E
+OK  zad.20 wariant jne: za dużo kroków (pętla nieskończona?)
+OK  zad.15 brzegi (12 -> 4 obroty, 16 -> 6)

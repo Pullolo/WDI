@@ -7,7 +7,7 @@ Na teście prawie zawsze jest **jedno zadanie z asemblera** (ok. 10 pkt). Dostaj
 - podać końcową wartość rejestru **szesnastkowo** (np. `AX = 0018`), albo
 - ustalić, **jaka była wartość początkowa** rejestru, skoro na końcu wyszło coś konkretnego.
 
-Oba typy rozwiązuje się mechanicznie: **tabelką rejestrów** (śledzenie instrukcja po instrukcji), a przy zadaniach odwrotnych — **wykonaniem symbolicznym** (zamiast liczby wpisujesz `x`). Wszystko to ćwiczymy niżej na prawdziwych zadaniach z testów i na 29 nowych zadaniach.
+Oba typy rozwiązuje się mechanicznie: **tabelką rejestrów** (śledzenie instrukcja po instrukcji), a przy zadaniach odwrotnych — **wykonaniem symbolicznym** (zamiast liczby wpisujesz `x`). Wszystko to ćwiczymy niżej na prawdziwych zadaniach z testów i na 30 nowych zadaniach.
 
 @[video](03-asembler.mp4)
 
@@ -37,7 +37,7 @@ Przykładowe kody operacji z wykładu (`Rd` — rejestr docelowy, ang. *destinat
 | 3 | Rd ← Rd − Const | `3 1 10` | R1 ← R1 − 10 |
 | 4 | Rd ← Const | `4 1 11` | R1 ← 11 |
 
-Instrukcja = kod operacji + argumenty (tu zawsze dwa). Program „R1 ← 1, potem R0 ← R0 + R1” to liczby `4 1 1` i `0 0 1`, zapisane w kolejnych komórkach pamięci, np. od adresu 10 (rysunek poniżej).
+Instrukcja = kod operacji + argumenty (w tej tabeli zawsze dwa; w ogólności instrukcje mogą mieć różną długość — na slajdzie pod adresami 16–17 stoi instrukcja `6 3`, która ma tylko jeden argument). Program „R1 ← 1, potem R0 ← R0 + R1” to liczby `4 1 1` i `0 0 1`, zapisane w kolejnych komórkach pamięci, np. od adresu 10 (rysunek poniżej).
 
 ### Budowa komputera (IBM PC)
 
@@ -74,7 +74,7 @@ Procesor w kółko powtarza te same cztery kroki:
 
 Normalnie instrukcje wykonują się po kolei, bo krok 2 przesuwa licznik rozkazów na następną. **Skok** (ang. *jump*) pod adres 99 to po prostu wpisanie 99 do licznika rozkazów — w kroku 1 następnego cyklu procesor pobierze instrukcję spod adresu 99.
 
-> **Zapamiętaj.** `jmp adr` ≡ `mov IC, adr` — skok = wpisanie nowego adresu do licznika rozkazów.
+> **Zapamiętaj.** `jmp adr` działa tak samo jak `mov IC, adr` — skok = wpisanie nowego adresu do licznika rozkazów.
 
 ### Języki: wysokiego poziomu → asembler → kod binarny
 
@@ -98,7 +98,7 @@ Inne rejestry, które spotkasz:
 
 - **SP** (ang. *stack pointer*, wskaźnik stosu) — adres szczytu stosu; zmieniają go `push`, `pop`, `call`, `ret` (szczegóły w rozdziale 04).
 - **IP** — licznik rozkazów (adres następnej instrukcji). Nie piszesz do niego wprost; zmieniają go skoki.
-- **Flagi** (bity słowa stanu) **SF** i **ZF** — ustawia je `cmp`, odczytują skoki warunkowe (3.6).
+- **Flagi** (bity słowa stanu) **SF** i **ZF** — ustawia je `cmp`, ale także `add`, `sub`, `inc`, `dec` i `neg` (według swojego wyniku); odczytują je skoki warunkowe (3.6). Skok patrzy na flagi z **ostatniej** takiej instrukcji — dlatego `cmp` stawiamy tuż przed skokiem.
 
 ### Rejestry 32-bitowe: EAX zawiera AX
 
@@ -121,7 +121,9 @@ Wypisze `ax = 0003`. Wpisanie 3 do EAX nadpisuje też jego młodszą połowę, c
 
 ### Zapis szesnastkowy (hex) — szybki kurs
 
-Wyniki z rejestrów podaje się **szesnastkowo** (ang. *hexadecimal*, „hex”). Cyfry: `0 1 2 3 4 5 6 7 8 9 A B C D E F`, gdzie A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Jedna cyfra hex to 4 bity, więc rejestr 16-bitowy = **dokładnie 4 cyfry hex** (z zerami z przodu: `000C`, a nie `C`).
+Wyniki z rejestrów podaje się **szesnastkowo** (ang. *hexadecimal*, „hex”). Cyfry: `0 1 2 3 4 5 6 7 8 9 A B C D E F`, gdzie A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Jedna cyfra hex to 4 bity, więc rejestr 16-bitowy = **dokładnie 4 cyfry hex**. `printReg` wypisuje zawsze 4 cyfry, z zerami z przodu (`000C`).
+
+> **Uwaga!** W odpowiedzi na teście zera z przodu **można pominąć** — oficjalna odpowiedź z testu 2025 to „F, 2” (zapis `000F, 0002` też jest dobry). Błędem jest natomiast podanie wartości **dziesiętnej**, np. 24 zamiast `18` (albo `0018`).
 
 | hex | dziesiętnie | hex | dziesiętnie |
 |---|---|---|---|
@@ -153,7 +155,7 @@ section .data            ; dalej dane pomocnicze dla makr — można je ignorowa
 - `printReg r` — wypisuje nazwę i wartość rejestru **szesnastkowo, 4 cyframi**: 258 = 0x0102, więc `dx = 0102`.
 - `return0` — kończy program.
 - `etykieta:` (ang. *label*) — nazwa miejsca w programie; służy jako cel skoków. Wykonanie zaczyna się od `_start:`.
-- Średnik `;` rozpoczyna **komentarz** — wszystko za nim procesor ignoruje (pułapka w teście z 2022 r.!).
+- Średnik `;` rozpoczyna **komentarz** — wszystko za nim (do końca wiersza) pomija już asembler, czyli program tłumaczący; procesor w ogóle tego nie widzi (pułapka w teście z 2022 r.!).
 
 W zadaniach testowych zwykle widzisz tylko „środek” programu — samą sekwencję instrukcji.
 
@@ -193,7 +195,7 @@ sub ax, bx
 
 Wynik: AX = 9 = 3 · (początkowe AX). Kod liczy `ax = 3 * ax;`, tyle że okrężną drogą (4·ax − ax). Krócej: `mov bx, ax` / `add ax, ax` / `add ax, bx` (2·ax + ax).
 
-> **Uwaga!** Prowadzący nazywa ten kod „śmierdzącym” (ang. *smelly code*). Zauważ jego efekt uboczny: **zamazuje BX** — jeśli była tam ważna wartość, przepadła. Dlatego w zadaniach z testów często widzisz `push`/`pop`, które chronią rejestry (3.8).
+> **Uwaga!** Na następnym slajdzie prowadzący pokazuje tę krótszą, trzylinijkową wersję i nazywa ją „śmierdzącą” (ang. *smelly code*). Obie wersje — cztero- i trzylinijkowa — mają ten sam efekt uboczny: **zamazują BX** — jeśli była tam ważna wartość, przepadła. Dlatego w zadaniach z testów często widzisz `push`/`pop`, które chronią rejestry (3.8).
 
 > **Uwaga!** Na slajdzie „Example of a simple program” po obliczeniu wyniku w AX jest `printReg dx` — wypisałoby to DX, a nie wynik. Żeby zobaczyć wynik (6 dla AX = 2), trzeba napisać `printReg ax`.
 
@@ -230,7 +232,9 @@ Skąd wiadomo, że `FFFD` to −3? Procesor tego **nie wie** — to my decydujem
 
 **Odwrotnie** — jaka liczba to `FFE2`? Pierwsza cyfra ≥ 8, więc ujemna: `FFFF` − `FFE2` = `001D`, + 1 = `001E` = 30. To jest **−30**.
 
-> **Zapamiętaj.** `add`, `sub`, `inc`, `dec`, `neg` oraz **młodsze 16 bitów** wyniku `mul` dają **te same bity**, niezależnie od tego, czy liczbę uważasz za „ze znakiem”, czy „bez znaku”. Można więc liczyć zwykłymi liczbami całkowitymi (także ujemnymi), a dopiero na końcu wziąć wynik modulo 65536 i zamienić na hex.
+> **Zapamiętaj.** `add`, `sub`, `inc`, `dec`, `neg` oraz **AX po `mul`** (młodsze 16 bitów iloczynu) dają **te same bity**, niezależnie od tego, czy liczbę uważasz za „ze znakiem”, czy „bez znaku”. Dla nich można liczyć zwykłymi liczbami całkowitymi (także ujemnymi), a dopiero na końcu wziąć wynik modulo 65536 i zamienić na hex.
+>
+> **To nie działa dla `div` ani dla DX po `mul`** — one traktują rejestry jako liczby bez znaku. Przed `div`, oraz gdy pytają o DX po `mul`, zamień liczbę ujemną −x na 65536 − x (przykłady w 3.5).
 
 > **Przykład.** `mov ax, -17` wpisuje do AX bity `FFEF`. Potem `add ax, 30` daje 13 (bo −17 + 30 = 13), czyli `000D`. Sprawdzenie „na liczniku”: 0xFFEF + 0x1E = 0x1000D → zostaje `000D`.
 
@@ -267,11 +271,14 @@ mov bx, dx
 
 Ten kod liczy `bx = (ax*ax) % 10;` — ostatnią cyfrę kwadratu.
 
+> **Uwaga!** Działa to tylko dla AX od 0 do 809. Już dla AX = 810 iloczyn to 656100, a iloraz 656100 / 10 = 65610 nie mieści się w AX (jest większy niż 65535) — procesor zgłasza błąd dzielenia i program się przerywa.
+
 > **Przykład (duży iloczyn).** `mov ax, 300` / `mov bx, 300` / `mul bx`: 300 · 300 = 90000 = 0x00015F90, więc **DX = `0001`, AX = `5F90`**. Gdyby zadanie pytało tylko o AX, odpowiedź to `5F90` — a nie 90000!
 
 ### Pułapki dzielenia
 
-- **Przed `div` ustaw DX** (zwykle na 0: `mov dx, 0` albo `sub dx, dx`)! Dzielna to *cała para* DX:AX. Jeśli w DX zostały „śmieci” (np. po `mul`), dzielisz zupełnie inną liczbę. Np. DX = 1, AX = 17, dzielenie przez 4: dzielna = 65536 + 17 = 65553, iloraz = 16388 = `4004`, reszta 1.
+- **`div` dzieli całą parę DX:AX, a nie samo AX — zawsze sprawdź, co jest w DX.** Zwykle program zeruje DX tuż przed `div` (`mov dx, 0` albo `sub dx, dx`) i wtedy dzieli się samo AX. Jeśli w DX coś jest, dzielna wynosi DX·65536 + AX. Np. DX = 1, AX = 17, dzielenie przez 4: dzielna = 65536 + 17 = 65553, iloraz = 16388 = `4004`, reszta 1.
+- Bywa, że DX ≠ 0 jest **celowe**: w przykładzie z wykładu powyżej (`mul ax` / `mov bx, 10` / `div bx`) DX nie jest zerowane — `mul` zostawia w DX:AX cały iloczyn i `div` dzieli właśnie jego (zob. też zadanie 28 w Treningu). Na teście kod się **czyta**, a nie pisze: nie zakładaj, że DX = 0 — sprawdź to w tabelce.
 - Gdy iloraz nie mieści się w 16 bitach (> `FFFF`) albo dzielisz przez 0, procesor zgłasza **błąd** i program jest przerywany.
 - `div` dzieli **całkowicie** (jak `/` w C dla liczb całkowitych albo `//` w Pythonie): 49 / 10 = 4, a nie 4,9.
 
@@ -286,15 +293,28 @@ Ten kod liczy `bx = (ax*ax) % 10;` — ostatnią cyfrę kwadratu.
 
 Wniosek: **AX po `mul` możesz liczyć „normalnie”, ze znakiem**; DX wychodzi wtedy inaczej, ale w takich zadaniach treść zwykle każe DX pominąć (tak było w teście z 2025 r.).
 
+### div z liczbą „ujemną” i DX po mul — tu „ze znakiem” nie działa
+
+`div` też liczy **bez znaku**, ale tu (inaczej niż dla AX po `mul`) rachunek „ze znakiem” daje **zły** wynik:
+
+| sposób | rachunek | AX (iloraz) |
+|---|---|---|
+| procesor: `mov ax, -6` / `mov dx, 0` / `mov bx, 2` / `div bx` | −6 to `FFFA` = 65530; 65530 : 2 = 32765 = 0x7FFD | **`7FFD`** |
+| zwykła matematyka (**błędnie**) | −6 : 2 = −3 → `FFFD` | ✗ |
+
+Tak samo DX po `mul`: `mov ax, -6` / `mov bx, 2` / `mul bx` daje AX = `FFF4` (= −12, zgodnie z rachunkiem ze znakiem), ale **DX = `0001`** (bo 65530 · 2 = 131060 = 0x0001FFF4), a nie `FFFF`.
+
+> **Zapamiętaj.** Przed `div`, oraz gdy pytają o DX po `mul`, zamień liczbę ujemną −x na 65536 − x i licz na liczbach bez znaku.
+
 ## 3.6. Porównania i skoki: cmp, flagi SF i ZF, je/jne/jg/jl/jng/jnl, jmp
 
 Asembler nie ma `if` ani `while`. Ma tylko **skoki** (ang. *jumps*): „idź do etykiety X” — zawsze albo tylko pod jakimś warunkiem.
 
 ### cmp — porównaj
 
-> **Definicja.** `cmp a, b` (ang. *compare*) oblicza **r = a − b**, ale **wyniku nigdzie nie zapisuje** (rejestry się nie zmieniają). Ustawia tylko dwie flagi w słowie stanu:
-> - **SF** (ang. *Sign Flag*, flaga znaku) = 1 ⇔ r < 0 ⇔ **a < b**,
-> - **ZF** (ang. *Zero Flag*, flaga zera) = 1 ⇔ r = 0 ⇔ **a = b**.
+> **Definicja.** `cmp a, b` (ang. *compare*) oblicza **r = a − b**, ale **wyniku nigdzie nie zapisuje** (rejestry się nie zmieniają). Ustawia za to flagi w słowie stanu — m.in. SF i ZF (na wykładzie tylko te dwie):
+> - **SF** (ang. *Sign Flag*, flaga znaku) = 1 dokładnie wtedy, gdy r < 0, czyli gdy **a < b**,
+> - **ZF** (ang. *Zero Flag*, flaga zera) = 1 dokładnie wtedy, gdy r = 0, czyli gdy **a = b**.
 
 Z tych dwóch bitów da się odczytać każdą relację (S oznacza SF = 1, Z oznacza ZF = 1):
 
@@ -324,6 +344,8 @@ Z tych dwóch bitów da się odczytać każdą relację (S oznacza SF = 1, Z ozn
 Synonimy, które spotkasz w zadaniach: **`jle` = `jng`** (ang. *jump if less or equal* — jest w NWD na slajdzie i w teście z 2022 r.) oraz **`jge` = `jnl`**.
 
 > **Uwaga!** `jg`, `jl`, `jng`, `jnl` porównują liczby **ze znakiem** (w kodzie U2). Dla nich `FFFF` to −1, więc `FFFF` jest **mniejsze** od 1! (Dla dociekliwych: procesor liczy r tylko na 16 bitach, więc przy bardzo odległych liczbach, np. 32767 i −1, odejmowanie się „przekręca”. Wykrywa to dodatkowa flaga przepełnienia OF, którą te skoki też biorą pod uwagę. Efekt jest zawsze taki jak w tabeli: poprawne porównanie liczb ze znakiem.)
+
+Dla liczb **bez znaku** procesor ma osobne skoki: `ja` (ang. *jump if above*) i `jb` (ang. *jump if below*). Na wykładzie ich nie było. Natomiast `je`, `jne` i `jmp` znaku w ogóle nie biorą pod uwagę (równość bitów to równość liczb).
 
 > **Przykład (wykład): minimum.** `ax = min{bx, cx}`. Początkowo BX = 5, CX = 3.
 
@@ -464,7 +486,7 @@ pop  dx        ; s=[]            przywróć DX
 
 > **Przykład: zamiana miejscami.** AX = 1, BX = 2. Po `push ax` / `push bx` / `pop ax` / `pop bx` jest AX = 2, BX = 1 — bo `pop ax` zdjął ostatnio położoną wartość, czyli dawne BX.
 
-Technicznie stos leży w pamięci, a rejestr **SP** wskazuje jego szczyt: `push` rejestru 16-bitowego zmniejsza SP o 2 (2 bajty), `pop` zwiększa SP o 2. Zadania, w których trzeba liczyć wartość SP (oraz instrukcje `call`/`ret`), są w **rozdziale 04**.
+Technicznie stos leży w pamięci, a rejestr **SP** wskazuje jego szczyt: `push` rejestru 16-bitowego zmniejsza SP o 2 (2 bajty), `pop` zwiększa SP o 2, a `call` (odkłada adres powrotu) zmniejsza SP o 4 i `ret` zwiększa o 4. Zadania, w których trzeba liczyć wartość SP (oraz instrukcje `call`/`ret`), są w **rozdziale 04**.
 
 ## 3.9. Wykonanie symboliczne — „jaka była wartość początkowa?”
 
@@ -536,13 +558,13 @@ Tablicę przejść też można zapisać jako ciąg symboli i położyć **na ta�
 
 ### Przepis A — „Jaka będzie wartość rejestru?” (śledzenie tabelką)
 
-1. **Przeczytaj treść**: jakie są wartości początkowe? Od której etykiety startujemy (`_start:`)? O który rejestr pytają i w jakim zapisie (zwykle hex, 4 cyfry)?
+1. **Przeczytaj treść**: jakie są wartości początkowe? Od której etykiety startujemy (`_start:`)? O który rejestr pytają i w jakim zapisie (zwykle hex)?
 2. **Wykreśl komentarze** (wszystko po `;`) — nie wykonują się.
 3. **Narysuj tabelkę**: kolumna „instrukcja” + kolumna dla każdego używanego rejestru (+ „stos”, jeśli są `push`/`pop`).
-4. **Wykonuj po jednej instrukcji** i wpisuj stan *po* niej. Liczby zapisuj dziesiętnie (łatwiej liczyć), ujemne — z minusem.
+4. **Wykonuj po jednej instrukcji** i wpisuj stan *po* niej. Liczby zapisuj dziesiętnie (łatwiej liczyć), ujemne — z minusem. Działa to dla `add`, `sub`, `inc`, `dec`, `neg` i dla AX po `mul`. **Przed `div`, oraz gdy pytają o DX po `mul`, zamień liczbę ujemną −x na 65536 − x** (3.5).
 5. Przy `mul` zapisz **obie** połówki: DX i AX. Przy `div` sprawdź, co jest w DX (dzielna = DX·65536 + AX).
 6. Przy `cmp` zapisz relację (np. „5 > 3”), przy skoku — decyzję („skok do ok” / „bez skoku”). Przy pętli przejdź na tabelkę „jeden wiersz = jeden obrót”.
-7. **Na końcu** weź wynik modulo 65536 (liczba ujemna −x → 65536 − x) i zamień na **4 cyfry hex**.
+7. **Na końcu** weź wynik modulo 65536 (liczba ujemna −x → 65536 − x) i zamień na **hex** (`printReg` wypisuje 4 cyfry, np. `0018`; w odpowiedzi zera z przodu można pominąć: `18`).
 
 ### Przepis B — „Jaka była wartość początkowa?” (zadanie odwrotne)
 
@@ -673,6 +695,8 @@ fin: printReg ax
 1. `; mov ax, 5` i `; mov bx, 5` to **komentarze** — nie wykonują się.
 2. `call etykieta` skacze do etykiety (i odkłada na stos adres powrotu, żeby instrukcja `ret` mogła później wrócić — szczegóły w rozdziale 04). W tym programie **nie ma żadnego `ret`**, więc nigdy nie wracamy: każde `call` działa tu po prostu jak `jmp`. Instrukcje `mov ax, 2`, `mov bx, 2`, `mov ax, 3`, `mov bx, 3` **nigdy się nie wykonają**.
 
+Przy okazji: każde `call` zmniejsza SP o 4 (odkłada 4-bajtowy adres powrotu), a skoro nie ma `ret`, nikt go nie zdejmuje. Tu `call` wykona się 5 razy, więc SP zmaleje o 20 = 0x14, np. z `1000` do `0FEC`. Treść pyta jednak tylko o AX i BX.
+
 Bez pułapek to algorytm NWD z wykładu (3.7). Śledzimy:
 
 | krok | instrukcja | AX | BX | co się dzieje |
@@ -740,12 +764,12 @@ bx = 0007
 | `push dx` | 7 | `1111` | `ABCD` | [`1111`, `ABCD`] |
 | `mov cx, 2` | 7 | 2 | `ABCD` | [`1111`, `ABCD`] |
 | `sub dx, dx` | 7 | 2 | **0** | [`1111`, `ABCD`] |
-| `div cx` | **3** | 2 | **1** | 7 : 2 = 3 reszta 1 |
+| `div cx` | **3** | 2 | **1** | [`1111`, `ABCD`] |
 | `mov ax, dx` | **1** | 2 | 1 | [`1111`, `ABCD`] |
 | `pop dx` | 1 | 2 | `ABCD` | [`1111`] |
 | `pop cx` | 1 | `1111` | `ABCD` | [] |
 
-AX = 1 = 7 % 2 ✓, CX i DX wróciły do starych wartości ✓. (Bez zerowania DX dzielna byłaby 0xABCD0007, iloraz nie zmieściłby się w AX i program przerwałby się błędem dzielenia.)
+Przy `div cx`: 7 : 2 = 3 reszta 1, więc AX = 3, DX = 1. Na końcu AX = 1 = 7 % 2 ✓, CX i DX wróciły do starych wartości ✓. (Bez zerowania DX dzielna byłaby 0xABCD0007, iloraz nie zmieściłby się w AX i program przerwałby się błędem dzielenia.)
 
 **Rozwiązanie 3b.** Reszta z dzielenia przez 2 to **ostatni (najmłodszy) bit** liczby: liczby parzyste kończą się bitem 0, nieparzyste — bitem 1. Wystarczy wyzerować wszystkie bity AX oprócz ostatniego. Robi to instrukcja **`and`** (iloczyn logiczny bit po bicie, jak bramka AND z rozdziału 02): `and d, s` daje w każdym bicie 1 tylko tam, gdzie **oba** argumenty mają 1.
 
@@ -755,7 +779,7 @@ maska    = 0000 0000 0000 0001   (1)
 AX and 1 = 0000 0000 0000 0001   (1 = 7 % 2)
 ```
 
-**Odpowiedź 3b: `and ax, 1`.** Sprawdzone symulatorem dla wszystkich AX od 0 do 65535 (daje to samo, co sekwencja z 3a). Uogólnienie: `ax %= 8` ≡ `and ax, 7`, `ax %= 16` ≡ `and ax, 15` (dzielnik musi być potęgą dwójki).
+**Odpowiedź 3b: `and ax, 1`.** Sprawdzone symulatorem dla wszystkich AX od 0 do 65535 (daje to samo, co sekwencja z 3a). Uogólnienie: `ax %= 8` to to samo co `and ax, 7`, a `ax %= 16` — to samo co `and ax, 15` (dzielnik musi być potęgą dwójki).
 
 ### Egzamin poprawkowy 2024-02-19, zad. 5 — zmiana znaku liczby IEEE 754 (xor)
 
@@ -803,7 +827,7 @@ Dla +4.0 (DX = `4080`) wyjdzie DX = `C080`, czyli −4.0 ✓. **Odpowiedź: `xor
 
 ### Egzamin 2024-02-07, zad. 5 — jaka wartość CX? (część asemblerowa)
 
-> **Treść (w skrócie).** Sekwencję instrukcji z zad. 2 tego egzaminu przetworzono programem w AWK. AWK w tym roku nie obowiązuje, więc podaję gotowy efekt: usunięto wiersze z `call`, a w wierszach z co najmniej trzema polami, których ostatnie pole nie jest liczbą, ostatni operand zamieniono na `cx`. Wykonanie zaczyna się od `_start:`, więc liczy się tylko ta część:
+> **Treść (w skrócie).** Sekwencję instrukcji z zad. 2 tego egzaminu przetworzono programem w AWK. AWK w tym roku nie obowiązuje, więc podaję gotowy efekt: usunięto wiersze z `call`, a w wierszach z co najmniej trzema polami, których ostatnie pole zawiera jakiś znak niebędący cyfrą (warunek `$NF ~ /[^0-9]/`), ostatnie pole zamieniono na `cx`. Wykonanie zaczyna się od `_start:`, więc liczy się tylko ta część:
 
 ```asm
 _start:
@@ -885,17 +909,17 @@ Te zadania z asemblera dotyczą głównie stosu, `call`/`ret` i wartości SP, wi
 
 1. **Kolejność argumentów**: `mov bx, ax` to `bx = ax` (cel jest pierwszy), nie odwrotnie.
 2. **Komentarze**: wszystko po `;` nie istnieje. W teście z 2022 r. za średnikiem stało `mov ax, 5` — kusiło, żeby to wykonać.
-3. **Wynik szesnastkowo, 4 cyfry**: 24 to `0018`, a nie `24` ani `18`. Sprawdź, czy treść nie prosi o zapis dziesiętny.
+3. **Wynik szesnastkowo, nie dziesiętnie**: `printReg` wypisuje zawsze 4 cyfry (`0018`), a w odpowiedzi zera z przodu można pominąć (oficjalnie „F, 2”). Błędem jest podanie wartości dziesiętnej: 24 zamiast `18` (`0018`). Sprawdź, czy treść nie prosi o zapis dziesiętny.
 4. **`mul` nadpisuje DX** — nawet mnożenie małych liczb ustawia DX (na 0). Jeśli trzymałeś coś w DX, przepadło.
-5. **`div` dzieli DX:AX, a nie samo AX** — przed `div` musi być `mov dx, 0` (lub `sub dx, dx`). Jeśli DX ≠ 0, dzielna jest ogromna (albo program kończy się błędem).
+5. **`div` dzieli całą parę DX:AX, a nie samo AX** — zawsze sprawdź, co jest w DX. Zwykle program zeruje DX przed `div` (`mov dx, 0` lub `sub dx, dx`); jeśli tego nie robi, dzielna to DX·65536 + AX (np. cały iloczyn po `mul`), a za duży iloraz kończy program błędem.
 6. **`mul`/`div` mają jeden argument** i zawsze używają AX (i DX). `mul bx` to AX·BX, a nie BX·BX.
 7. **Przepełnienie**: wyniki liczymy modulo 65536. `FFFF` + 1 = `0000`, 0 − 1 = `FFFF`.
-8. **Liczby ujemne**: `mov ax, -17` wpisuje `FFEF`. Dla `jg`/`jl` to −17, ale dla `mul`/`div` to 65519.
+8. **Liczby ujemne**: `mov ax, -17` wpisuje `FFEF`. Dla `jg`/`jl` to −17, ale dla `mul`/`div` to 65519 — dlatego przed `div` (i dla DX po `mul`) zamieniaj −x na 65536 − x.
 9. **Skoki ze znakiem**: `jg`, `jl`, `jng`, `jnl` traktują `8000`–`FFFF` jako ujemne. Licznik, który zszedł poniżej zera (`FFFF` = −1), nie jest „> 0”.
 10. **`pop` w odwrotnej kolejności**: `push dx`, `push cx` → `pop cx`, `pop dx`. `pop` zdejmuje to, co położono **ostatnie** — nawet jeśli wpisuje to do innego rejestru (`push ax` … `pop cx` = kopiowanie).
 11. **`cmp` niczego nie zmienia** w rejestrach — ustawia tylko flagi.
 12. **Skok z warunkiem odwrotnym**: `if (a > b)` tłumaczy się na `cmp a, b` + `jng` (omijamy ciało, gdy warunek NIE zachodzi).
-13. **`call` bez `ret`** działa jak zwykły skok — instrukcje „po `call`” się nie wykonają.
+13. **`call` bez `ret`** działa jak zwykły skok — instrukcje „po `call`” się nie wykonają (a SP i tak maleje o 4 przy każdym `call`).
 14. **EAX a AX**: `mov eax, 3` zmienia też AX (AX to połowa EAX).
 15. **Zadanie odwrotne — wszystkie rozwiązania**: modulo 65536 rozwiązań bywa więcej; sprawdź ograniczenie z treści i podaj wszystkie (oddzielone przecinkami, w hex).
 16. **Pętla „do-while”**: jeśli `cmp` stoi na końcu pętli, ciało wykona się co najmniej raz.
@@ -910,25 +934,29 @@ Te zadania z asemblera dotyczą głównie stosu, `call`/`ret` i wartości SP, wi
 | `inc d` / `dec d` | `d++;` / `d--;` | |
 | `neg c` | `c = -c;` | |
 | `mul z` | `(dx:ax) = ax * z;` | DX = starsza połowa, AX = młodsza; bez znaku |
-| `div z` | `ax = (dx:ax) / z; dx = (dx:ax) % z;` | najpierw DX = 0! |
+| `div z` | `ax = (dx:ax) / z; dx = (dx:ax) % z;` | dzieli **całą** parę DX:AX — sprawdź DX; bez znaku |
 | `cmp a, b` | oblicz a − b; SF = (a < b), ZF = (a = b) | rejestry bez zmian |
 | `je e` / `jne e` | skok, gdy a == b / a != b | ZF / not ZF |
 | `jg e` / `jl e` | skok, gdy a > b / a < b | ze znakiem (U2) |
 | `jng e` (= `jle`) / `jnl e` (= `jge`) | skok, gdy a <= b / a >= b | ze znakiem (U2) |
 | `jmp e` | skok zawsze | = `mov IC, e` |
 | `push r` / `pop r` | połóż na stos / zdejmij ze szczytu stosu | LIFO; SP − 2 / SP + 2 (rozdz. 04) |
+| `call e` / `ret` | skok do `e` z odłożeniem adresu powrotu / powrót | SP − 4 / SP + 4 (rozdz. 04); `call` bez `ret` = zwykły skok |
 | `and d, s` / `or d, s` / `xor d, s` | bitowe AND / OR / XOR | `and ax, 1` = ax % 2; `xor` z maską odwraca bity |
 | `printReg r` | wypisz `r = XXXX` (hex) | |
 
 - **Liczby:** 16 bitów = 4 cyfry hex = 0…65535. Ujemne (U2): −x = 65536 − x = `FFFF` − x + 1; `8000`–`FFFF` → ujemne. −1 = `FFFF`, −17 = `FFEF`, −30 = `FFE2`.
 - **Potęgi 16:** 16, 256, 4096, 65536. **Para DX:AX** = DX·65536 + AX.
+- **Liczenie z minusem:** dobre dla `add`, `sub`, `inc`, `dec`, `neg` i AX po `mul`. Przed `div` i dla DX po `mul`: −x → 65536 − x.
+- **Skoki a znak:** `jg`, `jl`, `jng`, `jnl` — ze znakiem; `je`, `jne`, `jmp` — znak bez znaczenia; dla liczb bez znaku są `ja`/`jb` (nie było ich na wykładzie).
+- **Odpowiedź:** w hex, nie dziesiętnie; zera z przodu można pominąć (`F` = `000F`).
 - **if → skok odwrotny:** `if (c > z)` → `cmp c, z` + `jng`; `if (c == z)` → `jne`; `if (c < z)` → `jnl`; `if (c >= z)` → `jl`; `if (c <= z)` → `jg`; `if (c != z)` → `je`.
 - **Cykl rozkazowy:** pobranie → następna instrukcja (licznik rozkazów wskazuje kolejną) → dekodowanie → wykonanie. Program = kody operacji w pamięci (von Neumann).
 - **Maszyna Turinga:** taśma + głowica + stan + tablica przejść <co zapisać, gdzie (L/R), nowy stan>.
 
 ## 3.15. Trening
 
-Wszystkie odpowiedzi sprawdzono symulatorem 8086 (zadania „jaka była wartość” — przeszukaniem wszystkich wartości z dozwolonego zakresu). Najpierw rozwiąż sam na kartce, potem otwórz rozwiązanie. Jeśli nie podano inaczej, rejestry, o których nic nie mówimy, mają na początku wartość 0, a wynik podajemy szesnastkowo (4 cyfry).
+Wszystkie odpowiedzi sprawdzono symulatorem 8086 (zadania „jaka była wartość” — przeszukaniem wszystkich wartości z dozwolonego zakresu). Najpierw rozwiąż sam na kartce, potem otwórz rozwiązanie. Jeśli nie podano inaczej, rejestry, o których nic nie mówimy, mają na początku wartość 0, a wynik podajemy szesnastkowo (`printReg` wypisuje 4 cyfry; w odpowiedzi zera z przodu można pominąć).
 
 ### Rozgrzewka
 
@@ -1515,9 +1543,54 @@ Po 3. obrocie CX = 0 → koniec. **AX = 12 = `000C`**; `dec dx` wykonało się 3
 
 </details>
 
+**Zadanie 24.** (Pułapki jak w teście z 2022 r.) Co wypisze program? Jaka będzie na końcu wartość SP, jeśli na początku SP = `1000`?
+
+```asm
+     mov ax, 7
+     mov cx, 0
+pet: neg ax          ; ax = -ax
+     inc cx ; inc cx
+     cmp ax, 0
+     jng pet
+     call kon
+     mov ax, 1
+     mov cx, 1
+kon: printReg ax
+     printReg cx
+     return0
+```
+
+<details><summary>Rozwiązanie</summary>
+
+Najpierw pułapki: (1) w wierszu `inc cx ; inc cx` drugie `inc cx` stoi za średnikiem, więc to komentarz — wykonuje się tylko jedno `inc cx`; (2) `call kon` nie ma żadnego `ret`, więc działa jak zwykły skok — `mov ax, 1` i `mov cx, 1` nigdy się nie wykonają. Do tego `neg` zmienia znak, a `jng` porównuje liczby **ze znakiem**.
+
+| instrukcja | AX | CX | co się dzieje |
+|---|---|---|---|
+| `mov ax, 7` | 7 | 0 | |
+| `mov cx, 0` | 7 | 0 | |
+| `pet: neg ax` | **−7** (`FFF9`) | 0 | zmiana znaku |
+| `inc cx` | −7 | **1** | reszta wiersza to komentarz |
+| `cmp ax, 0` | −7 | 1 | −7 < 0 (ze znakiem!) |
+| `jng pet` | −7 | 1 | czy −7 <= 0? **tak** → skok do `pet` |
+| `pet: neg ax` | **7** | 1 | −(−7) = 7 |
+| `inc cx` | 7 | **2** | |
+| `cmp ax, 0` | 7 | 2 | 7 > 0 |
+| `jng pet` | 7 | 2 | czy 7 <= 0? nie → dalej |
+| `call kon` | 7 | 2 | skok do `kon`; SP = `1000` − 4 = `0FFC` |
+| `kon: printReg ax`, `printReg cx` | 7 | 2 | wypisanie |
+
+```text
+ax = 0007
+cx = 0002
+```
+
+**SP = `0FFC`**: `call` odłożył 4-bajtowy adres powrotu, a bez `ret` nikt go nie zdjął. Typowe błędne odpowiedzi: CX = `0004` (wykonanie komentarza), AX = `0001` i CX = `0001` (wykonanie instrukcji pod `call`), brak skoku przy `FFF9` (potraktowanie `FFF9` jak dużej liczby dodatniej — a `jng` widzi w nim −7).
+
+</details>
+
 ### Trudniejsze
 
-**Zadanie 24.** Przed wykonaniem instrukcji w BX była liczba naturalna mniejsza niż 40000, a po ich wykonaniu AX = 0. Jaka mogła być początkowa wartość BX? Podaj **wszystkie** możliwości szesnastkowo.
+**Zadanie 25.** Przed wykonaniem instrukcji w BX była liczba naturalna mniejsza niż 40000, a po ich wykonaniu AX = 0. Jaka mogła być początkowa wartość BX? Podaj **wszystkie** możliwości szesnastkowo.
 
 ```asm
 push dx
@@ -1554,7 +1627,7 @@ Sprawdzenie dla x = 32776 = `8008`: x² = (32768 + 8)² = 32768² + 2·32768·8 
 
 </details>
 
-**Zadanie 25.** Po wykonaniu instrukcji wypisano `ax = 0006`. Jaka mogła być początkowa wartość AX (dowolna, od `0000` do `FFFF`)? Podaj wszystkie możliwości szesnastkowo.
+**Zadanie 26.** Po wykonaniu instrukcji wypisano `ax = 0006`. Jaka mogła być początkowa wartość AX (dowolna, od `0000` do `FFFF`)? Podaj wszystkie możliwości szesnastkowo.
 
 ```asm
 mov cx, ax
@@ -1576,7 +1649,7 @@ Sprawdzenie dla `FFFD` (−3): (−3)² + (−3) = 9 − 3 = 6 ✓ (w rejestrach
 
 </details>
 
-**Zadanie 26.** (W stylu egzaminu poprawkowego 2024.) (a) Zapisz w C, co robi ta sekwencja (AX zawiera liczbę naturalną). (b) Zastąp ją **jedną** instrukcją. (c) Jaka będzie wartość AX, jeśli na początku AX = `1234`?
+**Zadanie 27.** (W stylu egzaminu poprawkowego 2024.) (a) Zapisz w C, co robi ta sekwencja (AX zawiera liczbę naturalną). (b) Zastąp ją **jedną** instrukcją. (c) Jaka będzie wartość AX, jeśli na początku AX = `1234`?
 
 ```asm
 push cx
@@ -1601,7 +1674,7 @@ Symulator potwierdza, że sekwencja i `and ax, 15` dają to samo dla wszystkich 
 
 </details>
 
-**Zadanie 27.** Jakie będą wartości AX i DX? Jaka wartość była w DX tuż po `mul`?
+**Zadanie 28.** Jakie będą wartości AX i DX? Jaka wartość była w DX tuż po `mul`?
 
 ```asm
 mov ax, 300
@@ -1625,7 +1698,7 @@ Tu DX ≠ 0 przed `div` jest **dobre**: `mul` zostawił w DX:AX cały iloczyn, a
 
 </details>
 
-**Zadanie 28.** Maszyna Turinga ma tablicę przejść (Kon — stan końcowy):
+**Zadanie 29.** Maszyna Turinga ma tablicę przejść (Kon — stan końcowy):
 
 | stan \ symbol | `0` | `1` | `b` |
 |---|---|---|---|
@@ -1651,7 +1724,7 @@ Na taśmie: **`1 1 0 0`**, wykonano **8 przejść**. Maszyna **dodaje 1** do lic
 
 </details>
 
-**Zadanie 29.** Po wykonaniu instrukcji wypisano `ax = 0024`. Jaka była początkowa wartość CX, jeśli była to liczba naturalna mniejsza niż 1000?
+**Zadanie 30.** Po wykonaniu instrukcji wypisano `ax = 0024`. Jaka była początkowa wartość CX, jeśli była to liczba naturalna mniejsza niż 1000?
 
 ```asm
      mov ax, 0

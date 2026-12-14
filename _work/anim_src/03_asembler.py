@@ -51,9 +51,9 @@ s.step("Skok to po prostu wpisanie nowego adresu do licznika rozkazów. Dzięki 
 
 # ------------------------------------------------------------------ rejestry
 s = v.scene("Rejestry procesora 8086")
-s.step("Procesor osiem zero osiem sześć ma szesnastobitowe rejestry: A X, B X, C X, D X, S I i D I. "
+s.step("Procesor osiem zero osiem sześć ma szesnastobitowe rejestry: A X, B X, C X, D X, S I oraz D I. "
        "To jak zmienne całkowite w języku C.",
-       sub="Procesor 8086 ma 16-bitowe rejestry: AX, BX, CX, DX, SI i DI. "
+       sub="Procesor 8086 ma 16-bitowe rejestry: AX, BX, CX, DX, SI oraz DI. "
            "To jak zmienne całkowite w języku C.",
        add=Row([Table([["rejestr", "16 bitów"], ["AX", "0003"], ["BX", "0000"], ["CX", "0007"],
                        ["DX", "0001"], ["SI", "0008"], ["DI", "0002"]], size=26, id="tr"),
@@ -101,10 +101,14 @@ s.step("Liczbę ujemną minus iks zapisujemy jako sześćdziesiąt pięć tysię
        "Na przykład minus siedemnaście to ef ef e ef szesnastkowo.",
        sub="Liczbę ujemną −x zapisujemy jako 65536 − x. Na przykład −17 to FFEF szesnastkowo.",
        add=Tex(r"$-17 \;\rightarrow\; 65536-17 = 65519 = \mathtt{FFEF}$", size=36, color="yellow", id="u2"))
-s.step("Dlatego licz zwykłymi liczbami, także ujemnymi, a na końcu weź wynik modulo sześćdziesiąt pięć tysięcy "
-       "pięćset trzydzieści sześć.",
-       sub="Dlatego licz zwykłymi liczbami, także ujemnymi, a na końcu weź wynik modulo 65536.",
-       add=Box("Licz zwykłymi liczbami (także ujemnymi),\nna końcu: modulo 65536 → 4 cyfry hex", kind="def", size=26, id="b"))
+s.step("Dla ed, sab, ink, dek, neg i dla A X po mal możesz liczyć zwykłymi liczbami, także ujemnymi, "
+       "i dopiero na końcu wziąć modulo. Ale przed diw, oraz gdy pytają o D X po mal, zamień liczbę ujemną "
+       "na sześćdziesiąt pięć tysięcy pięćset trzydzieści sześć minus iks.",
+       sub="Dla add, sub, inc, dec, neg i dla AX po mul możesz liczyć zwykłymi liczbami, także ujemnymi, "
+           "i dopiero na końcu wziąć modulo. Ale przed div, oraz gdy pytają o DX po mul, zamień liczbę ujemną "
+           "na 65536 − x.",
+       add=Box("[green]add, sub, inc, dec, neg, AX po mul:[/]  licz z minusem, na końcu mod 65536\n"
+               "[red]div oraz DX po mul:[/]  najpierw  −x → 65536 − x", kind="def", size=24, id="b"))
 
 # ------------------------------------------------------------------ mul / div
 s = v.scene("Mnożenie i dzielenie: para DX:AX")
@@ -115,11 +119,12 @@ s.step("Mal ma jeden argument i mnoży przez niego A X. Wynik ma trzydzieści dw
        add=Table([["instrukcja", "działanie"], ["mul z", "[yellow]DX:AX = AX · z[/]"],
                   ["div z", "[yellow]AX = DX:AX / z[/]   (iloraz)"], ["", "[yellow]DX = DX:AX % z[/]   (reszta)"]],
                  size=27, id="md"))
-s.step("Diw dzieli liczbę z pary D X, A X. Iloraz trafia do A X, a reszta do D X. "
-       "Dlatego przed dzieleniem zeruj D X.",
-       sub="div dzieli liczbę z pary DX:AX. Iloraz trafia do AX, a reszta do DX. "
-           "Dlatego przed dzieleniem zeruj DX.",
-       add=Box("Przed [yellow]div[/] zawsze:  [yellow]mov dx, 0[/]   (albo sub dx, dx)", kind="warn", size=26, id="w"))
+s.step("Diw dzieli całą parę D X, A X. Iloraz trafia do A X, a reszta do D X. "
+       "Zawsze sprawdź, co jest w D X. Zwykle program zeruje D X przed dzieleniem.",
+       sub="div dzieli całą parę DX:AX. Iloraz trafia do AX, a reszta do DX. "
+           "Zawsze sprawdź, co jest w DX. Zwykle program zeruje DX przed dzieleniem.",
+       add=Box("[yellow]div[/] dzieli całą parę DX:AX  →  sprawdź, co jest w DX\n"
+               "(zwykle program robi wcześniej [yellow]mov dx, 0[/])", kind="warn", size=25, id="w"))
 s.step("Na przykład trzysta razy trzysta to dziewięćdziesiąt tysięcy. To za dużo na szesnaście bitów: "
        "w D X jest jeden, a w A X pięć ef dziewięć zero szesnastkowo.",
        sub="Na przykład 300 · 300 = 90000. To za dużo na 16 bitów: w DX jest 0001, a w AX 5F90 szesnastkowo.",
@@ -141,8 +146,9 @@ s.step("Ce em pe porównuje dwie liczby i ustawia flagi, ale nie zmienia rejestr
 s.step("Jot e to równe, jot ge większe, jot el mniejsze, a litera en znaczy nie. Dżamp skacze zawsze.",
        sub="je to „równe”, jg „większe”, jl „mniejsze”, a litera n znaczy „nie”. jmp skacze zawsze.",
        highlight="sk")
-s.step("Uwaga: te skoki porównują liczby ze znakiem. Ef ef ef ef to dla nich minus jeden, czyli mniej niż jeden.",
-       sub="Uwaga: te skoki porównują liczby ze znakiem. FFFF to dla nich −1, czyli mniej niż 1.",
+s.step("Uwaga: jot ge, jot el, jot en ge i jot en el porównują liczby ze znakiem. "
+       "Ef ef ef ef to dla nich minus jeden, czyli mniej niż jeden.",
+       sub="Uwaga: jg, jl, jng i jnl porównują liczby ze znakiem. FFFF to dla nich −1, czyli mniej niż 1.",
        add=Box("jg, jl, jng, jnl: liczby [red]ze znakiem[/]:  FFFF = −1 < 1", kind="warn", size=26, id="w"))
 loop = "     mov ax, 0\n     mov cx, 4\npet: add ax, cx\n     dec cx\n     cmp cx, 0\n     jg  pet"
 WL = 560
@@ -150,25 +156,25 @@ s.step("Pętla to skok wstecz. Ten program dodaje do A X kolejne wartości C X. 
        sub="Pętla to skok wstecz. Ten program dodaje do AX kolejne wartości CX. dec zmniejsza CX o jeden.",
        clear=True,
        add=[Row([Code(loop, lang="asm", size=26, arrow=3, hl=3, width=WL, id="lc"),
-                 Table([["obrót", "AX", "CX", "jg?"], ["1", "4", "3", "[green]tak[/]"]], size=24, id="lt")],
-                gap=40, align="center", id="lrow")])
-s.step("Dopóki C X jest dodatnie, jot ge wraca do etykiety pet. Po czterech obrotach C X to zero i pętla się kończy. "
-       "A X równa się dziesięć, czyli zero zero zero A.",
-       sub="Dopóki CX > 0, jg wraca do etykiety pet. Po czterech obrotach CX = 0 i pętla się kończy. "
-           "AX = 10, czyli 000A.",
+                 Table([["obrót", "AX", "CX", "jg?"], ["start", "0", "4", "–"]], size=24, id="lt")],
+                gap=40, align="center", valign="top", id="lrow")])
+s.step("Dopóki C X jest dodatnie, jot ge wraca do etykiety pet. Po czterech obrotach C X to zero "
+       "i pętla się kończy. A X równa się dziesięć.",
+       sub="Dopóki CX > 0, jg wraca do etykiety pet. Po czterech obrotach CX = 0 "
+           "i pętla się kończy. AX = 10.",
        update=("lrow", Row([Code(loop, lang="asm", size=26, arrow=6, hl=6, width=WL),
-                            Table([["obrót", "AX", "CX", "jg?"], ["1", "4", "3", "[green]tak[/]"],
+                            Table([["obrót", "AX", "CX", "jg?"], ["start", "0", "4", "–"], ["1", "4", "3", "[green]tak[/]"],
                                    ["2", "7", "2", "[green]tak[/]"], ["3", "9", "1", "[green]tak[/]"],
-                                   ["4", "10", "0", "[red]nie[/]"]], size=24)], gap=40, align="center")),
+                                   ["4", "10", "0", "[red]nie[/]"]], size=24)], gap=40, align="center", valign="top")),
        add=Box("4 obroty,  [green]AX = 000A[/]  (4 + 3 + 2 + 1)", kind="ok", size=26, id="lb"))
 
 # ------------------------------------------------------------------ push / pop
 s = v.scene("push i pop: przechowanie rejestrów")
 pp = "push dx\npush cx\n...       ; psujemy CX, DX\npop  cx\npop  dx"
 s.step("Pusz kładzie kopię rejestru na stos, a pop zdejmuje wartość ze szczytu. Jak ze stosem talerzy, "
-       "więc popy piszemy w odwrotnej kolejności.",
+       "więc instrukcje pop piszemy w odwrotnej kolejności.",
        sub="push kładzie kopię rejestru na stos, a pop zdejmuje wartość ze szczytu. Jak ze stosem talerzy, "
-           "więc pop piszemy w odwrotnej kolejności.",
+           "więc instrukcje pop piszemy w odwrotnej kolejności.",
        add=Row([Code(pp, lang="asm", size=26, marks={1: "blue", 2: "blue", 4: "green", 5: "green"}),
                 Table([["stos"], ["[yellow]cx[/]   ← szczyt"], ["dx"]], size=26)], gap=60, id="pp"))
 s.step("Pop nie musi trafić do tego samego rejestru. Pusz A X, a potem pop C X kopiuje dawną wartość A X do C X.",
@@ -184,8 +190,12 @@ SX, SY = 860, 200
 
 
 def stos(items):
-    rows = [["stos"]] + [[it] for it in reversed(items)] if items else [["stos"], ["[gray]pusty[/]"]]
-    return Table(rows, size=22, col_w=150, at=(SX, SY), id="st")
+    if not items:
+        rows = [["stos"], ["[gray]pusty[/]"]]
+    else:
+        top = list(reversed(items))
+        rows = [["stos"], [top[0] + "   [gray]← szczyt[/]"]] + [[it] for it in top[1:]]
+    return Table(rows, size=22, col_w=230, at=(SX, SY), id="st")
 
 
 notes = {}
@@ -200,10 +210,10 @@ s.step("Teraz zadanie z testu z dwa tysiące dwudziestego piątego roku. W B X b
            "a na końcu AX = 0. Jakie mogło być BX? Podaj wszystkie możliwości.",
        add=[Text("BX = [yellow]x[/] < 32000,  na końcu [yellow]AX = 0[/].  Jakie x?  (hex)", size=26, id="tt"),
             Code(t25, lang="asm", size=23, width=WC, align="left", id="c")])
-s.step("Oznaczmy początkowe B X literą iks. Dwa pierwsze pusze tylko zapamiętują D X i C X. "
-       "Dwa ostatnie popy je przywrócą, więc na A X nie wpływają.",
-       sub="Oznaczmy początkowe BX literą x. Dwa pierwsze push tylko zapamiętują DX i CX. "
-           "Dwa ostatnie pop je przywrócą, więc na AX nie wpływają.",
+s.step("Oznaczmy początkowe B X literą iks. Dwie pierwsze instrukcje pusz tylko zapamiętują D X i C X. "
+       "Dwie ostatnie instrukcje pop je przywrócą, więc na A X nie wpływają.",
+       sub="Oznaczmy początkowe BX literą x. Dwie pierwsze instrukcje push tylko zapamiętują DX i CX. "
+           "Dwie ostatnie instrukcje pop je przywrócą, więc na AX nie wpływają.",
        update=("c", code(2, [1, 2], {1: "[gray]zapamiętaj DX[/]", 2: "[gray]zapamiętaj CX[/]"})),
        add=stos(["dx", "cx"]))
 s.step("Do A X wpisujemy minus siedemnaście, czyli ef ef e ef. Mal B X mnoży to przez iks. "
@@ -223,8 +233,8 @@ s.step("Pop C X zdejmuje ze szczytu stosu minus siedemnaście iks i wpisuje do C
 s.step("Dodajemy C X i trzydzieści. W A X jest iks kwadrat minus siedemnaście iks plus trzydzieści.",
        sub="Dodajemy CX i 30. W AX jest x² − 17x + 30.",
        update=("c", code(10, [9, 10], {9: "ax = x² − 17x", 10: "ax = [green]x² − 17x + 30[/]"})))
-s.step("Ostatnie dwa popy przywracają C X i D X. A X już się nie zmienia.",
-       sub="Ostatnie dwa pop przywracają CX i DX. AX już się nie zmienia.",
+s.step("Dwie ostatnie instrukcje pop przywracają C X i D X. A X już się nie zmienia.",
+       sub="Dwie ostatnie instrukcje pop przywracają CX i DX. AX już się nie zmienia.",
        update=[("c", code(12, [11, 12], {11: "[gray]CX przywrócone[/]", 12: "[gray]DX przywrócone[/]"})),
                ("st", stos([]))])
 s.step("Dostajemy równanie modulo sześćdziesiąt pięć tysięcy pięćset trzydzieści sześć. "
@@ -250,17 +260,16 @@ s.step("Odpowiedź szesnastkowo: ef oraz dwa. Dokładnie tak brzmi oficjalna odp
 
 # ------------------------------------------------------------------ podsumowanie
 s = v.scene("Zapamiętaj")
-s.step("Zapamiętaj. Śledź program tabelką rejestrów i podawaj wynik czterema cyframi szesnastkowymi. "
-       "Mal zapisuje wynik w D X i A X, a przed diw zeruj D X.",
-       sub="Zapamiętaj. Śledź program tabelką rejestrów i podawaj wynik czterema cyframi szesnastkowymi. "
-           "mul zapisuje wynik w DX i AX, a przed div zeruj DX.",
-       add=[Text("• tabelka: [yellow]jeden wiersz = jedna instrukcja[/];  wynik: [yellow]4 cyfry hex[/]", size=28, id="z1"),
-            Text("• [yellow]mul[/] → DX:AX;   przed [yellow]div[/]: DX = 0", size=28, id="z2")])
-s.step("Skoki porównują liczby ze znakiem. W zadaniu odwrotnym ułóż równanie modulo sześćdziesiąt pięć tysięcy "
-       "pięćset trzydzieści sześć i podaj wszystkie rozwiązania.",
-       sub="Skoki porównują liczby ze znakiem. W zadaniu odwrotnym ułóż równanie modulo 65536 "
-           "i podaj wszystkie rozwiązania.",
-       add=[Text("• jg, jl, jng, jnl: ze znakiem (FFFF = −1)", size=28, id="z3"),
+s.step("Zapamiętaj. Wynik podawaj szesnastkowo. Mal zapisuje wynik w D X i A X, a diw dzieli całą parę, "
+       "więc sprawdź D X i zamień liczby ujemne na liczby bez znaku.",
+       sub="Zapamiętaj. Wynik podawaj szesnastkowo. mul zapisuje wynik w DX i AX, a div dzieli całą parę, "
+           "więc sprawdź DX i zamień liczby ujemne na liczby bez znaku.",
+       add=[Text("• tabelka: [yellow]jeden wiersz = jedna instrukcja[/];  wynik: [yellow]hex[/], nie dziesiętnie", size=28, id="z1"),
+            Text("• [yellow]mul[/] → DX:AX;   [yellow]div[/] dzieli całą parę DX:AX → sprawdź DX", size=28, id="z2"),
+            Text("• przed [yellow]div[/] i dla DX po [yellow]mul[/]:  −x → 65536 − x", size=28, id="z2b")])
+s.step("Jot ge, jot el, jot en ge i jot en el liczą ze znakiem. W zadaniu odwrotnym podaj wszystkie rozwiązania.",
+       sub="jg, jl, jng i jnl liczą ze znakiem. W zadaniu odwrotnym podaj wszystkie rozwiązania.",
+       add=[Text("• jg, jl, jng, jnl porównują ze znakiem (FFFF = −1)", size=28, id="z3"),
             Text("• zadanie odwrotne: [yellow]x[/] → równanie mod 65536 → [green]wszystkie[/] rozwiązania", size=28, id="z4")])
 
 v.render()

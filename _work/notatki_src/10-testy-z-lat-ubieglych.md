@@ -763,7 +763,7 @@ Liczby przychodzą od największej, więc każda nowa jest ≤ od swojego ojca w
 
 ### Zad. 1 (multiplekser — rozdział 02)
 
-Dany jest multiplekser jak na rysunku (wszystkie wejścia danych D0–D3 są połączone z linią A1). Wpisz do tabelki
+Dany jest multiplekser jak na rysunku. Wpisz do tabelki
 wartości Y w zależności od A1, A0 (A1A0 = 00, 01, 10, 11).
 
 ![Multiplekser 4→1 z wejściami D0–D3 połączonymi z A1 (rysunek z egzaminu)](img/10-ep_z1.png)
@@ -772,8 +772,8 @@ wartości Y w zależności od A1, A0 (A1A0 = 00, 01, 10, 11).
 
 **Odp.: Y = 0, 0, 1, 1** (czyli Y = A1)
 
-Multiplekser przepuszcza na Y wejście D o numerze A1A0. Każde wejście D jest połączone z A1, więc cokolwiek wybierze,
-dostaje wartość A1.
+Multiplekser przepuszcza na Y wejście D o numerze A1A0. Na rysunku wejścia danych są połączone (linią z lewej strony)
+z wejściem adresowym A1, więc cokolwiek multiplekser wybierze, dostaje wartość A1.
 
 </details>
 

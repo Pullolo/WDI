@@ -259,6 +259,27 @@ printReg ax"""
 task("P16", P16, regs=("ax", "cx", "dx"), expect_out=["ax = 000C"])
 _, _, rows = trace(P16); print("   P16: dec dx wykonane", sum(1 for i, _ in rows if i == "dec dx"), "razy")
 
+# P17 (zad. 24 w notatkach): pułapki z 2022 (komentarz po średniku, call bez ret) + neg + jng
+P17 = """     mov ax, 7
+     mov cx, 0
+pet: neg ax          ; ax = -ax
+     inc cx ; inc cx
+     cmp ax, 0
+     jng pet
+     call kon
+     mov ax, 1
+     mov cx, 1
+kon: printReg ax
+     printReg cx
+     return0"""
+out, r = task("P17", P17, regs=("ax", "cx", "sp"), expect_out=["ax = 0007", "cx = 0002"])
+assert r["sp"] == 0x0FFC, hex(r["sp"])
+_, _, rows = trace(P17)
+assert rows[2][1]["ax"] == 0xFFF9           # po pierwszym neg: -7
+# warianty błędne: wykonany komentarz -> CX = 0004
+assert run(P17.replace("inc cx ; inc cx", "inc cx\n     inc cx"))[0] == ["ax = 0007", "cx = 0004"]
+print("   P17: SP = 0FFC, po neg AX = FFF9, wariant z wykonanym komentarzem -> cx = 0004")
+
 # ---------------- TRUDNIEJSZE ----------------
 H1 = """push dx
 push cx
@@ -337,6 +358,19 @@ print("H6 rozwiązania (<1000):", sol); assert sol == [8]
 assert [n for n in range(1, 1000) if (n * (n + 1) // 2) % 65536 == 36] == [8]
 task("H6", H6, {"cx": 8}, regs=("ax", "cx"), expect_out=["ax = 0024"])
 print("\nWSZYSTKO OK")
+
+# Kontrprzykłady recenzenta: „licz ze znakiem, na końcu mod 65536” NIE działa dla div i DX po mul
+assert run("mov ax, -6\nmov dx, 0\nmov bx, 2\ndiv bx\nprintReg ax")[0] == ["ax = 7FFD"]
+assert run("mov ax, -6\nmov bx, 2\nmul bx\nprintReg ax\nprintReg dx")[0] == ["ax = FFF4", "dx = 0001"]
+# (ax*ax)%10 z wykładu: działa do 809, dla 810 div się przepełnia
+assert run("mov ax, 809\nmul ax\nmov bx, 10\ndiv bx\nmov bx, dx\nprintReg bx")[0] == ["bx = 0001"]
+try:
+    run("mov ax, 810\nmul ax\nmov bx, 10\ndiv bx"); raise SystemExit("!!! oczekiwano przepełnienia div")
+except Exception as e:
+    print("OK  810*810/10:", e)
+# zad. 28: gdyby wyzerować DX przed div, wyszłoby 098E zamiast 2328
+assert run("mov ax, 300\nmul ax\nmov bx, 10\nmov dx, 0\ndiv bx\nprintReg ax")[0] == ["ax = 098E"]
+print("OK  kontrprzykłady: div(-6)/2 = 7FFD, DX po mul(-6*2) = 0001, zad. 28 z mov dx,0 -> 098E")
 
 # Zad. 20 — wariant z jne zamiast jg: pętla nieskończona (CX zawsze nieparzyste)
 try:

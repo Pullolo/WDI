@@ -21,6 +21,7 @@ assert [x for x in range(32000) if (x*x - 17*x + 30) % 65536 == 0] == [2, 15]
 # 2) Test 2022-12-15 zad. 2 (oficjalnie ax = 0007, bx = 0007)
 src = open("t22_z2.asm").read()
 out, r = run(src, {"ax": 21, "bx": 28}); print("T2022 z2:", out); assert out == ["ax = 0007", "bx = 0007"]
+assert r["sp"] == 0x0FEC, hex(r["sp"]); print("T2022 z2: SP na końcu = 0FEC (5 x call, bez ret)")
 show(src, {"ax": 21, "bx": 28}, ("ax", "bx", "sp"))
 
 # 3) Egz. popr. 2024-02-19 zad. 3a/3b (oficjalnie: dx, dx ; and ax, 1)

@@ -9,13 +9,13 @@ weryfikacja wielokrotna; push postępów na GitHub; auto-wznawianie (scheduled t
 | Rozdział | Autor | Recenzja 1 | Poprawki | Recenzja 2 / spot-check koordynatora | Animacja |
 |---|---|---|---|---|---|
 | 01 imperatywne | - | - | - | - | - |
-| 02 układy cyfrowe | gotowe (28 zad. tren., film 5:14) | - | - | - | - |
-| 03 asembler | gotowe (29 zad. tren., film 5:38) | DO POPRAWY (0 kryt., 3 ważne) | w toku | - | - |
+| 02 układy cyfrowe | gotowe (28 zad. tren., film 5:14) | DO POPRAWY (1 kryt. — wyjaśnienie hazardu; wyniki OK) | w toku | - | - |
+| 03 asembler | gotowe (30 zad. tren., film 5:54) | DO POPRAWY (0 kryt., 3 ważne, 11 drobnych) | wprowadzone | spot-check koordynatora OK → ZAAKCEPTOWANY | OK |
 | 04 stos/podprogramy | - | - | - | - | - |
 | 05 rekurencja/rekordy | - | - | - | - | - |
 | 06 klasy/listy/kopiec | - | - | - | - | - |
 | 07 złożoność | - | - | - | - | - |
-| 08 liczby rzeczywiste | - | - | - | - | - |
+| 08 liczby rzeczywiste | w toku | - | - | - | - |
 | 09 tekst/regex | - | - | - | - | - |
 | 10 dawne testy | koordynator (gotowe, odpowiedzi przeliczone gcc/python/asm_sim) | - | - | - | n/d |
 | 11 zestawy ćwiczeniowe | - | - | - | - | n/d |
