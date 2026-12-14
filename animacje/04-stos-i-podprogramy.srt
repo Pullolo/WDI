@@ -1,0 +1,128 @@
+1
+00:00:00,000 --> 00:00:07,704
+Stos to jak stos książek. Kładziemy na górę i zdejmujemy z góry. Ostatnia położona książka wychodzi pierwsza.
+
+2
+00:00:08,154 --> 00:00:12,474
+Położenie na stos to instrukcja push, zdjęcie ze stosu to pop.
+
+3
+00:00:12,924 --> 00:00:20,100
+Liczby wychodzą w odwrotnej kolejności niż weszły. Dlatego pop piszemy w odwrotnej kolejności niż push.
+
+4
+00:00:20,950 --> 00:00:29,638
+Procesor ma stos w zwykłej pamięci. Rejestr SP przechowuje adres szczytu stosu. Każda komórka pamięci to jeden bajt.
+
+5
+00:00:30,088 --> 00:00:38,824
+Najważniejsza rzecz: stos rośnie w dół. Gdy coś odkładamy, SP maleje. Gdy zdejmujemy, SP rośnie.
+
+6
+00:00:39,274 --> 00:00:45,946
+push i pop rejestru przenoszą 2 bajty. call i ret przenoszą adres powrotu, który ma 4 bajty.
+
+7
+00:00:46,396 --> 00:00:52,276
+Początkowej wartości SP nie znamy, więc nazywamy ją x i liczymy tylko przesunięcia.
+
+8
+00:00:53,126 --> 00:01:02,126
+Podprogram to kawałek kodu, który wywołujemy instrukcją call. call zapisuje na stosie adres następnej instrukcji i skacze do podprogramu.
+
+9
+00:01:02,576 --> 00:01:11,072
+Podprogram podwaja AX. Instrukcja ret zdejmuje adres ze szczytu stosu i tam wraca. Wypisze AX = 6.
+
+10
+00:01:11,522 --> 00:01:21,194
+Uwaga: ret zdejmuje to, co akurat leży na szczycie. call bez ret działa jak zwykły skok, ale SP i tak maleje o 4.
+
+11
+00:01:22,044 --> 00:01:29,796
+Teraz pełne zadanie z testu z 2024 roku. Jaka będzie szesnastkowa wartość rejestru AX?
+
+12
+00:01:30,246 --> 00:01:34,518
+Najpierw DX = 8, a BX = 4.
+
+13
+00:01:34,968 --> 00:01:41,472
+mov ax, SP. Do AX trafia początkowa wartość SP, czyli x.
+
+14
+00:01:41,922 --> 00:01:47,610
+push ax odkłada 2 bajty. SP maleje o 2, do x − 2.
+
+15
+00:01:48,060 --> 00:01:59,628
+call e. Etykieta e stoi zaraz w następnej linii, więc skok niczego nie omija. Ale call odkłada 4-bajtowy adres powrotu. SP maleje do x − 6.
+
+16
+00:02:00,078 --> 00:02:08,190
+sub ax, SP. AX = x − (x − 6) = 6. x się skraca.
+
+17
+00:02:08,640 --> 00:02:20,328
+mul bx mnoży AX przez 4. Wynik 24 trafia do AX, a do DX trafia starsza część, czyli 0. Pułapka: DX już nie jest 8!
+
+18
+00:02:20,778 --> 00:02:28,938
+add ax, dx dodaje 0. AX = 24 dziesiętnie, czyli 18 szesnastkowo.
+
+19
+00:02:29,388 --> 00:02:35,268
+Odpowiedź: AX = 0018. Tak brzmi oficjalna odpowiedź.
+
+20
+00:02:36,118 --> 00:02:46,894
+W zadaniach z rekurencją nie śledź wszystkiego. Policz, ile call i ile push wisi na stosie w danej chwili. Każdy call to 4 bajty, każdy push to 2.
+
+21
+00:02:47,344 --> 00:02:55,864
+Test 2023: sześć wywołań, czyli 24 bajty, więc SI = 18 szesnastkowo.
+
+22
+00:02:56,314 --> 00:03:02,338
+A na egzaminie dwa pop zdjęły cały adres powrotu. Wtedy ret wraca o poziom wyżej.
+
+23
+00:03:03,188 --> 00:03:11,132
+Teraz język C. &A, czyli adres zmiennej A. Wskaźnik to zmienna, która przechowuje adres.
+
+24
+00:03:11,582 --> 00:03:21,686
+*x, czyli wartość wskazywana przez x. Jeśli x wskazuje na A, to *x i A to ta sama zmienna. Podmieniaj w myślach.
+
+25
+00:03:22,536 --> 00:03:30,624
+Zadanie z testu z 2025 roku. Program wypisał 60. Jakie liczby mogły być na wejściu?
+
+26
+00:03:31,074 --> 00:03:39,738
+x wskazuje na A, y wskazuje na B. scanf z argumentem y wczytuje więc liczbę do B. A cały czas jest 3.
+
+27
+00:03:40,188 --> 00:03:48,012
+Jeśli warunek jest fałszywy, to B = 1 i program wypisze 3 · 1 = 3. Nigdy 60.
+
+28
+00:03:48,462 --> 00:03:56,838
+Jeśli warunek jest prawdziwy, to B = 20 i wypisze 3 · 20 = 60. Zgadza się!
+
+29
+00:03:57,288 --> 00:04:06,024
+Warunek to B / 3 == 6 (dzielenie całkowite). Spełniają go trzy liczby: 18, 19 i 20.
+
+30
+00:04:06,474 --> 00:04:13,410
+Odpowiedź: 18, 19, 20. Dokładnie jak w oficjalnych odpowiedziach.
+
+31
+00:04:14,260 --> 00:04:23,020
+Zapamiętaj. Stos rośnie w dół. push i pop to 2 bajty, call i ret to 4 bajty. Wynik podawaj szesnastkowo.
+
+32
+00:04:23,470 --> 00:04:31,510
+W C podmieniaj *x na zmienną, na którą wskazuje x, sprawdź obie gałęzie if i pamiętaj o dzieleniu całkowitym.
+
