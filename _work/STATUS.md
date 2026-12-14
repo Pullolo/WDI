@@ -9,8 +9,8 @@ weryfikacja wielokrotna; push postępów na GitHub; auto-wznawianie (scheduled t
 | Rozdział | Autor | Recenzja 1 | Poprawki | Recenzja 2 / spot-check koordynatora | Animacja |
 |---|---|---|---|---|---|
 | 01 imperatywne | - | - | - | - | - |
-| 02 układy cyfrowe | w toku | - | - | - | - |
-| 03 asembler | w toku | - | - | - | - |
+| 02 układy cyfrowe | gotowe (28 zad. tren., film 5:14) | - | - | - | - |
+| 03 asembler | gotowe (29 zad. tren., film 5:38) | - | - | - | - |
 | 04 stos/podprogramy | - | - | - | - | - |
 | 05 rekurencja/rekordy | - | - | - | - | - |
 | 06 klasy/listy/kopiec | - | - | - | - | - |

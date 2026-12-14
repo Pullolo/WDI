@@ -645,3 +645,584 @@ Tylko dla a = b = 1 bramki działają: pierwsza zmienia 0 na 1, druga z powrotem
 - **Przepis B (CL z bramek):** przy każdej zmianie wejścia: bramki → które CL 0 → 1 → te Q := D (stare) → przelicz CL znowu.
 - **Rejestr przesuwający (X → Y2 → Y1 → Y0):** po k zboczach Y2, Y1, Y0 = X z zboczy k, k − 1, k − 2.
 
+## 2.12. Trening
+
+28 nowych zadań: rozgrzewka, poziom testu i zadania trudniejsze. Najpierw rozwiąż sam na kartce, potem otwórz rozwiązanie. Wszystkie odpowiedzi policzono symulatorem (bramki + przerzutniki D przełączane na zboczach). Jeśli nie napisano inaczej: przerzutniki D są wyzwalane **zboczem narastającym**, na początku wszystkie wyjścia przerzutników = 0, opóźnienia pomijamy, a liczbę z wyjść czytamy tak, że bit o najwyższym numerze jest najbardziej znaczący.
+
+### Rozgrzewka
+
+**Zadanie 1.** a) Zamień na liczby dziesiętne: $110_2$, $011_2$, $101_2$, $1010_2$, $1111_2$. b) Zamień na dwójkowe: 7, 12, 5.
+
+<details><summary>Rozwiązanie</summary>
+
+a) Wagi od prawej: 1, 2, 4, 8.
+
+| dwójkowo | rachunek | dziesiętnie |
+|---|---|---|
+| 110 | 4 + 2 | **6** |
+| 011 | 2 + 1 | **3** |
+| 101 | 4 + 1 | **5** |
+| 1010 | 8 + 2 | **10** |
+| 1111 | 8 + 4 + 2 + 1 | **15** |
+
+b) 7 = 4 + 2 + 1 → **111**. 12 = 8 + 4 → **1100**. 5 = 4 + 1 → **101**.
+
+</details>
+
+**Zadanie 2.** Podaj wyjścia bramek NOT A, AND, OR, NAND, NOR, XOR dla: a) A = 1, B = 0; b) A = 1, B = 1; c) A = 0, B = 0.
+
+<details><summary>Rozwiązanie</summary>
+
+| A | B | NOT A | AND | OR | NAND | NOR | XOR |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 1 | 1 | 0 |
+
+Kontrola: NAND to zawsze odwrotność AND, NOR — odwrotność OR. XOR = 1 tylko gdy bity różne.
+
+</details>
+
+**Zadanie 3.** Policz Z dla wejść (A, B, C) = (1, 1, 0), (0, 1, 0) oraz (1, 1, 1).
+
+![Układ: NAND z wejść A, B, potem OR z wejściem C, wyjście Z](img/02-tr-r3.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Oznaczmy P = NAND(A, B). Wtedy Z = P OR C.
+
+| A | B | C | P = NAND(A,B) | Z = P OR C |
+|---|---|---|---|---|
+| 1 | 1 | 0 | 0 | **0** |
+| 0 | 1 | 0 | 1 | **1** |
+| 1 | 1 | 1 | 0 | **1** |
+
+W ostatnim wierszu wystarczy zauważyć C = 1: OR z jedynką to zawsze 1.
+
+</details>
+
+**Zadanie 4.** a) Podaj wyjścia C0 i S0 półsumatora dla A0 = 1, B0 = 1 oraz dla A0 = 0, B0 = 1. b) Podaj wyjścia C1 i S pełnego sumatora dla (A, B, C) = (1, 0, 1), (1, 1, 1), (0, 1, 0).
+
+<details><summary>Rozwiązanie</summary>
+
+a) 1 + 1 = $10_2$ → **C0 = 1, S0 = 0**. 0 + 1 = $01_2$ → **C0 = 0, S0 = 1**.
+
+b) Liczymy jedynki i zapisujemy dwójkowo jako „C1 S”:
+
+| A | B | C | ile jedynek | C1 | S |
+|---|---|---|---|---|---|
+| 1 | 0 | 1 | 2 = $10_2$ | **1** | **0** |
+| 1 | 1 | 1 | 3 = $11_2$ | **1** | **1** |
+| 0 | 1 | 0 | 1 = $01_2$ | **0** | **1** |
+
+</details>
+
+**Zadanie 5.** Uzupełnij tabelkę: Y dla A1A0 = 00, 01, 10, 11.
+
+![Multiplekser 4→1 z wejściami D0 = 0, D1 = 1, D2 = 1, D3 = 0](img/02-tr-r5.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Y = $D_k$, gdzie $k = (A_1 A_0)_2$.
+
+| A1 | A0 | k | Y = Dk |
+|---|---|---|---|
+| 0 | 0 | 0 | D0 = **0** |
+| 0 | 1 | 1 | D1 = **1** |
+| 1 | 0 | 2 | D2 = **1** |
+| 1 | 1 | 3 | D3 = **0** |
+
+Y = 0, 1, 1, 0 — ten multiplekser liczy A1 XOR A0.
+
+</details>
+
+**Zadanie 6.** Przerzutnik D (D = X, CL = C), na początku Q = 0. Jaka jest wartość Q w chwili t₁, a jaka w chwili t₂?
+
+![Przerzutnik D z wejściem X na D i zegarem C na CL](img/02-tr-r6-uklad.png)
+
+![Przebiegi X i C z zaznaczonymi chwilami t₁ i t₂](img/02-tr-r6.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Zbocza narastające C — numerujemy 1, 2, 3, 4 i na każdym odczytujemy X:
+
+| zbocze | X na zboczu | Q po zboczu |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 0 | 0 |
+| 3 | 1 | 1 |
+| 4 | 1 | 1 |
+
+- **t₁** leży między zboczem 2 a 3 → **Q = 0**. Pułapka: w chwili t₁ X jest już równe 1, ale żadne zbocze go jeszcze nie zapisało.
+- **t₂** leży po zboczu 4 → **Q = 1**.
+
+</details>
+
+**Zadanie 7.** Podaj wyjścia bramki Toffoli (a, b, x) → (a, b, ?) dla wejść (1, 1, 0), (1, 0, 1), (1, 1, 1), (0, 1, 1).
+
+<details><summary>Rozwiązanie</summary>
+
+x jest odwracane tylko wtedy, gdy a = 1 i b = 1.
+
+| wejście (a, b, x) | a = b = 1? | wyjście |
+|---|---|---|
+| (1, 1, 0) | tak | **(1, 1, 1)** |
+| (1, 0, 1) | nie | **(1, 0, 1)** |
+| (1, 1, 1) | tak | **(1, 1, 0)** |
+| (0, 1, 1) | nie | **(0, 1, 1)** |
+
+</details>
+
+### Poziom testu
+
+**Zadanie 8.** Uzupełnij tablicę prawdy (Z dla A, B = 00, 01, 10, 11). Jaką znaną bramkę zastępuje ten układ?
+
+![Układ z dwóch NOT, dwóch AND i OR, wejścia A, B, wyjście Z](img/02-tr-t1.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Górna bramka AND dostaje ¬A (przez NOT) i B: $P = \overline{A} \cdot B$. Dolna dostaje A i ¬B: $R = A \cdot \overline{B}$. Z = P OR R.
+
+| A | B | ¬A | ¬B | P = ¬A·B | R = A·¬B | Z |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 0 | 0 | **0** |
+| 0 | 1 | 1 | 0 | 1 | 0 | **1** |
+| 1 | 0 | 0 | 1 | 0 | 1 | **1** |
+| 1 | 1 | 0 | 0 | 0 | 0 | **0** |
+
+Z = 0, 1, 1, 0 — to **XOR**, zbudowany dokładnie jak wyjście S0 półsumatora.
+
+</details>
+
+**Zadanie 9.** Uzupełnij tablicę prawdy (Z dla wszystkich 8 kombinacji A, B, C). Uwaga na kolejność wejść na rysunku.
+
+![Układ: P = AND(A, NOT C), R = NOR(C, B), Z = OR(P, R)](img/02-tr-t2.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Na rysunku wejścia idą w kolejności A, C, B. Przewód C rozgałęzia się (kropka): raz przez NOT do górnej bramki AND, raz do bramki NOR.
+
+- $P = A \cdot \overline{C}$ (AND),
+- $R = \overline{C + B}$ (NOR — kółeczko na wyjściu OR): 1 tylko gdy C = 0 i B = 0,
+- $Z = P + R$.
+
+| A | B | C | ¬C | P | R | Z |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 0 | 1 | **1** |
+| 0 | 0 | 1 | 0 | 0 | 0 | **0** |
+| 0 | 1 | 0 | 1 | 0 | 0 | **0** |
+| 0 | 1 | 1 | 0 | 0 | 0 | **0** |
+| 1 | 0 | 0 | 1 | 1 | 1 | **1** |
+| 1 | 0 | 1 | 0 | 0 | 0 | **0** |
+| 1 | 1 | 0 | 1 | 1 | 0 | **1** |
+| 1 | 1 | 1 | 0 | 0 | 0 | **0** |
+
+Z = 1, 0, 0, 0, 1, 0, 1, 0.
+
+</details>
+
+**Zadanie 10.** Uzupełnij tablicę prawdy (Z dla A, B = 00, 01, 10, 11).
+
+![Układ: P = NOR(A, B), R = AND(A, B), Z = NOR(P, R)](img/02-tr-t3.png)
+
+<details><summary>Rozwiązanie</summary>
+
+$P = \overline{A + B}$ (NOR), $R = A \cdot B$ (AND), $Z = \overline{P + R}$ (NOR).
+
+| A | B | P | R | P OR R | Z |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 1 | **0** |
+| 0 | 1 | 0 | 0 | 0 | **1** |
+| 1 | 0 | 0 | 0 | 0 | **1** |
+| 1 | 1 | 0 | 1 | 1 | **0** |
+
+Z = 0, 1, 1, 0 — znowu **XOR**. (P mówi „oba 0”, R mówi „oba 1”; Z = 1, gdy żadne z nich, czyli gdy bity są różne.)
+
+</details>
+
+**Zadanie 11.** Uzupełnij tablicę prawdy (Z dla X, Y = 00, 01, 10, 11). Szary prostokąt zawiera dekoder jak w teście 2022.
+
+![Dekoder z bramek NOT i AND w szarym prostokącie; do bramki OR idą tylko wyjścia górnej i dolnej bramki AND](img/02-tr-t4.png)
+
+<details><summary>Rozwiązanie</summary>
+
+NOT-y są pionowe: przewód nad kółeczkiem to ¬X (¬Y), przewód odbity kropką przed NOT-em to X (Y). Bramki AND od góry: $\overline{X}\,\overline{Y}$, $\overline{X} Y$, $X \overline{Y}$, $X Y$. Do OR dochodzą tylko **górna** ($\overline{X} \cdot \overline{Y}$) i **dolna** ($X \cdot Y$) — wyjścia środkowych bramek wiszą niepodłączone.
+
+| X | Y | górna AND = ¬X·¬Y | dolna AND = X·Y | Z |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | **1** |
+| 0 | 1 | 0 | 0 | **0** |
+| 1 | 0 | 0 | 0 | **0** |
+| 1 | 1 | 0 | 1 | **1** |
+
+Z = 1, 0, 0, 1 — Z = 1, gdy X i Y są **równe** (odwrotność XOR).
+
+</details>
+
+**Zadanie 12.** Bramka Toffoli w wersji klasycznej, trzecie wejście ustawione na 1. Uzupełnij tabelkę: Y dla a, b = 00, 01, 10, 11. Jaką bramkę realizuje ten układ?
+
+![Bramka Toffoli z wejściami a, b, 1 i wyjściem Y na trzeciej linii](img/02-tr-t5.png)
+
+<details><summary>Rozwiązanie</summary>
+
+$Y = 1 \oplus (a \cdot b)$: jedynka zostaje odwrócona tylko dla a = b = 1.
+
+| a | b | a·b | Y |
+|---|---|---|---|
+| 0 | 0 | 0 | **1** |
+| 0 | 1 | 0 | **1** |
+| 1 | 0 | 0 | **1** |
+| 1 | 1 | 1 | **0** |
+
+Y = 1, 1, 1, 0 — to **NAND**.
+
+</details>
+
+**Zadanie 13.** Dwie bramki Toffoli. Bramka 1: sterujące a i b, docelowa linia 3 (na wejściu 0). Bramka 2: sterujące a i linia 3, docelowa **linia b**. Uzupełnij Y1 i Y2 dla a, b = 00, 01, 10, 11.
+
+![Dwie bramki Toffoli: w drugiej znak ⊕ jest na linii b, a kropki na liniach a i 3](img/02-tr-t6.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Bramka 1: linia 3 := 0 ⊕ ab = ab. Bramka 2 patrzy na **aktualne** wartości: jeśli a = 1 i linia 3 = 1, odwraca b. Y1 = linia b po bramce 2, Y2 = linia 3.
+
+| a | b | linia 3 po bramce 1 | warunek bramki 2: a = 1 i linia 3 = 1? | Y1 | Y2 |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | nie | **0** | **0** |
+| 0 | 1 | 0 | nie | **1** | **0** |
+| 1 | 0 | 0 | nie | **0** | **0** |
+| 1 | 1 | 1 | tak → b: 1 → 0 | **0** | **1** |
+
+Y1 = 0, 1, 0, 0; Y2 = 0, 0, 0, 1.
+
+</details>
+
+**Zadanie 14.** Trzy bramki CNOT. Uzupełnij P i Q dla a, b = 00, 01, 10, 11. Co robi ten układ?
+
+![Trzy bramki CNOT: pierwsza i trzecia sterowane linią a, druga sterowana linią b](img/02-tr-t7.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Bramka 1: b := a ⊕ b. Bramka 2 (kropka na b, ⊕ na a): a := a ⊕ b (aktualne b!). Bramka 3: b := a ⊕ b.
+
+| a | b | po 1.: a, b | po 2.: a, b | po 3.: P, Q |
+|---|---|---|---|---|
+| 0 | 0 | 0, 0 | 0, 0 | **0, 0** |
+| 0 | 1 | 0, 1 | 1, 1 | **1, 0** |
+| 1 | 0 | 1, 1 | 0, 1 | **0, 1** |
+| 1 | 1 | 1, 0 | 1, 0 | **1, 1** |
+
+P = b, Q = a — układ **zamienia miejscami** dwa bity (ang. *swap*).
+
+</details>
+
+**Zadanie 15.** Multiplekser 4→1: adres A1 = A, A0 = B; wejścia D0 = C, D1 = 0, D2 = 1, D3 = ¬C. Uzupełnij Y dla wszystkich 8 kombinacji A, B, C.
+
+![Multiplekser z wejściami D0 = C, D1 = 0, D2 = 1, D3 = NOT C, adres A, B](img/02-tr-t8.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Adres AB wybiera wejście: 00 → D0, 01 → D1, 10 → D2, 11 → D3. Potem podstawiamy, co jest do niego podłączone.
+
+| A | B | C | wybrane wejście | Y |
+|---|---|---|---|---|
+| 0 | 0 | 0 | D0 = C | **0** |
+| 0 | 0 | 1 | D0 = C | **1** |
+| 0 | 1 | 0 | D1 = 0 | **0** |
+| 0 | 1 | 1 | D1 = 0 | **0** |
+| 1 | 0 | 0 | D2 = 1 | **1** |
+| 1 | 0 | 1 | D2 = 1 | **1** |
+| 1 | 1 | 0 | D3 = ¬C | **1** |
+| 1 | 1 | 1 | D3 = ¬C | **0** |
+
+Y = 0, 1, 0, 0, 1, 1, 1, 0.
+
+</details>
+
+**Zadanie 16.** Każdy multiplekser M ma wejścia danych D0, D1 odpowiadające wartościom 0 i 1 na linii adresowej (dolne wyprowadzenie). Początkowo A = B = C = 0 i Y = 0. Jakie wartości mają mieć A, B, C, aby wartością Y było 1? (Mostek na przewodzie = brak połączenia.)
+
+![Dwa multipleksery 2→1 adresowane sygnałem B i przerzutnik D z wyjściem Y](img/02-tr-t9.png)
+
+<details><summary>Rozwiązanie</summary>
+
+1. **Górny M** (adres B — przewód od B idzie w górę, przechodząc mostkiem nad przewodem CL): D0 = A, D1 = ¬A. Więc **D = A, gdy B = 0** i **D = ¬A, gdy B = 1**.
+2. **Dolny M** (adres B): D0 = 0, D1 = C. Więc **CL = 0, gdy B = 0** i **CL = C, gdy B = 1**.
+3. Żeby Y zmieniło się na 1, potrzebne jest zbocze narastające CL (CL: 0 → 1) przy D = 1.
+4. CL = 1 wymaga **B = 1 i C = 1**. Wtedy D = ¬A, a D = 1 wymaga **A = 0**.
+
+**Odpowiedź: A = 0, B = 1, C = 1.** Symulator sprawdził wszystkie 8 kombinacji — to jedyne rozwiązanie (np. dla A = B = C = 1 jest zbocze, ale D = ¬A = 0, więc Y zostaje 0).
+
+</details>
+
+**Zadanie 17.** Sumator 4-bitowy (półsumator + 3 sumatory). Dla każdej pary podaj przeniesienia C0, C1, C2, C3 i wynik S3 S2 S1 S0: a) 5 + 6, b) 9 + 8, c) 6 + 7, d) 11 + 6.
+
+![Sumator 4-bitowy: półsumator i trzy sumatory połączone przeniesieniami](img/02-sumator4-pusty.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Dodajemy kolumnami od prawej (b0 → b3).
+
+a) 5 = 0101, 6 = 0110. b0: 1 + 0 = 1 (C0 = 0). b1: 0 + 1 + 0 = 1 (C1 = 0). b2: 1 + 1 + 0 = 10 → 0 (C2 = 1). b3: 0 + 0 + 1 = 1 (C3 = 0). **C0..C3 = 0, 0, 1, 0; S = 1011 = 11.**
+
+b) 9 = 1001, 8 = 1000. b0: 1 + 0 = 1. b1: 0. b2: 0. b3: 1 + 1 = 10 → 0, C3 = 1. **C0..C3 = 0, 0, 0, 1; S = 0001**, a C3 = 1 oznacza przekroczenie 4 bitów: 16 + 1 = **17**.
+
+c) 6 = 0110, 7 = 0111. b0: 0 + 1 = 1 (C0 = 0). b1: 1 + 1 + 0 = 10 → 0 (C1 = 1). b2: 1 + 1 + 1 = 11 → 1 (C2 = 1). b3: 0 + 0 + 1 = 1 (C3 = 0). **C0..C3 = 0, 1, 1, 0; S = 1101 = 13.**
+
+d) 11 = 1011, 6 = 0110. b0: 1 + 0 = 1 (C0 = 0). b1: 1 + 1 = 10 → 0 (C1 = 1). b2: 0 + 1 + 1 = 10 → 0 (C2 = 1). b3: 1 + 0 + 1 = 10 → 0 (C3 = 1). **C0..C3 = 0, 1, 1, 1; S = 0001**, z C3 = 1: 16 + 1 = **17**.
+
+</details>
+
+**Zadanie 18.** Układ jak w teście 2025 (rejestr przesuwający: X → Y2 → Y1 → Y0, wspólny zegar C — rysunek w sekcji 2.7). Jaka liczba Y2Y1Y0 będzie w chwili t przy poniższych przebiegach?
+
+![Przebiegi X i C, sześć impulsów zegara, chwila t między piątym a szóstym zboczem](img/02-tr-t11.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Przed chwilą t jest **5** zboczy narastających C (szóste jest już po t). X na zboczach:
+
+![Ponumerowane zbocza 1–5 na przebiegach X i C](img/02-tr-t11-rozw.png)
+
+| zbocze | X | Y2 | Y1 | Y0 | liczba |
+|---|---|---|---|---|---|
+| start | – | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 4 |
+| 2 | 0 | 0 | 1 | 0 | 2 |
+| 3 | 1 | 1 | 0 | 1 | 5 |
+| 4 | 1 | 1 | 1 | 0 | 6 |
+| 5 | 0 | 0 | 1 | 1 | 3 |
+
+**Odpowiedź: 011 = 3.** Pułapka: w chwili t X = 1, ale to nie ma znaczenia — zbocze 6 jest dopiero po t.
+
+</details>
+
+**Zadanie 19.** Jaka liczba Y2Y1Y0 będzie w chwili t?
+
+![Trzy przerzutniki D: D2 = NOT Y0 (sprzężenie zwrotne przez NOT), D1 = Y2, D0 = Y1, wspólny zegar C](img/02-tr-t12.png)
+
+![Przebieg C z pięcioma impulsami i chwilą t po piątym](img/02-tr-t12-C.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Równania: $D_2 = \overline{Y_0}$, $D_1 = Y_2$, $D_0 = Y_1$ (to licznik Johnsona). Przed t jest 5 zboczy.
+
+| zbocze | D2 = ¬(stare Y0) | Y2 | Y1 | Y0 | liczba |
+|---|---|---|---|---|---|
+| start | – | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 4 |
+| 2 | 1 | 1 | 1 | 0 | 6 |
+| 3 | 1 | 1 | 1 | 1 | 7 |
+| 4 | 0 | 0 | 1 | 1 | 3 |
+| 5 | 0 | 0 | 0 | 1 | 1 |
+
+**Odpowiedź: 001 = 1.**
+
+</details>
+
+**Zadanie 20.** Jaka liczba Q1Q0 (Q1 — bit bardziej znaczący) będzie w chwili t?
+
+![Dwa przerzutniki D: D0 = NOT Q0, D1 = Q1 XOR Q0, wspólny zegar C](img/02-tr-t13.png)
+
+![Przebieg C z sześcioma impulsami i chwilą t po szóstym](img/02-tr-t13-C.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Równania: $D_0 = \overline{Q_0}$, $D_1 = Q_1 \oplus Q_0$. Przed t jest 6 zboczy.
+
+| zbocze | D1 = Q1 ⊕ Q0 (stare) | D0 = ¬Q0 (stare) | Q1 | Q0 | liczba |
+|---|---|---|---|---|---|
+| start | – | – | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 1 |
+| 2 | 1 | 0 | 1 | 0 | 2 |
+| 3 | 1 | 1 | 1 | 1 | 3 |
+| 4 | 0 | 0 | 0 | 0 | 0 |
+| 5 | 0 | 1 | 0 | 1 | 1 |
+| 6 | 1 | 0 | 1 | 0 | 2 |
+
+To licznik: 0, 1, 2, 3, 0, 1, 2, … **Odpowiedź: 10 = 2.**
+
+</details>
+
+**Zadanie 21.** Jaka liczba Y2Y1Y0 będzie w chwili t?
+
+![Trzy przerzutniki D: D2 = X, D1 = Y2 AND X, D0 = Y1 OR Y0, wspólny zegar C](img/02-tr-t14.png)
+
+![Przebiegi X i C: pięć impulsów zegara przed chwilą t](img/02-tr-t14-przebiegi.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Równania: $D_2 = X$, $D_1 = Y_2 \cdot X$, $D_0 = Y_1 + Y_0$. Przed t jest 5 zboczy; X na zboczach: 1, 1, 0, 1, 1.
+
+| zbocze | X | Y2 := X | Y1 := Y2·X | Y0 := Y1 + Y0 | liczba |
+|---|---|---|---|---|---|
+| start | – | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 0·1 = 0 | 0 + 0 = 0 | 4 |
+| 2 | 1 | 1 | 1·1 = 1 | 0 + 0 = 0 | 6 |
+| 3 | 0 | 0 | 1·0 = 0 | 1 + 0 = 1 | 1 |
+| 4 | 1 | 1 | 0·1 = 0 | 0 + 1 = 1 | 5 |
+| 5 | 1 | 1 | 1·1 = 1 | 0 + 1 = 1 | 7 |
+
+(W kolumnach Y1 i Y0 wstawiamy **stare** Y2, Y1, Y0 z poprzedniego wiersza.) **Odpowiedź: 111 = 7.**
+
+</details>
+
+**Zadanie 22.** Układ jak w teście 2025 (rejestr przesuwający X → Y2 → Y1 → Y0). Który z przebiegów X (a, b, c, d) da w chwili t liczbę Y2Y1Y0 = 6?
+
+![Cztery warianty przebiegu X i zegar C z czterema impulsami przed chwilą t](img/02-tr-t15.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Przed t są 4 zbocza C. W rejestrze przesuwającym po 4 zboczach: Y2 = X z 4. zbocza, Y1 = X z 3. zbocza, Y0 = X z 2. zbocza. Chcemy 6 = 110, czyli X na zboczach 2, 3, 4 ma być 0, 1, 1.
+
+| wariant | X na zboczach 1, 2, 3, 4 | Y2 Y1 Y0 | liczba |
+|---|---|---|---|
+| a) | 0, 1, 1, 0 | 0 1 1 | 3 |
+| b) | 1, 0, 1, 1 | 1 1 0 | **6** ✔ |
+| c) | 0, 1, 0, 1 | 1 0 1 | 5 |
+| d) | 1, 1, 1, 0 | 0 1 1 | 3 |
+
+**Odpowiedź: b).** W wariancie d) X wraca do 1 tuż przed t — bez znaczenia, bo po 4. zboczu nie ma już zbocza.
+
+</details>
+
+### Trudniejsze
+
+**Zadanie 23.** Układ z testu 2023 (grupa A, przerysowany), ale sygnał G ma teraz **trzy** impulsy. W chwili t0 wszystkie sygnały są równe 0; czas propagacji przerzutnika jest dłuższy niż bramek NOT-AND. Jakie będą Q2, Q1, Q0 w chwili t?
+
+![Przerysowany układ z testu 2023 grupa A: D2 = NOT Q0, CL2 = G; D1 = Q2, CL1 = Q2 AND NOT G; D0 = Q1, CL0 = Q1 AND G](img/02-tr-h1.png)
+
+![Przebieg G z trzema impulsami między t0 i t](img/02-tr-h1-G.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Równania jak w teście: $D_2 = \overline{Q_0}$, $CL_2 = G$; $D_1 = Q_2$, $CL_1 = Q_2 \cdot \overline{G}$; $D_0 = Q_1$, $CL_0 = Q_1 \cdot G$. Idziemy po kolejnych zmianach G (przepis B): najpierw bramki, potem przerzutniki.
+
+| zmiana G | stan przed (Q2 Q1 Q0) | które CL ma zbocze 0 → 1 | co się zapisuje (ze starych wartości) | stan po |
+|---|---|---|---|---|
+| 1. G: 0 → 1 | 000 | CL2 (= G) | Q2 := ¬Q0 = 1 | 100 |
+| 1. G: 1 → 0 | 100 | CL1 (= Q2·¬G = 1·1) | Q1 := Q2 = 1 | 110 |
+| 2. G: 0 → 1 | 110 | CL2 i CL0 (= Q1·G = 1·1) | Q2 := ¬Q0 = 1, Q0 := Q1 = 1 | 111 |
+| 2. G: 1 → 0 | 111 | CL1 (= 1·1) | Q1 := Q2 = 1 | 111 |
+| 3. G: 0 → 1 | 111 | CL2 i CL0 | Q2 := ¬Q0 = **0**, Q0 := Q1 = 1 | 011 |
+| 3. G: 1 → 0 | 011 | brak (CL1 = Q2·¬G = 0·1 = 0) | nic | 011 |
+
+**Odpowiedź: Q2 = 0, Q1 = 1, Q0 = 1.** Przy 2. i 3. narastaniu G przełączają się **dwa** przerzutniki naraz — oba biorą stare wartości (Q2 bierze stare Q0).
+
+</details>
+
+**Zadanie 24.** Ile wynosi liczba Q2Q1Q0 w chwili t (po sześciu impulsach C)? Uwaga: tutaj zegary przerzutników **nie są wspólne**.
+
+![Trzy przerzutniki D: każdy ma D = NOT Q; CL0 = C, CL1 = NOT Q0, CL2 = NOT Q1](img/02-tr-h2.png)
+
+![Przebieg C z sześcioma impulsami przed chwilą t](img/02-tr-h2-C.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Każdy przerzutnik ma $D = \overline{Q}$, więc **przy swoim zboczu zmienia stan na przeciwny**. Zegary: $CL_0 = C$, $CL_1 = \overline{Q_0}$, $CL_2 = \overline{Q_1}$. Zbocze narastające na $\overline{Q_0}$ jest wtedy, gdy Q0 **spada** z 1 na 0. Czyli: Q0 zmienia się przy każdym impulsie C, Q1 — gdy Q0 spada, Q2 — gdy Q1 spada.
+
+| impuls C | co się dzieje | Q2 Q1 Q0 | liczba |
+|---|---|---|---|
+| start | – | 000 | 0 |
+| 1 | Q0: 0 → 1 | 001 | 1 |
+| 2 | Q0: 1 → 0, więc Q1: 0 → 1 | 010 | 2 |
+| 3 | Q0: 0 → 1 | 011 | 3 |
+| 4 | Q0: 1 → 0, więc Q1: 1 → 0, więc Q2: 0 → 1 | 100 | 4 |
+| 5 | Q0: 0 → 1 | 101 | 5 |
+| 6 | Q0: 1 → 0, więc Q1: 0 → 1 | 110 | 6 |
+
+To **licznik** impulsów (zmiany „przelewają się” jak przy dodawaniu 1). **Odpowiedź: 110 = 6.**
+
+</details>
+
+**Zadanie 25.** Na początku Y2 = 0, Y1 = 0, **Y0 = 1**. Jaka liczba Y2Y1Y0 będzie w chwili t?
+
+![Trzy przerzutniki D: D2 = Y1 XOR Y0, D1 = Y2, D0 = Y1, wspólny zegar C](img/02-tr-h3.png)
+
+![Przebieg C z pięcioma impulsami przed chwilą t](img/02-tr-h3-C.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Równania: $D_2 = Y_1 \oplus Y_0$, $D_1 = Y_2$, $D_0 = Y_1$. Przed t jest 5 zboczy.
+
+| zbocze | D2 = Y1 ⊕ Y0 (stare) | Y2 | Y1 | Y0 | liczba |
+|---|---|---|---|---|---|
+| start | – | 0 | 0 | 1 | 1 |
+| 1 | 0 ⊕ 1 = 1 | 1 | 0 | 0 | 4 |
+| 2 | 0 ⊕ 0 = 0 | 0 | 1 | 0 | 2 |
+| 3 | 1 ⊕ 0 = 1 | 1 | 0 | 1 | 5 |
+| 4 | 0 ⊕ 1 = 1 | 1 | 1 | 0 | 6 |
+| 5 | 1 ⊕ 0 = 1 | 1 | 1 | 1 | 7 |
+
+**Odpowiedź: 111 = 7.** (Taki układ to generator liczb „pseudolosowych”: przechodzi przez wszystkie stany oprócz 000.)
+
+</details>
+
+**Zadanie 26.** Zegar przerzutników jest „bramkowany”: CL = C AND E. Jaka liczba Y1Y0 będzie w chwili t?
+
+![Dwa przerzutniki D: D1 = X, D0 = Y1, oba CL = C AND E](img/02-tr-h4.png)
+
+![Przebiegi X, C i E; E wraca do 1 w środku trzeciego impulsu C](img/02-tr-h4-przebiegi.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Przerzutniki reagują na zbocza narastające **sygnału CL = C · E**, nie samego C. Rysujemy w myślach CL:
+
+- **zbocze C nr 1** (E = 1): CL: 0 → 1 → zapis. X = 1 → Y1 := 1, Y0 := stare Y1 = 0 → **10**.
+- **zbocza C nr 2 i 3**: E = 0, więc CL = 0 — **nic się nie dzieje**.
+- **E: 0 → 1 w środku 3. impulsu C** (C = 1): CL = C · E zmienia się z 0 na 1 — to też jest **zbocze narastające CL**! X jest już 1 → Y1 := 1, Y0 := stare Y1 = 1 → **11**.
+- Zbocze C nr 4 jest już po chwili t.
+
+**Odpowiedź: Y1Y0 = 11 = 3.** Dwie typowe pomyłki: liczenie zboczy samego C (wyjdzie 00 = 0) albo pominięcie zbocza wywołanego przez E (wyjdzie 10 = 2).
+
+</details>
+
+**Zadanie 27.** Multipleksery M mają wejścia D0, D1 odpowiadające wartościom 0 i 1 na linii adresowej (dolne wyprowadzenie, oba adresowane sygnałem X). Jaka liczba Y1Y0 będzie w chwili t?
+
+![Dwa przerzutniki D, każdy z multiplekserem na wejściu D adresowanym sygnałem X](img/02-tr-h5.png)
+
+![Przebiegi X i C: sześć impulsów zegara przed chwilą t](img/02-tr-h5-przebiegi.png)
+
+<details><summary>Rozwiązanie</summary>
+
+Odczytujemy wejścia multiplekserów:
+
+- lewy M: D0 = Y1 (sprzężenie z własnego wyjścia), D1 = ¬Y0 → $D_{\text{lewy}} = Y_1$ gdy X = 0, $\overline{Y_0}$ gdy X = 1,
+- prawy M: D0 = Y0, D1 = Y1 → $D_{\text{prawy}} = Y_0$ gdy X = 0, $Y_1$ gdy X = 1.
+
+Czyli: **X = 0 → przerzutniki pamiętają** swój stan, **X = 1 → licznik Johnsona** (Y1 := ¬Y0, Y0 := Y1). X na kolejnych 6 zboczach: 1, 1, 0, 1, 0, 0.
+
+| zbocze | X | Y1 | Y0 | liczba |
+|---|---|---|---|---|
+| start | – | 0 | 0 | 0 |
+| 1 | 1 | ¬0 = 1 | 0 | 2 |
+| 2 | 1 | ¬0 = 1 | 1 | 3 |
+| 3 | 0 | 1 | 1 | 3 |
+| 4 | 1 | ¬1 = 0 | 1 | 1 |
+| 5 | 0 | 0 | 1 | 1 |
+| 6 | 0 | 0 | 1 | 1 |
+
+**Odpowiedź: 01 = 1.**
+
+</details>
+
+**Zadanie 28.** Uzupełnij tablicę prawdy układu (S i Cout dla wszystkich 8 kombinacji A, B, Cin). Porównaj ją z tablicą pełnego sumatora z sekcji 2.4.
+
+![Układ z dwóch XOR, dwóch AND i OR: P = A XOR B, R = A AND B, T = P AND Cin, S = P XOR Cin, Cout = T OR R](img/02-tr-h6.png)
+
+<details><summary>Rozwiązanie</summary>
+
+$P = A \oplus B$, $R = A \cdot B$, $T = P \cdot C_{in}$, $S = P \oplus C_{in}$, $C_{out} = T + R$.
+
+| A | B | Cin | P | R | T | S | Cout |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 | **0** | **0** |
+| 0 | 0 | 1 | 0 | 0 | 0 | **1** | **0** |
+| 0 | 1 | 0 | 1 | 0 | 0 | **1** | **0** |
+| 0 | 1 | 1 | 1 | 0 | 1 | **0** | **1** |
+| 1 | 0 | 0 | 1 | 0 | 0 | **1** | **0** |
+| 1 | 0 | 1 | 1 | 0 | 1 | **0** | **1** |
+| 1 | 1 | 0 | 0 | 1 | 0 | **0** | **1** |
+| 1 | 1 | 1 | 0 | 1 | 0 | **1** | **1** |
+
+Kolumny S i Cout są identyczne z kolumnami S i C1 pełnego sumatora — to **pełny sumator zbudowany z dwóch półsumatorów** (para XOR + AND to półsumator) i bramki OR.
+
+</details>

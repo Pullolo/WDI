@@ -640,7 +640,7 @@ się wcześniej.)
 
 ---
 
-## Arkusz 6: Egzamin 1 (2024)
+## Arkusz 6: Egzamin 2024-02-07
 
 ### Zad. 1 (IEEE 754 — rozdział 08)
 
@@ -759,7 +759,7 @@ Liczby przychodzą od największej, więc każda nowa jest ≤ od swojego ojca w
 
 ---
 
-## Arkusz 7: Egzamin poprawkowy 2024-02-16
+## Arkusz 7: Egzamin poprawkowy 2024-02-19
 
 ### Zad. 1 (multiplekser — rozdział 02)
 

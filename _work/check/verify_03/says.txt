@@ -1,0 +1,36 @@
+Jak działa komputer? Według pomysłu von Nojmana każda operacja ma swój numer, czyli kod operacji. Program to ciąg takich liczb w pamięci.
+Procesor w kółko powtarza cztery kroki: pobiera instrukcję spod adresu z licznika rozkazów, przesuwa licznik dalej, dekoduje ją i wykonuje.
+Skok to po prostu wpisanie nowego adresu do licznika rozkazów. Dzięki skokom da się zrobić warunki i pętle.
+Procesor osiem zero osiem sześć ma szesnastobitowe rejestry: A X, B X, C X, D X, S I i D I. To jak zmienne całkowite w języku C.
+Print reg wypisuje rejestr szesnastkowo, czterema cyframi. Dwieście pięćdziesiąt osiem to zero jeden zero dwa, bo jeden razy dwieście pięćdziesiąt sześć plus dwa.
+Instrukcja muw kopiuje, ed dodaje, a sab odejmuje. Zawsze najpierw piszemy rejestr, który się zmienia, tak jak w przypisaniu w języku C.
+Śledźmy przykład z wykładu. Na początku A X równa się trzy, a B X pięć. Muw B X, A X kopiuje trójkę do B X.
+Ed A X, A X podwaja A X: sześć. Drugi raz: dwanaście.
+Sab A X, B X: dwanaście minus trzy daje dziewięć. Ten kod liczy trzy razy A X.
+Rejestr ma szesnaście bitów i liczy jak licznik kilometrów: po ef ef ef ef jest zero. Wszystko liczymy modulo sześćdziesiąt pięć tysięcy pięćset trzydzieści sześć.
+Liczbę ujemną minus iks zapisujemy jako sześćdziesiąt pięć tysięcy pięćset trzydzieści sześć minus iks. Na przykład minus siedemnaście to ef ef e ef szesnastkowo.
+Dlatego licz zwykłymi liczbami, także ujemnymi, a na końcu weź wynik modulo sześćdziesiąt pięć tysięcy pięćset trzydzieści sześć.
+Mal ma jeden argument i mnoży przez niego A X. Wynik ma trzydzieści dwa bity: starsza połowa trafia do D X, a młodsza do A X.
+Diw dzieli liczbę z pary D X, A X. Iloraz trafia do A X, a reszta do D X. Dlatego przed dzieleniem zeruj D X.
+Na przykład trzysta razy trzysta to dziewięćdziesiąt tysięcy. To za dużo na szesnaście bitów: w D X jest jeden, a w A X pięć ef dziewięć zero szesnastkowo.
+Ce em pe porównuje dwie liczby i ustawia flagi, ale nie zmienia rejestrów. Zaraz po nim stoi skok warunkowy.
+Jot e to równe, jot ge większe, jot el mniejsze, a litera en znaczy nie. Dżamp skacze zawsze.
+Uwaga: te skoki porównują liczby ze znakiem. Ef ef ef ef to dla nich minus jeden, czyli mniej niż jeden.
+Pętla to skok wstecz. Ten program dodaje do A X kolejne wartości C X. Dek zmniejsza C X o jeden.
+Dopóki C X jest dodatnie, jot ge wraca do etykiety pet. Po czterech obrotach C X to zero i pętla się kończy. A X równa się dziesięć, czyli zero zero zero A.
+Pusz kładzie kopię rejestru na stos, a pop zdejmuje wartość ze szczytu. Jak ze stosem talerzy, więc popy piszemy w odwrotnej kolejności.
+Pop nie musi trafić do tego samego rejestru. Pusz A X, a potem pop C X kopiuje dawną wartość A X do C X.
+Teraz zadanie z testu z dwa tysiące dwudziestego piątego roku. W B X była liczba naturalna mniejsza niż trzydzieści dwa tysiące, a na końcu A X równa się zero. Jakie mogło być B X? Podaj wszystkie możliwości.
+Oznaczmy początkowe B X literą iks. Dwa pierwsze pusze tylko zapamiętują D X i C X. Dwa ostatnie popy je przywrócą, więc na A X nie wpływają.
+Do A X wpisujemy minus siedemnaście, czyli ef ef e ef. Mal B X mnoży to przez iks. Liczy się tylko młodsza połowa wyniku: w A X jest minus siedemnaście iks.
+Pusz A X odkłada minus siedemnaście iks na stos.
+Potem kopiujemy iks do A X i mnożymy przez iks. W A X jest iks kwadrat.
+Pop C X zdejmuje ze szczytu stosu minus siedemnaście iks i wpisuje do C X.
+Dodajemy C X i trzydzieści. W A X jest iks kwadrat minus siedemnaście iks plus trzydzieści.
+Ostatnie dwa popy przywracają C X i D X. A X już się nie zmienia.
+Dostajemy równanie modulo sześćdziesiąt pięć tysięcy pięćset trzydzieści sześć. Lewa strona to iks minus dwa, razy iks minus piętnaście.
+Czynniki różnią się o trzynaście, więc jeden jest nieparzysty i wszystkie dwójki siedzą w drugim. Dla iks mniejszego niż trzydzieści dwa tysiące zostaje iks równe dwa albo piętnaście.
+Sprawdźmy piętnaście: minus dwieście pięćdziesiąt pięć plus dwieście dwadzieścia pięć plus trzydzieści daje zero.
+Odpowiedź szesnastkowo: ef oraz dwa. Dokładnie tak brzmi oficjalna odpowiedź.
+Zapamiętaj. Śledź program tabelką rejestrów i podawaj wynik czterema cyframi szesnastkowymi. Mal zapisuje wynik w D X i A X, a przed diw zeruj D X.
+Skoki porównują liczby ze znakiem. W zadaniu odwrotnym ułóż równanie modulo sześćdziesiąt pięć tysięcy pięćset trzydzieści sześć i podaj wszystkie rozwiązania.

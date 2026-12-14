@@ -1,0 +1,3 @@
+mov ax, 0x100
+mov bx, 0x100
+mul bx
