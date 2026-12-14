@@ -1,0 +1,114 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.144
+Rekurencja to sytuacja, w której funkcja wywołuje samą siebie, ale dla mniejszego argumentu.
+
+2
+00:00:06.594 --> 00:00:14.298
+Każda taka funkcja potrzebuje warunku końca. Dla małego argumentu zwraca wynik od razu, bez wywoływania siebie.
+
+3
+00:00:14.748 --> 00:00:26.052
+Przykład to silnia. Silnia z czterech to cztery razy silnia z trzech. Silnia z trzech to trzy razy silnia z dwóch, i tak dalej, aż do silni z zera, która wynosi jeden.
+
+4
+00:00:26.502 --> 00:00:34.230
+Wywołania schodzą w dół, a potem wyniki wracają w górę: jeden, jeden, dwa, sześć, dwadzieścia cztery.
+
+5
+00:00:35.080 --> 00:00:41.680
+Ciąg Fibonacciego z wykładu zaczyna się od dwóch jedynek. Każdy następny wyraz to suma dwóch poprzednich.
+
+6
+00:00:42.130 --> 00:00:48.730
+Uwaga: tutaj F od zera równa się jeden, a nie zero. Zawsze czytaj warunek końca z kodu.
+
+7
+00:00:49.180 --> 00:00:58.156
+F od czterech wywołuje F od trzech i F od dwóch. Każde z nich znowu wywołuje dwie funkcje. Powstaje drzewo wywołań.
+
+8
+00:00:58.606 --> 00:01:10.438
+Zielone liście to warunki końca, każdy daje jeden. Liści jest pięć, więc F od czterech równa się pięć. Wszystkich węzłów jest dziewięć, czyli było dziewięć wywołań.
+
+9
+00:01:10.888 --> 00:01:19.888
+Na teście nie rysuj dużego drzewa. Wartości licz tabelką, od najmniejszego n w górę. Każdą liczbę dodajesz z dwóch poprzednich.
+
+10
+00:01:20.338 --> 00:01:28.330
+Liczbę wywołań liczysz podobnie: jeden plus wywołania obu dzieci. Wartość i liczba wywołań to dwie różne tabelki.
+
+11
+00:01:29.180 --> 00:01:36.524
+Funkcję można przekazać do innej funkcji jak zwykłą wartość. Piszemy wtedy samą nazwę, bez nawiasów.
+
+12
+00:01:36.974 --> 00:01:43.910
+Wewnątrz Sigma parametr F jest teraz funkcją silnia. Zapis F(j) znaczy po prostu fact(j).
+
+13
+00:01:44.360 --> 00:01:49.592
+Wynik to jeden plus dwa plus sześć plus dwadzieścia cztery, czyli trzydzieści trzy.
+
+14
+00:01:50.042 --> 00:01:57.386
+Przepis: najpierw sprawdź, która nazwa trafia do którego parametru. Potem w głowie podstaw prawdziwą nazwę funkcji.
+
+15
+00:01:57.836 --> 00:02:03.908
+Nawet print jest funkcją. Gdy parametr a dostanie print, to a(c) wypisuje c.
+
+16
+00:02:04.758 --> 00:02:10.878
+Oto zadanie z testu z dwa tysiące dwudziestego piątego roku. Jaki wynik wypisze ten program?
+
+17
+00:02:11.328 --> 00:02:19.464
+Zaczynamy od ostatniej linii. Pierwszy argument F(6) to liczba. Drugi argument, samo F, to funkcja.
+
+18
+00:02:19.914 --> 00:02:28.842
+Liczymy F(6) tabelką: 1, 1, 2, 3, 5, 8, 13. Czyli n = 13.
+
+19
+00:02:29.292 --> 00:02:38.460
+Teraz funkcja Log. Mała litera f to nasze F. Pętla zwiększa x, dopóki F(x+1) jest mniejsze od 13.
+
+20
+00:02:38.910 --> 00:02:50.238
+x = 0: F(1) = 1, mniejsze. x = 1: 2, mniejsze. Potem 3, 5 i 8. Wszystkie mniejsze od 13.
+
+21
+00:02:50.688 --> 00:02:59.088
+Dla x = 5 mamy F(6), czyli 13. 13 nie jest mniejsze od 13, więc pętla się kończy.
+
+22
+00:02:59.538 --> 00:03:03.714
+Funkcja zwraca x = 5. Odpowiedź to 5.
+
+23
+00:03:04.564 --> 00:03:10.756
+Tu funkcja f dostaje jako parametr samą siebie. k = 1, a g to f.
+
+24
+00:03:11.206 --> 00:03:19.414
+g(1,1,g) to po prostu f(1,1,f). 1 nie jest większe od 2, więc wynik to 2.
+
+25
+00:03:19.864 --> 00:03:27.784
+Funkcja upraszcza się do: f(n) = f(n-1) + f(n-2), a dla n ≤ 2 wynik 2.
+
+26
+00:03:28.234 --> 00:03:34.186
+Tabelka: 2, 2, potem 4, 6 i 10. Odpowiedź to 10.
+
+27
+00:03:34.636 --> 00:03:45.220
+Pułapka z grupy B: tam warunek końca zwraca 3. Wtedy g(1,1,g) = 3 i odejmujemy 3, a nie 2. Wynik to 12.
+
+28
+00:03:46.070 --> 00:03:57.062
+Zapamiętaj. Podstaw nazwę funkcji za parametr. Wywołania ze stałymi argumentami policz najpierw. Potem zrób tabelkę wartości od najmniejszego n w górę.
+
