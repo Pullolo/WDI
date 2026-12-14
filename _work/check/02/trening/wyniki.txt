@@ -181,7 +181,7 @@ H3:
 H4: t=1.0: X=1 C=1 E=1 -> Y1Y0 = 10
 H4: t=3.25: X=1 C=1 E=1 -> Y1Y0 = 11
 H4 wynik: {'Y1': 1, 'Y0': 1} = 3
-H4 (gdyby CL = C): {'Y1': 0, 'Y0': 0}
+H4 (gdyby CL = C): {'Y1': 1, 'Y0': 0}
 H4 (gdyby liczyć tylko zbocza C przy E=1): {'Y1': 1, 'Y0': 0}
 H5:
 | zbocze | X | Y1 po | Y0 po | liczba |

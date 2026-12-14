@@ -391,9 +391,9 @@ s.step("Przydaje się sztuczka z furtką. End z zerem zawsze daje zero, a end z 
 
 # ---------------------------------------------------------------- 2. układ
 s = v.scene("Jak policzyć wyjście układu")
-s.step("Weźmy układ z trzech bramek i wejścia: a równe jeden, be równe jeden, ce równe zero. "
+s.step("Weźmy układ z trzech bramek. Wejście a równe jeden, wejście be równe jeden, wejście ce równe zero. "
        "Najpierw nazywamy przewody w środku układu: pe i er.",
-       sub="Weźmy układ z trzech bramek i wejścia: A = 1, B = 1, C = 0. "
+       sub="Weźmy układ z trzech bramek. Wejście A równe 1, wejście B równe 1, wejście C równe 0. "
            "Najpierw nazywamy przewody w środku układu: P i R.",
        add=[Figure(circuit(0), w=10, h=3.6, id="circ"),
             Text("Przepis: nazwij przewody → licz od wejść do wyjścia, bramka po bramce", size=26,
@@ -480,7 +480,7 @@ mow = [
      "Zbocze 1. X = 1. Y2 przyjmuje X, czyli 1. Y1 i Y0 przyjmują stare wartości, czyli zera. Stan 100."),
     ("Zbocze drugie. Iks nadal równa się jeden. Igrek dwa to jeden, igrek jeden dostaje stare igrek dwa, "
      "czyli jeden, a igrek zero stare igrek jeden, czyli zero. Stan jeden jeden zero.",
-     "Zbocze 2. X nadal = 1. Y2 = 1, Y1 dostaje stare Y2, czyli 1, a Y0 stare Y1, czyli 0. Stan 110."),
+     "Zbocze 2. X nadal równe 1. Y2 = 1, Y1 dostaje stare Y2, czyli 1, a Y0 stare Y1, czyli 0. Stan 110."),
     ("Zbocze trzecie. Iks równa się jeden. Jedynki przesuwają się dalej w prawo. Stan jeden jeden jeden.",
      "Zbocze 3. X = 1. Jedynki przesuwają się dalej w prawo. Stan 111."),
     ("Zbocze czwarte. Teraz iks równa się zero. Igrek dwa dostaje zero, a jedynki przesuwają się w prawo. "
@@ -488,7 +488,7 @@ mow = [
      "Zbocze 4. Teraz X = 0. Y2 dostaje zero, a jedynki przesuwają się w prawo. Stan 011."),
     ("Zbocze piąte. Iks znowu równa się jeden. Igrek dwa to jeden, igrek jeden dostaje stare zero, "
      "a igrek zero starą jedynkę. Stan jeden zero jeden.",
-     "Zbocze 5. X znowu = 1. Y2 = 1, Y1 dostaje stare 0, a Y0 starą jedynkę. Stan 101."),
+     "Zbocze 5. X znowu równe 1. Y2 = 1, Y1 dostaje stare 0, a Y0 starą jedynkę. Stan 101."),
 ]
 for k in range(1, 6):
     say, sub = mow[k - 1]

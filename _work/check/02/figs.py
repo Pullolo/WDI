@@ -552,6 +552,51 @@ def fig_t2023_rozw():
     save(fig, p("02-t2023a-z5-rozw.png"))
 
 
+def fig_zatrzask_bramki():
+    """Zatrzask D z bramek (jak na slajdzie W2 s16_3): ¬S = NAND(D, CL), ¬R = NAND(¬D, CL) + przerzutnik RS."""
+    fig, ax = new(9, 3.6)
+    n1 = gate(ax, "nand", 2.8, 3.0, inputs_y=[3.25, 2.75], L=1.4)
+    n2 = gate(ax, "nand", 2.8, 1.5, inputs_y=[1.75, 1.25], L=1.4)
+    # D i jego negacja
+    wire(ax, [(0, 3.25), n1["in"][0]]); text(ax, -0.3, 3.25, "D")
+    dot(ax, 0.5, 3.25)
+    wire(ax, [(0.5, 3.25), (0.5, 3.0)])
+    out = not_down(ax, 0.5, 3.0, h=0.7)
+    wire(ax, [out, (0.5, 1.25), n2["in"][1]])
+    # CL
+    wire(ax, [(1.55, 2.25), (2.1, 2.25)]); text(ax, 1.2, 2.25, "CL")
+    dot(ax, 2.1, 2.25)
+    wire(ax, [(2.1, 2.25), (2.1, 2.75), n1["in"][1]])
+    wire(ax, [(2.1, 2.25), (2.1, 1.75), n2["in"][0]])
+    # przerzutnik RS (jak 02-rs.png)
+    g3 = gate(ax, "nand", 5.7, 1.25, inputs_y=[1.5, 1.0], L=1.4)
+    g4 = gate(ax, "nand", 8.6, 2.6, inputs_y=[2.85, 2.35], L=1.4)
+    wire(ax, [n2["out"], (5.0, n2["out"][1]), (5.0, 1.5), g3["in"][0]])
+    wire(ax, [n1["out"], (7.8, n1["out"][1]), (7.8, 2.85), g4["in"][0]])
+    wire(ax, [g3["out"], (8.05, g3["out"][1]), (8.05, 2.35), g4["in"][1]])
+    q = (g4["out"][0] + 0.4, 2.6)
+    wire(ax, [g4["out"], q, (q[0] + 0.6, 2.6)]); dot(ax, *q)
+    text(ax, q[0] + 0.9, 2.6, "Q")
+    wire(ax, [q, (q[0], 0.35), (5.2, 0.35), (5.2, 1.0), g3["in"][1]])
+    ax.text(6.2, 3.35, r"$\overline{S}$", fontsize=16, ha="center", va="center", color=S.fg)
+    ax.text(4.75, 1.85, r"$\overline{R}$", fontsize=16, ha="center", va="center", color=S.fg)
+    text(ax, 3.5, 3.85, "NAND(D, CL)", size=11, color=S.accent, weight="normal")
+    text(ax, 3.5, 0.75, "NAND(¬D, CL)", size=11, color=S.accent, weight="normal")
+    text(ax, 8.2, 0.0, "przerzutnik RS", size=11, color=S.accent, weight="normal")
+    ax.set_xlim(-0.6, 11.4)
+    ax.set_ylim(-0.3, 4.2)
+    save(fig, p("02-zatrzask-bramki.png"))
+    # kontrola działania (iteracja do ustalenia się pętli RS)
+    from sim import NAND, NOT
+    for CL, D, q0, expect in ((0, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 1), (1, 1, 0, 1), (1, 0, 1, 0)):
+        s_, r_ = NAND(D, CL), NAND(NOT(D), CL)
+        q = q0
+        for _ in range(4):
+            qb = NAND(r_, q)
+            q = NAND(s_, qb)
+        assert q == expect, (CL, D, q0, q)
+
+
 if __name__ == "__main__":
     fig_bramki()
     fig_furtki()
@@ -573,3 +618,4 @@ if __name__ == "__main__":
             print(v, "t%d" % k, "Q:", q, "CL:", cl, "D:", d)
     print("OK")
     fig_t2023_rozw()
+    fig_zatrzask_bramki()

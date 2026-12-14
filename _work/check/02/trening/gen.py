@@ -691,7 +691,7 @@ def h4():
     save(fig, P("h4"))
     C = clock(1.0, 5, 1.0, 0.5)
     E = Wave(1, [1.7, 3.25])         # E = 0 na zboczach 2 i 3; E wraca do 1 w 3.25, gdy C = 1
-    X = Wave(0, [0.6, 1.6, 3.15])    # X: 1 na zboczu 1, 0 na zboczach 2 i 3, 1 od 3.15
+    X = Wave(0, [0.6, 1.6, 2.75])    # X: 1 na zboczu 1, 0 na zboczu 2, 1 od 2.75 (w połowie niskiego stanu C)
     tmark = 3.8
     fig, ax = new(10, 3.6)
     timing(ax, [("X", X), ("C", C), ("E", E)], 0, 6.1, tmark=tmark, xs=1.6, edges_of="C", mark_edges=False)

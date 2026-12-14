@@ -122,12 +122,14 @@ To spostrzeżenie bardzo upraszcza zadania: gdy na jednym wejściu AND widzisz 0
 ### Bramki wielowejściowe
 
 > **Wzór.** $\text{AND}(x_1, x_2, x_3, \dots) = 1$ ⇔ **każde** $x_i = 1$. $\text{OR}(x_1, x_2, x_3, \dots) = 0$ ⇔ **każde** $x_i = 0$.
+>
+> Znak ⇔ czytamy „wtedy i tylko wtedy, gdy”: AND daje 1 wtedy i tylko wtedy, gdy każde wejście jest jedynką.
 
 Trzywejściowy AND można zbudować z dwóch dwuwejściowych (quiz z wykładu): $\text{AND}(A, B, C) = \text{AND}(\text{AND}(A, B), C)$. Tak samo z OR.
 
 ### NAND — bramka, z której zrobisz wszystko
 
-Najpopularniejszy dawniej układ scalony **7400** (technologia TTL, ang. *Transistor-Transistor Logic*, Texas Instruments, 1962) zawierał cztery 2-wejściowe bramki NAND. Z samych NAND-ów da się zbudować każdą inną bramkę, np. NOT: **połącz oba wejścia NAND razem** — wtedy $\text{NAND}(A, A) = \overline{A \cdot A} = \overline{A}$.
+Na slajdzie pokazano układ scalony **7400** — „Quad 2-input NAND Gates”, czyli cztery 2-wejściowe bramki NAND w jednej obudowie — w technologii TTL (ang. *Transistor-Transistor Logic*, Texas Instruments, 1962). Z samych NAND-ów da się zbudować każdą inną bramkę, np. NOT: **połącz oba wejścia NAND razem** — wtedy $\text{NAND}(A, A) = \overline{A \cdot A} = \overline{A}$.
 
 ### Prawa De Morgana
 
@@ -185,6 +187,20 @@ Po polsku: „nie (A i B)” to to samo co „nie A lub nie B”. Z tego wynika 
 
 ## 2.4. Półsumator, sumator i sumator 4-bitowy
 
+### Po co to wszystko: architektura mikroprocesora
+
+Wykład zaczyna się od budowy komputera IBM PC: **mikroprocesor**, **pamięć** (ang. *memory*) i **urządzenia wejścia-wyjścia** (ang. *input-output devices*), połączone **magistralą systemową** (ang. *system bus*). W samym mikroprocesorze są:
+
+- **jednostka sterująca** (ang. *control unit*) — kieruje pracą procesora,
+- **licznik rozkazów** (ang. *instruction counter*) — adres następnej instrukcji,
+- **słowo stanu** (ang. *status word*) — kilka bitów opisujących wynik ostatniej operacji,
+- **rejestry** (ang. *registers*) — szybka pamięć na kilka liczb,
+- **jednostka arytmetyczno-logiczna** (ALU, ang. *arithmetic and logical unit*) — tu odbywa się liczenie.
+
+W tym rozdziale budujemy z bramek dwie z tych części: **układ, który dodaje** (sumator — serce ALU) i **rejestry** (sekcja 2.7). Szczegóły architektury — w rozdziale 03.
+
+### Problem: dodawanie
+
 Na wykładzie pytanie brzmiało: jak zbudować urządzenie, które **automatycznie dodaje dwie liczby dwójkowe**? Sumator 4-bitowy ma 8 wejść (A3 A2 A1 A0 i B3 B2 B1 B0) i wyjścia S3 S2 S1 S0 (suma). Budujemy go kolumna po kolumnie — dokładnie jak dodawanie pod kreską z sekcji 2.1.
 
 ### Półsumator (kolumna b0)
@@ -237,7 +253,12 @@ Jak policzyć $2 \cdot A + 3$? Bierzemy dwa sumatory 4-bitowe: pierwszy dostaje 
 
 ## 2.5. Bramka Toffoli i CNOT
 
-Na wykładzie pokazano też bramki **biochemiczne** (zbudowane z cząsteczek) i **kwantowe**. W komputerze kwantowym zamiast bitów są kubity (ang. *qubits*), a bramki muszą być **odwracalne** — z wyjść da się odtworzyć wejścia. Na teście bramki te występują w **wersji klasycznej**, czyli po prostu na zerach i jedynkach.
+Na wykładzie pokazano też dwa „egzotyczne” rodzaje bramek (ciekawostki — na teście ich nie było):
+
+- **Bramki biochemiczne** — bramka OR zbudowana z **żywych komórek** (Ausländer i in., 2014). Wejścia to dwa gazy: CO₂ i aldehyd octowy (AA); wyjście to **świecące zielone białko GFP** (ang. *Green Fluorescent Protein*). Komórki świecą, gdy jest choć jeden z gazów — dokładnie jak OR. Z takich komórek zbudowano nawet pełny sumator (2018).
+- **Bramki kwantowe** — działają na **kubitach** (ang. *qubits*). Kubit to para liczb zespolonych $\alpha$, $\beta$; stan $|0\rangle$ to para (1, 0), a $|1\rangle$ — para (0, 1). Pomiar kubitu daje 0 z prawdopodobieństwem $|\alpha|^2$ i 1 z prawdopodobieństwem $|\beta|^2$. Bramka kwantowa ma **tyle samo wyjść co wejść** i musi być **odwracalna** — z wyjść da się odtworzyć wejścia. Np. CNOT zamienia $|1\rangle, |1\rangle$ na $|1\rangle, |0\rangle$.
+
+Na teście pojawiają się **klasyczne odpowiedniki** bramek kwantowych, czyli te same bramki działające po prostu na zerach i jedynkach.
 
 > **Definicja.** **CNOT** (ang. *controlled NOT*, „sterowane NOT”) ma dwie linie: sterującą a i docelową x.
 > $$(a, x) \to (a,\ (a + x) \bmod 2) = (a,\ a \oplus x)$$
@@ -298,7 +319,11 @@ Zwykły klasyczny NOT też jest odwracalny: $x \to 1 - x$.
 | 1 | 0 | 2 | D2 |
 | 1 | 1 | 3 | D3 |
 
-Multiplekser bywa rysowany jako prostokąt albo trapez, z opisem „MUX”, „M” albo „Multiplekser”. Najprostszy jest **multiplekser 2→1** — dwa wejścia danych D0, D1 i jedna linia adresowa A:
+Multiplekser bywa rysowany jako prostokąt albo trapez, z opisem „MUX”, „M” albo „Multiplekser”.
+
+> **Uwaga!** Na slajdzie z **trapezowym** symbolem multipleksera wejścia są ułożone odwrotnie: **D3 na górze, D0 na dole**. Zawsze czytaj **etykiety** D0…D3 przy przewodach, a nie kolejność od góry.
+
+Najprostszy jest **multiplekser 2→1** — dwa wejścia danych D0, D1 i jedna linia adresowa A:
 
 ![Multiplekser 2→1: A = 0 daje Y = D0, A = 1 daje Y = D1](img/02-mux2.png)
 
@@ -335,7 +360,9 @@ Dekoder ustawia 1 tylko na jednym wyjściu Yk — więc **otwarta jest tylko jed
 
 ## 2.7. Przerzutniki i rejestry — układy z pamięcią
 
-Bramki nie pamiętają niczego: zmienisz wejście — natychmiast zmienia się wyjście. Żeby komputer mógł przechować liczbę, potrzebny jest układ z **pamięcią**.
+Bramki nie pamiętają niczego: zmienisz wejście — natychmiast zmienia się wyjście. Żeby komputer mógł przechować liczbę (np. w rejestrze), potrzebny jest układ z **pamięcią**.
+
+Na wykładzie pokazano historyczny przykład: **pamięć ferrytowa** (ang. *magnetic core memory*, lata 1955–1975). Każdy bit to mały pierścień ferrytowy (rdzeń) nawleczony na siatkę przewodów; namagnesowanie w jedną stronę oznacza 0, w drugą — 1. Dziś bit przechowuje układ zbudowany z bramek.
 
 > **Definicja.** **Układ sekwencyjny** (ang. *sequential circuit*) — wyjście zależy nie tylko od obecnych wejść, ale też od **historii** (tego, co było zapamiętane). Podstawowa „komórka pamięci” na 1 bit to **przerzutnik** (ang. *flip-flop*).
 
@@ -360,13 +387,32 @@ Skąd pamięć? Gdy $\overline{S} = \overline{R} = 1$, każda NAND działa jak N
 
 Na wykresie czasowym poziom wysoki = 1, niski = 0, czas płynie w prawo. Zbocze narastające to pionowa kreska „w górę”.
 
-### Zatrzask D i przerzutnik D wyzwalany zboczem
+### Przerzutnik RS z zegarem i zatrzask D z bramek
 
-Na wykładzie po przerzutniku RS pojawia się przerzutnik RS z zegarem, a z niego:
+**Przerzutnik RS z zegarem** (ang. *S-R flip-flop with clock signal*): przed przerzutnikiem RS stawiamy dwie bramki NAND — $\overline{S} = \text{NAND}(S, CL)$ i $\overline{R} = \text{NAND}(R, CL)$. Gdy CL = 0, obie NAND dają 1 (furtka zamknięta), więc przerzutnik **pamięta**. Gdy CL = 1, NAND-y działają jak NOT i przerzutnik reaguje na S i R.
+
+**Zatrzask D** powstaje z niego tak: zamiast dwóch wejść S i R jest **jedno wejście D**, a do drugiej bramki idzie jego negacja:
+$$\overline{S} = \text{NAND}(D, CL), \qquad \overline{R} = \text{NAND}(\overline{D}, CL)$$
+
+![Zatrzask D z bramek: dwie NAND z wejściami D, CL i ¬D, CL, a za nimi przerzutnik RS z dwóch NAND](img/02-zatrzask-bramki.png)
+
+| CL | D | $\overline{S}$ | $\overline{R}$ | Q |
+|---|---|---|---|---|
+| 0 | dowolne | 1 | 1 | bez zmian (pamięta) |
+| 1 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 |
+
+Czyli: gdy CL = 1, Q **powtarza D**; gdy CL = 0, Q się nie zmienia.
+
+> **Uwaga!** Slajd z tym schematem jest podpisany „D flip-flop”, ale układ działa jak **zatrzask** (Q podąża za D przez cały czas, gdy CL = 1). Kolejne slajdy rozróżniają: „D latch” (zatrzask) i „D flip-flop triggered with rising edge” (przerzutnik wyzwalany zboczem). Na teście „przerzutnik D” to zawsze ten drugi — z trójkącikiem przy CL.
+
+### Zatrzask a przerzutnik wyzwalany zboczem
+
+Zestawmy oba elementy:
 
 > **Definicja.** **Zatrzask D** (ang. *D latch*) ma wejście danych D i wejście zegarowe CL. Gdy **CL = 1**, wyjście Q **na bieżąco powtarza D**. Gdy CL = 0 — Q pamięta ostatnią wartość.
 
-> **Definicja.** **Przerzutnik D wyzwalany zboczem narastającym** (ang. *edge-triggered D flip-flop*) zapisuje D **tylko w chwili zbocza narastającego CL**: $Q := D$. Przez cały pozostały czas Q się nie zmienia, cokolwiek dzieje się z D.
+> **Definicja.** **Przerzutnik D wyzwalany zboczem narastającym** (ang. *edge-triggered D flip-flop*) zapisuje D **tylko w chwili zbocza narastającego CL**: $Q := D$ (znak := czytamy „przyjmuje wartość”: Q przyjmuje wartość D). Przez cały pozostały czas Q się nie zmienia, cokolwiek dzieje się z D.
 
 ![Symbole: zatrzask D (bez trójkącika) i przerzutnik D wyzwalany zboczem (trójkącik przy CL)](img/02-dff-symbol.png)
 
@@ -380,7 +426,7 @@ Różnicę widać na wykresie: zatrzask „przepuszcza” zmiany D przez cały c
 
 > **Zapamiętaj.**
 > 1. Liczą się **tylko zbocza narastające** CL (0 → 1). Zbocza opadające — ignorujesz.
-> 2. W chwili zbocza: **Q := D**, gdzie D to wartość **tuż przed zboczem**.
+> 2. W chwili zbocza: **Q := D** (Q przyjmuje wartość D), gdzie D to wartość **tuż przed zboczem**.
 > 3. Przerzutniki ze wspólnym zegarem przełączają się **jednocześnie** — każdy bierze D wyliczone ze **starych** wartości Q (sprzed zbocza).
 > 4. Między zboczami Q **stoi w miejscu**, nawet jeśli X i D się zmieniają.
 
@@ -394,7 +440,7 @@ Różnicę widać na wykresie: zatrzask „przepuszcza” zmiany D przez cały c
 
 ![Rejestr przesuwający z trzech przerzutników D: X → Y2 → Y1 → Y0, wspólny zegar C](img/02-t2025-z7-uklad.png)
 
-Dla tego układu: na każdym zboczu narastającym C nowe Y2 = X, nowe Y1 = stare Y2, nowe Y0 = stare Y1. Po k zboczach: Y2 = X z zbocza k, Y1 = X z zbocza k − 1, Y0 = X z zbocza k − 2.
+Dla tego układu: na każdym zboczu narastającym C nowe Y2 = X, nowe Y1 = stare Y2, nowe Y0 = stare Y1. Po k zboczach: Y2 = X ze zbocza k, Y1 = X ze zbocza k − 1, Y0 = X ze zbocza k − 2.
 
 ## 2.8. Wykresy czasowe — przepis krok po kroku
 
@@ -504,7 +550,7 @@ Przerzutniki na rysunku nie mają trójkącika przy CL. Traktujemy je jak przerz
 
 **Odpowiedź: Q0 = 0, Q1 = 1, Q2 = 1.** ✔ zgodne z oficjalną.
 
-> **Uwaga!** Gdyby nie założenie o czasie propagacji, przy G: 1 → 0 nowe Q1 = 1 mogłoby „zdążyć” do bramki AND, zanim G spadnie do 0 — wtedy CL0 dostałoby krótką szpilkę i Q0 zmieniłoby się na 1. Założenie z treści wyklucza takie sytuacje: **najpierw bramki, potem przerzutniki**.
+> **Uwaga!** Po co założenie o czasie propagacji? Gdyby przerzutnik był szybszy niż NOT-AND, to przy G: 0 → 1 nowe Q2 = 1 doszłoby do bramki AND (CL1), **zanim ¬G spadnie do 0**. Na CL1 = Q2 · ¬G pojawiłaby się krótka **szpilka** (impuls 0 → 1 → 0), więc Q1 := 1, a potem CL0 = Q1 · G = 1, więc Q0 := 1. Wynik byłby Q0 = 1, Q1 = 1, Q2 = 1 zamiast 0, 1, 1. Założenie z treści wyklucza taką szpilkę: **najpierw bramki, potem przerzutniki**. (Przy G: 1 → 0 szpilki na CL0 być nie może: Q1 zmienia się dopiero wskutek spadku G, a G dochodzi do bramki AND bezpośrednio, więc G = 0 jest tam wcześniej niż nowe Q1.)
 
 ### Test 2023-12-21, grupa B, zad. 5 — ten sam układ, inne nazwy
 
@@ -588,21 +634,21 @@ Tylko dla a = b = 1 bramki działają: pierwsza zmienia 0 na 1, druga z powrotem
 
 1. Bramka AND ma wejścia A i ¬B (NOT narysowany pionowo, od B w górę). Oznaczmy jej wyjście $\alpha = A \cdot \overline{B}$.
 2. **Górny multiplekser:** α idzie (przez kropkę) **do obu** wejść D0 i D1. Cokolwiek wybierze adres, wynik to α. Więc **D = α**.
-3. **Dolny multiplekser:** D0 = B, D1 = C, adres = C (linia C idzie od dołu do wejścia adresowego; mostek nad przewodem CL oznacza brak połączenia). Dla C = 0 wybrane D0 = B, dla C = 1 wybrane D1 = C = 1. Więc **CL = B gdy C = 0, a 1 gdy C = 1** — razem $CL = B + C$.
+3. **Dolny multiplekser:** D0 = B, D1 = C, adres = C (strzałka idzie prosto z linii C do wejścia adresowego). Linia C idzie też w górę, mostkiem nad przewodem CL, do adresu górnego M — bez znaczenia, bo oba jego wejścia to α. Dla C = 0 wybrane D0 = B, dla C = 1 wybrane D1 = C = 1. Więc **CL = B gdy C = 0, a 1 gdy C = 1** — razem $CL = B + C$.
 4. Y zmieni się z 0 na 1, gdy na CL pojawi się zbocze narastające (CL: 0 → 1), a D = 1 (tak to uzasadnił prowadzący: „musi być D = 1, CL = 1”).
-5. D = 1 ⇔ α = 1 ⇔ **A = 1 i B = 0**. Przy B = 0: CL = C, więc CL = 1 wymaga **C = 1**.
+5. D = 1 wtedy i tylko wtedy, gdy α = 1, czyli gdy **A = 1 i B = 0**. Przy B = 0: CL = C, więc CL = 1 wymaga **C = 1**.
 
 **Odpowiedź: A = 1, B = 0, C = 1.** ✔ zgodne z oficjalną. Symulator sprawdził wszystkie 8 kombinacji — to jedyne rozwiązanie.
 
 ### Egzamin poprawkowy 2024-02-19, zad. 1 — multiplekser
 
-> **Treść.** Dany jest multiplekser jak na rysunku (wszystkie wejścia danych D0–D3 są połączone z linią A1). Wpisz do tabelki wartości Y w zależności od A1, A0.
+> **Treść.** Dany jest następujący multiplekser (rysunek poniżej). Wpisz do tabelki wartości Y w zależności od A1, A0.
 >
 > **Odpowiedź oficjalna: Y = 0, 0, 1, 1.**
 
 ![Multiplekser 4→1, wejścia D0–D3 połączone przewodem z A1 (rysunek z egzaminu)](img/02-egzp2024-z1-oryg.png)
 
-**Rozwiązanie.** Multiplekser przepuszcza na Y wejście $D_k$, $k = (A_1 A_0)_2$. Ale **każde** wejście danych jest połączone z A1, więc którekolwiek zostanie wybrane, ma wartość A1. Zatem **Y = A1**.
+**Rozwiązanie.** Z rysunku: przewód od linii adresowej A1 idzie w lewo i w górę, i **wszystkie wejścia danych D0–D3 są do niego podłączone**. Multiplekser przepuszcza na Y wejście $D_k$, $k = (A_1 A_0)_2$. Ale **każde** wejście danych jest połączone z A1, więc którekolwiek zostanie wybrane, ma wartość A1. Zatem **Y = A1**.
 
 | A1 | A0 | wybrane wejście | Y |
 |---|---|---|---|
@@ -643,7 +689,7 @@ Tylko dla a = b = 1 bramki działają: pierwsza zmienia 0 na 1, druga z powrotem
 - **Zatrzask D:** Q = D, gdy CL = 1. **Przerzutnik D (trójkącik):** Q := D tylko na zboczu 0 → 1.
 - **Przepis A (wspólny zegar):** równania D → zbocza przed t, ponumeruj → X na każdym zboczu → tabelka ze starymi wartościami → liczba.
 - **Przepis B (CL z bramek):** przy każdej zmianie wejścia: bramki → które CL 0 → 1 → te Q := D (stare) → przelicz CL znowu.
-- **Rejestr przesuwający (X → Y2 → Y1 → Y0):** po k zboczach Y2, Y1, Y0 = X z zboczy k, k − 1, k − 2.
+- **Rejestr przesuwający (X → Y2 → Y1 → Y0):** po k zboczach Y2, Y1, Y0 = X ze zboczy k, k − 1, k − 2.
 
 ## 2.12. Trening
 
@@ -1160,7 +1206,7 @@ Równania: $D_2 = Y_1 \oplus Y_0$, $D_1 = Y_2$, $D_0 = Y_1$. Przed t jest 5 zboc
 
 ![Dwa przerzutniki D: D1 = X, D0 = Y1, oba CL = C AND E](img/02-tr-h4.png)
 
-![Przebiegi X, C i E; E wraca do 1 w środku trzeciego impulsu C](img/02-tr-h4-przebiegi.png)
+![Przebiegi X, C i E; X rośnie między drugim a trzecim impulsem C, E wraca do 1 w środku trzeciego impulsu C](img/02-tr-h4-przebiegi.png)
 
 <details><summary>Rozwiązanie</summary>
 
@@ -1168,10 +1214,10 @@ Przerzutniki reagują na zbocza narastające **sygnału CL = C · E**, nie sameg
 
 - **zbocze C nr 1** (E = 1): CL: 0 → 1 → zapis. X = 1 → Y1 := 1, Y0 := stare Y1 = 0 → **10**.
 - **zbocza C nr 2 i 3**: E = 0, więc CL = 0 — **nic się nie dzieje**.
-- **E: 0 → 1 w środku 3. impulsu C** (C = 1): CL = C · E zmienia się z 0 na 1 — to też jest **zbocze narastające CL**! X jest już 1 → Y1 := 1, Y0 := stare Y1 = 1 → **11**.
+- **E: 0 → 1 w środku 3. impulsu C** (C = 1): CL = C · E zmienia się z 0 na 1 — to też jest **zbocze narastające CL**! X jest już 1 (wzrosło wcześniej, między 2. a 3. impulsem C) → Y1 := 1, Y0 := stare Y1 = 1 → **11**.
 - Zbocze C nr 4 jest już po chwili t.
 
-**Odpowiedź: Y1Y0 = 11 = 3.** Dwie typowe pomyłki: liczenie zboczy samego C (wyjdzie 00 = 0) albo pominięcie zbocza wywołanego przez E (wyjdzie 10 = 2).
+**Odpowiedź: Y1Y0 = 11 = 3.** Dwie typowe pomyłki dają **10 = 2**: liczenie zboczy samego C (zbocza 1, 2, 3 z X = 1, 0, 1) albo pominięcie zbocza wywołanego przez E (zostaje tylko zbocze 1).
 
 </details>
 
