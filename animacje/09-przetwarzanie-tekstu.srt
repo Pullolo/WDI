@@ -1,0 +1,124 @@
+1
+00:00:00,000 --> 00:00:09,528
+Tekst to ciąg znaków. W języku C pojedynczy znak piszemy w apostrofach i ma typ char. W cudzysłowie mamy już napis, czyli tablicę znaków.
+
+2
+00:00:09,978 --> 00:00:15,210
+W Pythonie nie ma osobnego typu znak. Znak to po prostu napis o długości jeden.
+
+3
+00:00:15,660 --> 00:00:24,372
+Komputer przechowuje każdy znak jako liczbę, czyli kod ASCII. Cyfry, wielkie litery i małe litery leżą w tabeli po kolei.
+
+4
+00:00:24,822 --> 00:00:34,542
+Stąd dwie sztuczki. Znak siedem minus znak zero daje liczbę siedem. A różnica między małą i wielką literą wynosi zawsze trzydzieści dwa.
+
+5
+00:00:34,992 --> 00:00:47,160
+Funkcja getchar czyta jeden znak, a na końcu wejścia zwraca EOF. Taka pętla przechodzi przez całe wejście, więc na końcu w zmiennej last zostaje ostatni znak.
+
+6
+00:00:47,610 --> 00:00:55,770
+Zapis (char) to jawna konwersja typu, czyli rzutowanie. Bez niego kompilator i tak zamieni typ sam, niejawnie.
+
+7
+00:00:56,620 --> 00:01:02,812
+Wyrażenie regularne to wzorzec opisujący zbiór napisów. W Pythonie sprawdza je funkcja re.search.
+
+8
+00:01:03,262 --> 00:01:12,382
+Najważniejsze: re.search szuka pasującego fragmentu gdziekolwiek w napisie. Wystarczy jeden kawałek, reszta napisu może być dowolna.
+
+9
+00:01:12,832 --> 00:01:23,392
+Daszek przyklejony na początku wzorca oznacza początek napisu, a dolar na końcu oznacza koniec napisu. Gdy są oba, wzorzec musi opisać cały napis.
+
+10
+00:01:23,842 --> 00:01:37,594
+Teraz powtórzenia. Plus znaczy jeden lub więcej razy. Gwiazdka znaczy zero lub więcej razy. Znak zapytania: zero albo jeden raz. A liczby w nawiasie klamrowym podają, ile razy dokładnie.
+
+11
+00:01:38,044 --> 00:01:47,236
+Pułapka: wzorzec as* pasuje do każdego napisu, w którym jest choćby jedno a. Liter s może być zero.
+
+12
+00:01:47,686 --> 00:01:59,206
+Nawias kwadratowy oznacza zawsze dokładnie jeden znak ze zbioru. Minus między znakami tworzy zakres. Daszek na początku nawiasu odwraca zbiór: dowolny znak, którego tam nie ma.
+
+13
+00:01:59,656 --> 00:02:12,160
+Kropka to dowolny jeden znak. Żeby szukać prawdziwej kropki albo plusa, stawiamy przed nimi ukośnik wsteczny. Kreska pionowa oznacza alternatywę, a nawiasy okrągłe tworzą grupę.
+
+14
+00:02:13,010 --> 00:02:23,738
+Rozwiążmy zadanie szóste z testu z dwa tysiące dwudziestego piątego roku. Mamy pięć napisów i dwa wzorce. Liczymy, ile napisów pasuje do każdego z nich.
+
+15
+00:02:24,188 --> 00:02:37,196
+Pierwszy wzorzec czytamy tak: od początku napisu jeden znak, który nie jest cyfrą od zera do siedmiu, a zaraz po nim co najmniej jedna cyfra od zera do siedmiu. Dolara nie ma, więc dalej może być cokolwiek.
+
+16
+00:02:37,646 --> 00:02:39,494
+Sprawdzamy napisy po kolei.
+
+17
+00:02:39,944 --> 00:02:45,344
+Minus trzydzieści siedem: minus nie jest cyfrą, potem trzy i siedem. Pasuje.
+
+18
+00:02:45,794 --> 00:02:49,874
+Iks jeden: litera iks, potem jedynka. Pasuje.
+
+19
+00:02:50,324 --> 00:02:56,204
+Kropka pięć: kropka w napisie to zwykły znak spoza cyfr, potem piątka. Pasuje.
+
+20
+00:02:56,654 --> 00:03:03,278
+Plus jeden e jeden: plus, potem jedynka. Reszta nie ma znaczenia, bo brak dolara. Pasuje.
+
+21
+00:03:03,728 --> 00:03:11,048
+Sześć plus pięć: pierwszy znak sześć jest cyfrą od zera do siedmiu, a tego wzorzec zabrania. Nie pasuje.
+
+22
+00:03:11,498 --> 00:03:15,962
+Pasują cztery napisy: count1 = 4.
+
+23
+00:03:16,412 --> 00:03:28,604
+Drugi wzorzec: znak plus albo minus, potem co najmniej jedna cyfra od zera do siedmiu, i dolar, czyli koniec napisu. Daszka nie ma, więc ten fragment może zaczynać się w dowolnym miejscu.
+
+24
+00:03:29,054 --> 00:03:30,806
+Znowu napis po napisie.
+
+25
+00:03:31,256 --> 00:03:36,128
+Minus trzydzieści siedem: minus i cyfry aż do końca. Pasuje.
+
+26
+00:03:36,578 --> 00:03:41,210
+Iks jeden: nie ma ani plusa, ani minusa. Nie pasuje.
+
+27
+00:03:41,660 --> 00:03:45,236
+Kropka pięć: kropka to nie plus. Nie pasuje.
+
+28
+00:03:45,686 --> 00:03:53,726
+Plus jeden e jeden: po plusie jest jedynka, ale potem litera e, więc cyfry nie dochodzą do końca. Nie pasuje.
+
+29
+00:03:54,176 --> 00:03:58,160
+Sześć plus pięć: na końcu jest plus pięć. Pasuje.
+
+30
+00:03:58,610 --> 00:04:09,122
+Pasują dwa napisy: count2 = 2. print wypisuje elementy oddzielone spacjami: 4 , 2
+
+31
+00:04:09,972 --> 00:04:22,116
+Zapamiętaj: re.search szuka gdziekolwiek, ^ i $ przypinają wzorzec do początku i końca, a nawias kwadratowy to zawsze jeden znak. ^ w nawiasie znaczy: nie te znaki.
+
