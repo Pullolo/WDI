@@ -333,7 +333,22 @@ jg pet
 printReg ax"""
 sol = [x for x in range(1000) if run(H6, {"cx": x})[0] == ["ax = 0024"]]
 print("H6 rozwiązania (<1000):", sol); assert sol == [8]
-sol_all = [x for x in range(65536) if run(H6, {"cx": x})[0] == ["ax = 0024"]]
-print("   H6 wszystkie 0..FFFF:", [f"{s:X}" for s in sol_all])
+# dodatkowo: wzór n(n+1)/2 dla n=1..999 (niezależnie od symulatora)
+assert [n for n in range(1, 1000) if (n * (n + 1) // 2) % 65536 == 36] == [8]
 task("H6", H6, {"cx": 8}, regs=("ax", "cx"), expect_out=["ax = 0024"])
 print("\nWSZYSTKO OK")
+
+# Zad. 20 — wariant z jne zamiast jg: pętla nieskończona (CX zawsze nieparzyste)
+try:
+    run("""mov cx, 9
+mov ax, 0
+pet: add ax, 3
+sub cx, 2
+cmp cx, 0
+jne pet""", max_steps=500000)
+    raise SystemExit("!!! oczekiwano pętli nieskończonej")
+except Exception as e:
+    print("OK  zad.20 wariant jne:", e)
+# Zad. 15: brzegi
+assert run(P8, {"ax": 12})[0] == ["cx = 0004"] and run(P8, {"ax": 16})[0] == ["cx = 0006"]
+print("OK  zad.15 brzegi (12 -> 4 obroty, 16 -> 6)")
