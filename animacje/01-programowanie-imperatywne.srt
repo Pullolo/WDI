@@ -1,0 +1,128 @@
+1
+00:00:00,000 --> 00:00:05,688
+Program imperatywny to ciąg poleceń dla komputera, wykonywanych po kolei, od góry do dołu.
+
+2
+00:00:06,138 --> 00:00:12,114
+Zmienna to kawałek pamięci z nazwą. Jak szuflada z etykietą, w której leży jedna liczba.
+
+3
+00:00:12,564 --> 00:00:19,308
+Przypisanie c równa się a plus b znaczy: zajrzyj do a i do b, dodaj, i włóż wynik do szuflady c.
+
+4
+00:00:19,758 --> 00:00:29,046
+Uwaga: znak równości to nie równanie, tylko rozkaz. Najpierw liczymy prawą stronę, potem wpisujemy wynik do zmiennej po lewej.
+
+5
+00:00:29,896 --> 00:00:37,984
+Oto ten sam program z wykładu w dwóch językach. Liczy, ile gęsi jest na farmie, gdy znamy liczbę głów H i nóg L.
+
+6
+00:00:38,434 --> 00:00:50,818
+W C najpierw jest #include, czyli dołączenie biblioteki wejścia i wyjścia, a program zaczyna się od funkcji main. Zmienne trzeba zadeklarować, na przykład jako int, czyli liczby całkowite.
+
+7
+00:00:51,268 --> 00:01:00,916
+Wczytanie liczby: w C scanf z %d i ampersandem przed nazwą zmiennej, czyli jej adresem. W Pythonie input(), zamienione na liczbę przez int().
+
+8
+00:01:01,366 --> 00:01:12,766
+Wypisanie: w C printf, gdzie %d zostaje zastąpione liczbą. W Pythonie print, który sam wstawia spacje. Dla 4 głów i 10 nóg wynik to 3 gęsi.
+
+9
+00:01:13,216 --> 00:01:24,256
+Zauważ: w C jest L/2, a w Pythonie L//2. To jest dzielenie całkowite. Zaraz zobaczysz, czemu to ważne.
+
+10
+00:01:25,106 --> 00:01:34,082
+W C / na dwóch liczbach całkowitych obcina ułamek. 17/5 to 3. Reszta, czyli modulo (%), to 2.
+
+11
+00:01:34,532 --> 00:01:42,764
+W Pythonie / daje zawsze ułamek, a dzielenie całkowite to //. 1/2 w C to 0!
+
+12
+00:01:43,214 --> 00:01:48,686
+Najgroźniejsze są liczby ujemne. Minus siedem przez dwa to minus trzy i pół.
+
+13
+00:01:49,136 --> 00:01:58,904
+C obcina w stronę zera, więc wychodzi minus trzy, a reszta minus jeden. Python zaokrągla w dół, więc wychodzi minus cztery, a reszta plus jeden.
+
+14
+00:01:59,354 --> 00:02:10,538
+Sprawdzaj zawsze równością: liczba równa się iloraz razy dzielnik plus reszta. Minus trzy razy dwa minus jeden daje minus siedem. Minus cztery razy dwa plus jeden też.
+
+15
+00:02:11,388 --> 00:02:20,412
+Pętla while wykonuje swoje ciało, dopóki warunek jest prawdziwy. Prześledźmy algorytm Euklidesa z wykładu dla 12 i 42.
+
+16
+00:02:20,862 --> 00:02:29,142
+Dwanaście różne od czterdziestu dwóch. A nie jest większe, więc od b odejmujemy a. B równa się trzydzieści.
+
+17
+00:02:29,592 --> 00:02:32,472
+Znowu różne, b równa się osiemnaście.
+
+18
+00:02:32,922 --> 00:02:35,682
+I jeszcze raz: b równa się sześć.
+
+19
+00:02:36,132 --> 00:02:41,172
+Teraz a jest większe, więc od a odejmujemy b. A równa się sześć.
+
+20
+00:02:41,622 --> 00:02:52,086
+Sześć równa się sześć, warunek jest fałszywy, pętla się kończy. Cztery obroty, program wypisuje sześć. Jeden wiersz tabelki to jeden obrót pętli.
+
+21
+00:02:52,936 --> 00:03:01,984
+Tablica to rząd ponumerowanych szuflad. Numeracja zawsze od zera, więc tablica o dziesięciu elementach ma indeksy od zera do dziewięciu.
+
+22
+00:03:02,434 --> 00:03:10,594
+Pułapka z testu: w C sizeof podaje rozmiar w bajtach, nie liczbę elementów. Liczba int zajmuje 4 bajty.
+
+23
+00:03:11,444 --> 00:03:17,684
+Zadanie z egzaminu: jaką liczbę trzeba podać na wejściu, żeby program wypisał „YES”?
+
+24
+00:03:18,134 --> 00:03:27,038
+Najpierw pętla for wypełnia tablicę F dla i od dwóch do dziewięciu. Każdy element to suma dwóch poprzednich. To ciąg Fibonacciego.
+
+25
+00:03:27,488 --> 00:03:33,632
+Potem scanf wczytuje n, a warunek porównuje 3·n+10 z F[n].
+
+26
+00:03:34,082 --> 00:03:48,986
+Indeks może być tylko od zera do dziewięciu, więc po prostu sprawdzamy wszystkie. Wypisujemy tablicę F: jeden, jeden, dwa, trzy, pięć, osiem, trzynaście, dwadzieścia jeden, trzydzieści cztery, pięćdziesiąt pięć.
+
+27
+00:03:49,436 --> 00:03:55,772
+Pod spodem trzy n plus dziesięć: dziesięć, trzynaście, szesnaście i tak dalej, co trzy.
+
+28
+00:03:56,222 --> 00:04:06,062
+Szukamy kolumny, w której obie liczby są równe. Dla n równego osiem: F to trzydzieści cztery i trzy razy osiem plus dziesięć to też trzydzieści cztery.
+
+29
+00:04:06,512 --> 00:04:12,248
+Dla mniejszych n Fibonacci jest za mały, dla dziewięciu już za duży. Odpowiedź: osiem.
+
+30
+00:04:13,098 --> 00:04:23,802
+Zapamiętaj trzy rzeczy. Pierwsza: dzielenie całkowite. W C / na intach obcina do zera, Python z // zaokrągla w dół.
+
+31
+00:04:24,252 --> 00:04:28,884
+Druga: sizeof to bajty, a indeksy tablicy zaczynają się od zera.
+
+32
+00:04:29,334 --> 00:04:39,798
+Trzecia: każdy program śledź tabelką zmiennych, wiersz po wierszu. A gdy pytają o wejście, sprawdź wszystkie możliwości i podaj wszystkie pasujące.
+
