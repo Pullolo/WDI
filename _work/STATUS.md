@@ -9,14 +9,14 @@ weryfikacja wielokrotna; push postępów na GitHub; auto-wznawianie (scheduled t
 | Rozdział | Autor | Recenzja 1 | Poprawki | Recenzja 2 / spot-check koordynatora | Animacja |
 |---|---|---|---|---|---|
 | 01 imperatywne | - | - | - | - | - |
-| 02 układy cyfrowe | - | - | - | - | - |
-| 03 asembler | - | - | - | - | - |
+| 02 układy cyfrowe | w toku | - | - | - | - |
+| 03 asembler | w toku | - | - | - | - |
 | 04 stos/podprogramy | - | - | - | - | - |
 | 05 rekurencja/rekordy | - | - | - | - | - |
 | 06 klasy/listy/kopiec | - | - | - | - | - |
 | 07 złożoność | - | - | - | - | - |
 | 08 liczby rzeczywiste | - | - | - | - | - |
 | 09 tekst/regex | - | - | - | - | - |
-| 10 dawne testy | - | - | - | - | n/d |
+| 10 dawne testy | koordynator (gotowe, odpowiedzi przeliczone gcc/python/asm_sim) | - | - | - | n/d |
 | 11 zestawy ćwiczeniowe | - | - | - | - | n/d |
 | 00 jak zdać + build HTML | - | | | | |

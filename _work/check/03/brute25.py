@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0, r"E:/BigProjects/learning-wdi/_work/tools")
+import sys; sys.path.insert(0, "/home/user/WDI/_work/tools")
 from asm_sim import run
 src = open("t25_z3.asm", encoding="utf-8").read()
 sols = []

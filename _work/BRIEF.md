@@ -164,3 +164,17 @@ Każdy plik PDF zaczyna się powtórką poprzedniego wykładu — **sam ustal do
 
 Dodatkowo (osobni autorzy): `10-testy-z-lat-ubieglych` (wszystkie dawne testy rozwiązane, w kolejności testów) oraz
 `11-zestawy-cwiczeniowe` (nowe pełne zestawy próbne w formacie testu z kluczem i rozwiązaniami).
+
+## Mapa zadań z dawnych testów → rozdział (zadania poza zakresem 1–9 pomijamy)
+
+| Test | Zadanie → rozdział |
+|------|--------------------|
+| 2022-12-15 A | z1 tablica prawdy układu → 02; z2 asembler `cmp/je/jle/call/jmp` → 04 (pętle/skoki także 03); z3 Python rekurencja + funkcja jako parametr (`a=print`) → 05; z5 C tablica `mem`, `sizeof` → 01; z4, z6 AWK → **poza zakresem** |
+| 2023-12-21 A i B | z1 `union` IEEE 754 → 08; z2 asembler `call/ret`, SI i SP → 04; z3a liczba cyfr O(log K), z3b NWD przez odejmowanie O(10^n) → 07; z5 przerzutniki D + bramki NOT-AND + przebieg G → 02; z6 Python rekurencja z funkcją jako parametrem → 05; z4 AWK → **poza zakresem** |
+| 2024-12-19 A | z1 bramki Toffoli → 02; z2 asembler SP, `push`, `call` → 04; z3 Python `re.search` na liniach asemblera → 09 (wynik liczony asemblerem — odsyłacz do 04); z4 Horner w Pythonie z 1e300 → 08; z5 sterta max-heap, złożoność `Min` → 07 (kopiec — także 06); z6 SQL, z7 gramatyka, z8 drzewo decyzyjne → **poza zakresem** |
+| 2025-12-19 | z1 rekurencja Fibonacci + funkcja jako parametr → 05; z2 złożoność problemu → 07; z3 asembler `push/pop/mul`, AX=0 → BX → 03; z4 `union` IEEE 754 → 08; z5 wskaźniki C + dzielenie całkowite → 04 (wskaźniki); z6 `re.search` → 09; z7 przerzutniki D + przebieg → 02 |
+| Egzamin 1 (2024) | z1 `union` IEEE 754 → 08; z2 asembler `call/ret/pop`, SP → 04; z4 multipleksery + przerzutnik D → 02; z6 kopiec w Pythonie, licznik `Count` → 06; z3, z5 AWK → **poza zakresem** (z5 część asemblerowa opcjonalnie jako trening w 04) |
+| Egzamin poprawkowy 2024-02-16 | z1 multiplekser → 02; z2 C tablica Fibonacciego + `scanf` → 01; z3a/z3b asembler `div`, reszta, `and ax,1` → 03; z5 IEEE 754 bit znaku `xor dx,0x8000` → 08 (instrukcje bitowe — także 03); z4 AWK, z6 semafory → **poza zakresem** |
+
+Uzasadnienia prowadzącego: `_work/txt/zerowka_2023_2024__Test-231221-A-Explain.txt`, `_work/txt/egzamin_Egz-1-Justification.txt`,
+`_work/txt/egzamin_Egz-Popr-JUSTIFICATION-240219.txt` (odpowiedzi do Egzaminu 1 są w pliku Justification).
