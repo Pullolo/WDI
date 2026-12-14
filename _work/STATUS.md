@@ -10,7 +10,7 @@ weryfikacja wielokrotna; push postępów na GitHub; auto-wznawianie (scheduled t
 |---|---|---|---|---|---|
 | 01 imperatywne | - | - | - | - | - |
 | 02 układy cyfrowe | gotowe (28 zad. tren., film 5:14) | - | - | - | - |
-| 03 asembler | gotowe (29 zad. tren., film 5:38) | - | - | - | - |
+| 03 asembler | gotowe (29 zad. tren., film 5:38) | DO POPRAWY (0 kryt., 3 ważne) | w toku | - | - |
 | 04 stos/podprogramy | - | - | - | - | - |
 | 05 rekurencja/rekordy | - | - | - | - | - |
 | 06 klasy/listy/kopiec | - | - | - | - | - |
