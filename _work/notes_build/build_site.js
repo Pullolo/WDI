@@ -103,7 +103,7 @@ function main() {
       `<span class="home-note">${esc(c.desc)}</span><span class="meta">${meta}</span></a>`;
   }).join("\n");
   const home = `<div class="hero"><h1>Wprowadzenie do informatyki</h1>
-<p>Notatki na test z WDI (tematy 1–10): teoria od zera, przepisy krok po kroku, wszystkie dawne testy z rozwiązaniami, arkusze próbne, ściągi i animacje z lektorem.</p>
+<p>Notatki na test z WDI (tematy 1–9): teoria od zera, przepisy krok po kroku, wszystkie dawne testy z rozwiązaniami, arkusze próbne, ściągi i animacje z lektorem.</p>
 <div class="home-progress"><div></div></div></div>
 <p class="home-note">Zacznij od rozdziału 0 (jak się uczyć), potem idź po kolei. Zaznaczaj „Rozdział przerobiony” na dole każdej strony — postęp zapisuje się w przeglądarce.</p>
 <div class="cards">${cards}</div>`;
