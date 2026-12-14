@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Klasy, listy i kopiec — WDI</title>
+<script>try{const t=localStorage.getItem('wdi-theme'); if(t) document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="06-klasy-listy-kopiec">
+<div id="readbar"></div>
+<button id="menu-btn" onclick="document.querySelector('nav.toc').classList.toggle('show')">☰ Spis treści</button>
+<div class="layout">
+<nav class="toc">
+  <div class="brand"><a href="index.html">Wprowadzenie do informatyki</a></div>
+  <div class="sub">Notatki na test (tematy 1–9) · 2026-12-14</div>
+  <input id="toc-search" type="search" placeholder="Szukaj w spisie (Enter = na stronie)…" autocomplete="off">
+  <div class="tools">
+    <button id="btn-sol" type="button">Pokaż wszystkie rozwiązania</button>
+    <button id="btn-theme" type="button" title="Przełącz motyw jasny/ciemny">◐</button>
+  </div>
+  <div class="progress-txt" id="progress-txt"></div>
+  <ul id="toc-list"><li class="t1" data-ch="00-jak-zdac"><a href="00-jak-zdac.html">0. Jak zdać test z WDI — instrukcja obsługi tych notatek</a><ul><li class="t2"><a href="00-jak-zdac.html#jak-wyglada-test">Jak wygląda test</a></li><li class="t2"><a href="00-jak-zdac.html#plan-nauki-gdy-zostaly-1-2-dni">Plan nauki (gdy zostały 1–2 dni)</a></li><li class="t2"><a href="00-jak-zdac.html#zlote-zasady-na-tescie">Złote zasady na teście</a></li><li class="t2"><a href="00-jak-zdac.html#jak-czytac-te-notatki">Jak czytać te notatki</a></li></ul></li><li class="t1" data-ch="01-programowanie-imperatywne"><a href="01-programowanie-imperatywne.html">1. Programowanie imperatywne: C i Python od zera</a><ul><li class="t2"><a href="01-programowanie-imperatywne.html#1-2-najprostszy-program-tylko-wypisywanie">1.2. Najprostszy program: tylko wypisywanie</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-3-zmienne-typy-przypisanie">1.3. Zmienne, typy, przypisanie</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-4-operatory-arytmetyczne-i-ich-priorytet">1.4. Operatory arytmetyczne i ich priorytet</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-5-dzielenie-calkowite-i-reszta-najwazniejsza-pulapka">1.5. Dzielenie całkowite i reszta — NAJWAŻNIEJSZA PUŁAPKA</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-6-wejscie-scanf-i-input">1.6. Wejście: scanf i input</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-7-warunki-porownania-if-else">1.7. Warunki: porównania, &amp;amp;&amp;amp;, ||, !, if/else, ?:</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-8-petle-while-i-for">1.8. Pętle: while i for</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-9-proste-tablice">1.9. Proste tablice</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-10-proste-funkcje">1.10. Proste funkcje</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-11-przepisy">1.11. Przepisy</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-12-programowanie-deklaratywne-prolog">1.12. Programowanie deklaratywne (Prolog)</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-13-zadania-z-dawnych-testow">1.13. Zadania z dawnych testów</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-14-typowe-bledy-i-pulapki">1.14. Typowe błędy i pułapki</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-15-sciaga">1.15. Ściąga</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-16-trening">1.16. Trening</a></li></ul></li><li class="t1" data-ch="02-uklady-cyfrowe"><a href="02-uklady-cyfrowe.html">2. Układy cyfrowe</a><ul><li class="t2"><a href="02-uklady-cyfrowe.html#2-2-bramki-logiczne">2.2. Bramki logiczne</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-3-jak-policzyc-wyjscie-ukladu-z-bramek">2.3. Jak policzyć wyjście układu z bramek</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-4-polsumator-sumator-i-sumator-4-bitowy">2.4. Półsumator, sumator i sumator 4-bitowy</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-5-bramka-toffoli-i-cnot">2.5. Bramka Toffoli i CNOT</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-6-multiplekser-i-dekoder">2.6. Multiplekser i dekoder</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-7-przerzutniki-i-rejestry-uklady-z-pamiecia">2.7. Przerzutniki i rejestry — układy z pamięcią</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-8-wykresy-czasowe-przepis-krok-po-kroku">2.8. Wykresy czasowe — przepis krok po kroku</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-9-zadania-z-dawnych-testow">2.9. Zadania z dawnych testów</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-10-typowe-bledy-i-pulapki">2.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-11-sciaga">2.11. Ściąga</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-12-trening">2.12. Trening</a></li></ul></li><li class="t1" data-ch="03-asembler"><a href="03-asembler.html">3. Komputer i asembler 8086</a><ul><li class="t2"><a href="03-asembler.html#3-2-rejestry-procesora-8086">3.2. Rejestry procesora 8086</a></li><li class="t2"><a href="03-asembler.html#3-3-instrukcje-mov-add-sub-oraz-inc-dec-neg">3.3. Instrukcje mov, add, sub (oraz inc, dec, neg)</a></li><li class="t2"><a href="03-asembler.html#3-4-arytmetyka-16-bitowa-przepelnienie-i-liczby-ujemne-kod-u2">3.4. Arytmetyka 16-bitowa: przepełnienie i liczby ujemne (kod U2)</a></li><li class="t2"><a href="03-asembler.html#3-5-mnozenie-i-dzielenie-mul-div-i-para-dx-ax">3.5. Mnożenie i dzielenie: mul, div i para DX:AX</a></li><li class="t2"><a href="03-asembler.html#3-6-porownania-i-skoki-cmp-flagi-sf-i-zf-je-jne-jg-jl-jng-jnl-jmp">3.6. Porównania i skoki: cmp, flagi SF i ZF, je/jne/jg/jl/jng/jnl, jmp</a></li><li class="t2"><a href="03-asembler.html#3-7-petle-w-asemblerze">3.7. Pętle w asemblerze</a></li><li class="t2"><a href="03-asembler.html#3-8-push-i-pop-przechowanie-rejestrow-minimum">3.8. push i pop — przechowanie rejestrów (minimum)</a></li><li class="t2"><a href="03-asembler.html#3-9-wykonanie-symboliczne-jaka-byla-wartosc-poczatkowa">3.9. Wykonanie symboliczne — „jaka była wartość początkowa?”</a></li><li class="t2"><a href="03-asembler.html#3-10-maszyna-turinga">3.10. Maszyna Turinga</a></li><li class="t2"><a href="03-asembler.html#3-11-przepisy-krok-po-kroku">3.11. Przepisy krok po kroku</a></li><li class="t2"><a href="03-asembler.html#3-12-zadania-z-dawnych-testow">3.12. Zadania z dawnych testów</a></li><li class="t2"><a href="03-asembler.html#3-13-typowe-bledy-i-pulapki">3.13. Typowe błędy i pułapki</a></li><li class="t2"><a href="03-asembler.html#3-14-sciaga">3.14. Ściąga</a></li><li class="t2"><a href="03-asembler.html#3-15-trening">3.15. Trening</a></li></ul></li><li class="t1" data-ch="04-stos-i-podprogramy"><a href="04-stos-i-podprogramy.html">4. Stos, podprogramy i wskaźniki</a><ul><li class="t2"><a href="04-stos-i-podprogramy.html#4-2-stos-sprzetowy-procesora-i-rejestr-sp">4.2. Stos sprzętowy procesora i rejestr SP</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-3-podprogramy-call-i-ret">4.3. Podprogramy: call i ret</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-4-parametry-podprogramow-przez-wartosc-i-przez-referencje">4.4. Parametry podprogramów: przez wartość i przez referencję</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-5-wskazniki-w-c-i">4.5. Wskaźniki w C: &amp;amp; i *</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-6-przepisy-krok-po-kroku">4.6. Przepisy krok po kroku</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-7-zadania-z-dawnych-testow">4.7. Zadania z dawnych testów</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-8-typowe-bledy-i-pulapki">4.8. Typowe błędy i pułapki</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-9-sciaga">4.9. Ściąga</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-10-trening">4.10. Trening</a></li></ul></li><li class="t1" data-ch="05-rekurencja-rekordy-pamiec"><a href="05-rekurencja-rekordy-pamiec.html">5. Rekurencja, funkcje jako parametry, rekordy i pamięć</a><ul><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-2-funkcja-jako-parametr">5.2. Funkcja jako parametr</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-3-przepisy-jak-rozwiazac-zadanie-co-wypisze-program">5.3. Przepisy: jak rozwiązać zadanie „co wypisze program”</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-4-wiecej-o-petlach-ang-more-on-loops">5.4. Więcej o pętlach (ang. More on loops)</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-5-rekordy-struct-w-c">5.5. Rekordy: struct w C</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-6-slowniki-w-pythonie">5.6. Słowniki w Pythonie</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-7-dynamiczna-alokacja-pamieci">5.7. Dynamiczna alokacja pamięci</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-8-klasy-jako-moduly-programowe-wstep">5.8. Klasy jako moduły programowe (wstęp)</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-9-zadania-z-dawnych-testow">5.9. Zadania z dawnych testów</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-10-typowe-bledy-i-pulapki">5.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-11-sciaga">5.11. Ściąga</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-12-trening">5.12. Trening</a></li></ul></li><li class="t1 current open" data-ch="06-klasy-listy-kopiec"><a href="06-klasy-listy-kopiec.html">6. Klasy, listy i kopiec</a><ul><li class="t2"><a href="#6-2-dziedziczenie">6.2. Dziedziczenie</a></li><li class="t2"><a href="#6-3-listy-w-pythonie">6.3. Listy w Pythonie</a></li><li class="t2"><a href="#6-4-listy-w-c-lista-wskaznikowa">6.4. Listy w C (lista wskaźnikowa)</a></li><li class="t2"><a href="#6-5-kopiec-sterta-ang-heap">6.5. Kopiec (sterta, ang. heap)</a></li><li class="t2"><a href="#6-6-przepisy">6.6. Przepisy</a></li><li class="t2"><a href="#6-7-zadania-z-dawnych-testow">6.7. Zadania z dawnych testów</a></li><li class="t2"><a href="#6-8-typowe-bledy-i-pulapki">6.8. Typowe błędy i pułapki</a></li><li class="t2"><a href="#6-9-sciaga">6.9. Ściąga</a></li><li class="t2"><a href="#6-10-trening">6.10. Trening</a></li></ul></li><li class="t1" data-ch="07-zlozonosc"><a href="07-zlozonosc.html">7. Złożoność obliczeniowa</a><ul><li class="t2"><a href="07-zlozonosc.html#7-2-notacja-duze-o">7.2. Notacja „duże O”</a></li><li class="t2"><a href="07-zlozonosc.html#7-3-zlozonosc-algorytmu-rodzaje">7.3. Złożoność algorytmu — rodzaje</a></li><li class="t2"><a href="07-zlozonosc.html#7-4-jak-liczyc-kroki-typowe-konstrukcje">7.4. Jak liczyć kroki — typowe konstrukcje</a></li><li class="t2"><a href="07-zlozonosc.html#7-5-kopiec-wstawianie-i-usuwanie-w-m">7.5. Kopiec: wstawianie i usuwanie w O(logn)</a></li><li class="t2"><a href="07-zlozonosc.html#7-6-rozmiar-danych-to-liczba-cyfr">7.6. Rozmiar danych to liczba cyfr</a></li><li class="t2"><a href="07-zlozonosc.html#7-7-zlozonosc-problemu">7.7. Złożoność problemu</a></li><li class="t2"><a href="07-zlozonosc.html#7-8-przepisy">7.8. Przepisy</a></li><li class="t2"><a href="07-zlozonosc.html#7-9-zadania-z-dawnych-testow">7.9. Zadania z dawnych testów</a></li><li class="t2"><a href="07-zlozonosc.html#7-10-typowe-bledy-i-pulapki">7.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="07-zlozonosc.html#7-11-sciaga">7.11. Ściąga</a></li><li class="t2"><a href="07-zlozonosc.html#7-12-trening">7.12. Trening</a></li></ul></li><li class="t1" data-ch="08-liczby-rzeczywiste"><a href="08-liczby-rzeczywiste.html">8. Liczby rzeczywiste i metody numeryczne</a><ul><li class="t2"><a href="08-liczby-rzeczywiste.html#8-2-ulamki-dwojkowe">8.2. Ułamki dwójkowe</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-3-zapis-zmiennoprzecinkowy-znak-cecha-mantysa">8.3. Zapis zmiennoprzecinkowy: znak, cecha, mantysa</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-4-standard-ieee-754-pojedyncza-precyzja-float">8.4. Standard IEEE 754 — pojedyncza precyzja (float)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-5-union-i-kolejnosc-bajtow-little-endian">8.5. union i kolejność bajtów (little-endian)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-6-niedomiar-nadmiar-i-stabilnosc-numeryczna">8.6. Niedomiar, nadmiar i stabilność numeryczna</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-7-wielomiany-funkcja-power-a-schemat-hornera">8.7. Wielomiany: funkcja Power a schemat Hornera</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-8-metoda-newtona-i-algorytm-herona-m">8.8. Metoda Newtona i algorytm Herona (a​)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-9-szereg-maclaurina-m-i-m">8.9. Szereg Maclaurina: ex i cosx</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-10-przepisy-krok-po-kroku">8.10. Przepisy krok po kroku</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-11-zadania-z-dawnych-testow">8.11. Zadania z dawnych testów</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-12-typowe-bledy-i-pulapki">8.12. Typowe błędy i pułapki</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-13-sciaga">8.13. Ściąga</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-14-trening">8.14. Trening</a></li></ul></li><li class="t1" data-ch="09-przetwarzanie-tekstu"><a href="09-przetwarzanie-tekstu.html">9. Przetwarzanie tekstu i wyrażenia regularne</a><ul><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-2-ascii-znaki-to-liczby">9.2. ASCII — znaki to liczby</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-3-konwersje-typow">9.3. Konwersje typów</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-4-getchar-putchar-i-eof">9.4. getchar, putchar i EOF</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-5-napisy-teksty">9.5. Napisy (teksty)</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-6-wyrazenia-regularne">9.6. Wyrażenia regularne</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-7-przepis-czy-napis-pasuje-do-wzorca">9.7. Przepis: czy napis pasuje do wzorca?</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-8-zadania-z-dawnych-testow">9.8. Zadania z dawnych testów</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-9-typowe-bledy-i-pulapki">9.9. Typowe błędy i pułapki</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-10-sciaga">9.10. Ściąga</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-11-trening">9.11. Trening</a></li></ul></li><li class="t1" data-ch="10-testy-z-lat-ubieglych"><a href="10-testy-z-lat-ubieglych.html">10. Testy z lat ubiegłych — arkusze do samodzielnego rozwiązania</a><ul><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-1-test-2025-12-19-najnowszy-najwazniejszy">Arkusz 1: Test 2025-12-19 (najnowszy — najważniejszy!)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-2-test-2024-12-19-a">Arkusz 2: Test 2024-12-19 (A)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-3-test-2023-12-21-grupa-a">Arkusz 3: Test 2023-12-21, grupa A</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-4-test-2023-12-21-grupa-b">Arkusz 4: Test 2023-12-21, grupa B</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-5-test-2022-12-15-a">Arkusz 5: Test 2022-12-15 (A)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-6-egzamin-2024-02-07">Arkusz 6: Egzamin 2024-02-07</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-7-egzamin-poprawkowy-2024-02-19">Arkusz 7: Egzamin poprawkowy 2024-02-19</a></li></ul></li><li class="t1" data-ch="11-zestawy-cwiczeniowe"><a href="11-zestawy-cwiczeniowe.html">11. Zestawy ćwiczeniowe — próbne testy</a><ul><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-1">Zestaw 1</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-2">Zestaw 2</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-3">Zestaw 3</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-4">Zestaw 4</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-5">Zestaw 5</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-6">Zestaw 6</a></li></ul></li></ul>
+</nav>
+<main>
+<section class="chapter" id="ch-06-klasy-listy-kopiec">
+<h1 id="6-klasy-listy-i-kopiec" tabindex="-1">6. Klasy, listy i kopiec</h1>
+<p>W tym rozdziale poznasz <strong>programowanie obiektowe</strong> (klasy, obiekty, dziedziczenie), <strong>listy</strong> w Pythonie i w C oraz <strong>kolejkę priorytetową</strong> zbudowaną na <strong>kopcu</strong> (stercie, ang. <em>heap</em>). Na teście z tego tematu pojawia się przede wszystkim <strong>kopiec</strong>: dostajesz program w Pythonie, który wstawia liczby do kopca i coś liczy (np. licznik <code>Count</code>), i masz podać wynik. Klasy i listy w Pythonie są potrzebne, żeby takie programy w ogóle czytać — a zadania „co wypisze ten kod z klasą/listą” to dobry trening śledzenia programu.</p>
+<p>Złożoność operacji na kopcu (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>) oraz zadanie z funkcją <code>Min</code> (Test 2024-12-19, zad. 5) omawia rozdział 07 (§7.5) — tu skupiamy się na tym, <strong>jak kopiec działa</strong>. Rekordy (<code>struct</code>), <code>typedef</code> i <code>malloc</code> są w rozdziale 05.</p>
+<figure class="video"><video controls preload="metadata" src="animacje/06-klasy-listy-kopiec.mp4"><track kind="subtitles" src="animacje/06-klasy-listy-kopiec.vtt" srclang="pl" label="Polski"></video><figcaption>🎬 Animacja: 06-klasy-listy-kopiec</figcaption></figure>
+## 6.1. Klasy i obiekty
+<h3 id="klasa-rekord-funkcje" tabindex="-1">Klasa = rekord + funkcje</h3>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Klasa</strong> (ang. <em>class</em>) to „rekord z funkcjami”: zbiera w jednym miejscu <strong>dane</strong> (pola, ang. <em>attributes</em>) i <strong>funkcje, które na nich działają</strong> (metody, ang. <em>methods</em>). Ukrywanie danych w środku klasy to <strong>hermetyzacja</strong> (ang. <em>encapsulation</em>); idea „ukrywania tajemnic” modułu (ang. <em>information hiding</em>) pochodzi od Davida Parnasa. Programowanie obiektowe zaczęło się od języka Simula 67 (Nygaard i Dahl).</p>
+</blockquote>
+<blockquote class="callout c-int"><p><strong>Intuicja.</strong> Klasa to <strong>foremka do ciastek</strong>, obiekt to <strong>ciastko</strong>. Z jednej foremki (klasy <code>Stack</code>) możesz zrobić wiele ciastek (stosów <code>small</code>, <code>big</code>) — każde ma własne pola.</p>
+</blockquote>
+<p>Wykład pokazuje klasę na dwa sposoby:</p>
+<ol>
+<li><strong>Klasa jako moduł</strong> (ang. <em>class as a module</em>) — jest tylko jeden egzemplarz danych, wszystkie pola i metody są „statyczne” (wspólne). Wywołanie: <code>Stack.push(5)</code> (Python) / <code>Stack::push(5)</code> (C++).</li>
+<li><strong>Klasa jako szablon obiektów / typ</strong> (ang. <em>class as an object template</em>) — każdy obiekt ma własne pola. Wywołanie: <code>small.push(5)</code>.</li>
+</ol>
+<h3 id="klasa-w-pythonie-class-init-self" tabindex="-1">Klasa w Pythonie: <code>class</code>, <code>__init__</code>, <code>self</code></h3>
+<p>Stos z wykładu (W6, slajd 47) — przypomnienie: stos (ang. <em>stack</em>) to struktura LIFO, z której zdejmujemy ostatnio położony element (rozdział 04). Tablica <code>S</code> jest zapełniana <strong>od końca</strong>: <code>Top</code> zaczyna od <code>capac</code> i maleje.</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Stack</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, capac</span>):      <span class="hljs-comment"># konstruktor: wywoływany przy tworzeniu obiektu</span>
+        <span class="hljs-variable language_">self</span>.MAX = capac            <span class="hljs-comment"># self.X = pole TEGO obiektu</span>
+        <span class="hljs-variable language_">self</span>.Top = capac
+        <span class="hljs-variable language_">self</span>.S = [<span class="hljs-number">0</span>]*capac          <span class="hljs-comment"># lista capac zer</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">push</span>(<span class="hljs-params">self, e</span>):
+        <span class="hljs-variable language_">self</span>.Top -= <span class="hljs-number">1</span>
+        <span class="hljs-variable language_">self</span>.S[<span class="hljs-variable language_">self</span>.Top] = e
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pop</span>(<span class="hljs-params">self</span>):
+        e = <span class="hljs-variable language_">self</span>.S[<span class="hljs-variable language_">self</span>.Top]
+        <span class="hljs-variable language_">self</span>.Top += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> e
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">empty</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.Top == <span class="hljs-variable language_">self</span>.MAX
+
+small = Stack(<span class="hljs-number">10</span>)                   <span class="hljs-comment"># tworzymy obiekt: wywoła się __init__(small, 10)</span>
+<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]:
+    small.push(x)                   <span class="hljs-comment"># to samo co Stack.push(small, x)</span>
+<span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> small.empty():
+    <span class="hljs-built_in">print</span>(small.pop(), end=<span class="hljs-string">&quot; &quot;</span>)     <span class="hljs-comment"># 3 2 1</span>
+</code></pre>
+<p>Wynik: <code>3 2 1 </code> (sprawdzone).</p>
+<p>Słowniczek:</p>
+<ul>
+<li><code>class Stack:</code> — definicja klasy o nazwie <code>Stack</code>; wszystko wcięte pod spodem należy do klasy.</li>
+<li><code>def __init__(self, ...)</code> — <strong>konstruktor</strong> (ang. <em>constructor</em>): specjalna metoda (dwa podkreślenia z każdej strony, czyt. „init”), którą Python wywołuje <strong>automatycznie</strong> przy tworzeniu obiektu <code>Stack(10)</code>. Tu nadajemy polom wartości początkowe.</li>
+<li><code>self</code> — <strong>pierwszy parametr każdej metody</strong> = obiekt, na którym metodę wywołano. <code>small.push(7)</code> Python zamienia na <code>Stack.push(small, 7)</code>, więc wewnątrz <code>self</code> to <code>small</code>.</li>
+<li><code>self.Top</code> — pole obiektu (każdy obiekt ma swoje). Samo <code>Top</code> (bez <code>self.</code>) byłoby zwykłą zmienną lokalną metody!</li>
+<li><code>obiekt.metoda(...)</code> — wywołanie metody; <code>obiekt.pole</code> — odczyt pola.</li>
+</ul>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Dwa obiekty tej samej klasy mają <strong>osobne</strong> pola: po <code>a = Stack(10); b = Stack(10); a.push(1)</code> stos <code>b</code> dalej jest pusty.</p>
+</blockquote>
+<h3 id="pole-klasy-a-pole-obiektu" tabindex="-1">Pole klasy a pole obiektu</h3>
+<p>Zmienna przypisana <strong>w ciele klasy</strong> (poza metodami) to <strong>pole klasy</strong> — jedno, wspólne dla wszystkich obiektów (tak działa „klasa jako moduł” z wykładu: <code>Stack.Top</code>, <code>Stack.S</code>, metody z <code>@staticmethod</code> bez <code>self</code>). Zmienna przypisana przez <code>self.x = ...</code> to <strong>pole obiektu</strong>.</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span>:
+    n = <span class="hljs-number">0</span>                    <span class="hljs-comment"># pole KLASY (wspólne)</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-variable language_">self</span>.x = x           <span class="hljs-comment"># pole OBIEKTU</span>
+        A.n += <span class="hljs-number">1</span>             <span class="hljs-comment"># zwiększamy pole klasy: liczymy utworzone obiekty</span>
+a = A(<span class="hljs-number">1</span>); b = A(<span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(A.n, a.x, b.x)         <span class="hljs-comment"># 2 1 2</span>
+</code></pre>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Pułapka: <code>self.n += 1</code> (zamiast <code>A.n += 1</code>) <strong>nie zmienia</strong> pola klasy — odczytuje <code>A.n</code> (0), dodaje 1 i tworzy <strong>nowe pole obiektu</strong> <code>self.n = 1</code>. Natomiast <code>self.L.append(x)</code>, gdy <code>L</code> jest listą-polem klasy, <strong>zmienia wspólną listę</strong> (bo <code>append</code> nie przypisuje, tylko modyfikuje istniejącą listę). Oba przypadki ćwiczymy w treningu.</p>
+</blockquote>
+<h3 id="klasa-w-c-public-private-konstruktor-destruktor" tabindex="-1">Klasa w C++: <code>public</code>/<code>private</code>, konstruktor, destruktor</h3>
+<p>Ta sama idea w C++ (W6, slajdy 42–46):</p>
+<pre class="hljs lang-cpp"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Stack</span>{
+    <span class="hljs-type">int</span> MAX, Top, *S;                  <span class="hljs-comment">// domyślnie private: niewidoczne z zewnątrz</span>
+<span class="hljs-keyword">public</span>:                                <span class="hljs-comment">// od tego miejsca: dostępne dla wszystkich</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">push</span><span class="hljs-params">(<span class="hljs-type">int</span> e)</span></span>{ S[--Top]= e; }
+    <span class="hljs-function"><span class="hljs-type">int</span>  <span class="hljs-title">pop</span><span class="hljs-params">()</span>      </span>{ <span class="hljs-keyword">return</span> S[Top++]; }
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">empty</span><span class="hljs-params">()</span>    </span>{ <span class="hljs-keyword">return</span> Top == MAX; }
+    <span class="hljs-built_in">Stack</span>(<span class="hljs-type">int</span> max){ Top= MAX= max;     <span class="hljs-comment">// konstruktor: nazwa jak klasa, bez typu</span>
+                    S= <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[max]; } <span class="hljs-comment">// new = przydział pamięci (jak malloc)</span>
+    ~<span class="hljs-built_in">Stack</span>(){ <span class="hljs-keyword">delete</span>[] S; }            <span class="hljs-comment">// destruktor: sprzątanie (jak free)</span>
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span>{
+    <span class="hljs-function">Stack <span class="hljs-title">small</span><span class="hljs-params">(<span class="hljs-number">10</span>)</span></span>;                   <span class="hljs-comment">// obiekt w zmiennej</span>
+    Stack *big = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Stack</span>(<span class="hljs-number">1000</span>);      <span class="hljs-comment">// obiekt na stercie pamięci, big = wskaźnik</span>
+    small.<span class="hljs-built_in">push</span>(<span class="hljs-number">5</span>);
+    big-&gt;<span class="hljs-built_in">push</span>(<span class="hljs-number">7</span>);                      <span class="hljs-comment">// big-&gt;push(7)  ≡  (*big).push(7)</span>
+}
+</code></pre>
+<ul>
+<li><strong>Specyfikatory dostępu</strong> (ang. <em>access specifiers</em>): <code>public</code> (wszyscy), <code>private</code> (tylko metody tej klasy), <code>protected</code> (ta klasa i jej podklasy). W Pythonie jest tylko <strong>umowa nazw</strong>: <code>name</code> — publiczne, <code>_name</code> — „chronione”, <code>__name</code> — „prywatne”. Na diagramie klas (UML): <code>+</code> public, <code>−</code> private, <code>#</code> protected.</li>
+<li>Życie obiektu: <strong>konstrukcja → użycie → destrukcja</strong> (ang. <em>construction → use → destruction</em>). W Pythonie destrukcją zajmuje się automatycznie śmieciarka pamięci, dlatego na slajdzie jest „(Destruction)” w nawiasie.</li>
+<li>„Klasa jako moduł” w C++ to pola i metody <code>static</code>, wywoływane <code>Stack::push(x)</code>.</li>
+</ul>
+<h2 id="6-2-dziedziczenie" tabindex="-1">6.2. Dziedziczenie</h2>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Dziedziczenie</strong> (ang. <em>inheritance</em>): klasa dziedzicząca (<strong>podklasa</strong>, „syn”) <strong>rozszerza</strong> klasę dziedziczoną („ojca”, nadklasę). Podklasa ma wszystkie pola i metody ojca i może dodać nowe albo <strong>nadpisać</strong> (ang. <em>override</em>) istniejące.</p>
+</blockquote>
+<p>Przykład z wykładu (W6, slajdy 55–60): <code>WindowStack</code> = stos z „okienkiem”, przez które można podglądać elementy bez zdejmowania.</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">import</span> sys
+MAX = <span class="hljs-number">100</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Stack</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.S= [<span class="hljs-number">0</span>]*MAX
+        <span class="hljs-variable language_">self</span>.Top= MAX
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">Push</span>(<span class="hljs-params">self, e</span>):
+        <span class="hljs-variable language_">self</span>.Top-= <span class="hljs-number">1</span>
+        <span class="hljs-variable language_">self</span>.S[<span class="hljs-variable language_">self</span>.Top]= e
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">Pop</span>(<span class="hljs-params">self</span>):
+        e= <span class="hljs-variable language_">self</span>.S[<span class="hljs-variable language_">self</span>.Top]
+        <span class="hljs-variable language_">self</span>.Top += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> e
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">Empty</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.Top == MAX
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">WindowStack</span>(<span class="hljs-title class_ inherited__">Stack</span>):          <span class="hljs-comment"># WindowStack dziedziczy po Stack</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-built_in">super</span>().__init__()         <span class="hljs-comment"># najpierw konstruktor ojca (tworzy S i Top)</span>
+        <span class="hljs-variable language_">self</span>.Window= <span class="hljs-number">0</span>             <span class="hljs-comment"># potem nowe pole</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">Start</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.Window= <span class="hljs-variable language_">self</span>.Top      <span class="hljs-comment"># okienko na wierzchołek stosu</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">LookUp</span>(<span class="hljs-params">self</span>):
+        TMP= <span class="hljs-variable language_">self</span>.S[<span class="hljs-variable language_">self</span>.Window]   <span class="hljs-comment"># podejrzyj element pod okienkiem</span>
+        <span class="hljs-variable language_">self</span>.Window += <span class="hljs-number">1</span>           <span class="hljs-comment"># i przesuń okienko w głąb</span>
+        <span class="hljs-keyword">return</span> TMP
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">Bottom</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.Window == MAX
+
+s= WindowStack()
+<span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> sys.stdin:
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> line.split():
+        s.Push(x)
+s.Start()
+<span class="hljs-built_in">print</span>(s.LookUp())
+<span class="hljs-built_in">print</span>(s.LookUp())
+<span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> s.Empty():
+    <span class="hljs-built_in">print</span>(s.Pop(),<span class="hljs-string">&quot; &quot;</span>,end=<span class="hljs-string">&quot;&quot;</span>)
+</code></pre>
+<p>Dla wejścia <code>1 2 3 4</code> wynik (sprawdzone):</p>
+<pre class="hljs lang-plaintext"><code>4
+3
+4  3  2  1
+</code></pre>
+<p><code>LookUp</code> tylko <strong>podgląda</strong> — dlatego po dwóch <code>LookUp</code> stos jest dalej pełny i <code>Pop</code> zwraca wszystkie 4 elementy.</p>
+<ul>
+<li><code>class WindowStack(Stack):</code> — w nawiasie nazwa ojca. W C++: <code>class WindowStack: public Stack{ ... }</code>.</li>
+<li><code>super().__init__()</code> — wywołanie metody <strong>ojca</strong> (tu konstruktora). Bez tego <code>WindowStack</code> nie miałby pól <code>S</code> i <code>Top</code> (bo jego własny <code>__init__</code> zasłania <code>__init__</code> ojca) i <code>Push</code> skończyłby się błędem.</li>
+<li><strong>Nadpisywanie</strong>: jeśli podklasa definiuje metodę o tej samej nazwie co ojciec, to dla obiektów podklasy wywołuje się <strong>wersja podklasy</strong> — także wtedy, gdy wywołuje ją metoda odziedziczona po ojcu (<code>self.glos()</code> w metodzie ojca wywoła <code>glos</code> syna, jeśli obiekt jest synem). <code>super().metoda()</code> pozwala sięgnąć do wersji ojca.</li>
+</ul>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Zwierze</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, imie</span>): <span class="hljs-variable language_">self</span>.imie = imie
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">glos</span>(<span class="hljs-params">self</span>): <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;...&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">przedstaw</span>(<span class="hljs-params">self</span>): <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.imie + <span class="hljs-string">&quot;: &quot;</span> + <span class="hljs-variable language_">self</span>.glos()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Pies</span>(<span class="hljs-title class_ inherited__">Zwierze</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">glos</span>(<span class="hljs-params">self</span>): <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;hau&quot;</span>            <span class="hljs-comment"># nadpisanie</span>
+<span class="hljs-built_in">print</span>(Zwierze(<span class="hljs-string">&quot;Kot&quot;</span>).przedstaw(), <span class="hljs-string">&quot;|&quot;</span>, Pies(<span class="hljs-string">&quot;Reks&quot;</span>).przedstaw())
+</code></pre>
+<p>Wynik: <code>Kot: ... | Reks: hau</code>.</p>
+<h2 id="6-3-listy-w-pythonie" tabindex="-1">6.3. Listy w Pythonie</h2>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Lista</strong> (ang. <em>list</em>) w Pythonie to ciąg elementów w nawiasach kwadratowych, <code>L = [2, 3, 5, 7]</code>. Elementy numerujemy <strong>od 0</strong>: <code>L[0]</code> to 2, <code>L[3]</code> to 7. <code>L[-1]</code> to ostatni element. <code>len(L)</code> to długość (liczba elementów).</p>
+</blockquote>
+<p>Przykład z wykładu (W6, slajdy 68–71):</p>
+<pre class="hljs lang-python"><code>L= [<span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">7</span>]
+L[<span class="hljs-number">1</span>]= <span class="hljs-number">9</span>                      <span class="hljs-comment"># L = [2, 9, 5, 7]</span>
+Midl= (L[<span class="hljs-number">1</span>]+L[<span class="hljs-number">3</span>])//<span class="hljs-number">2</span>         <span class="hljs-comment"># (9+7)//2 = 8   (// = dzielenie całkowite)</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Middle=&quot;</span>, Midl)       <span class="hljs-comment"># Middle= 8</span>
+</code></pre>
+<p>Sumowanie na trzy sposoby (wszystkie dają 17): <code>for i in range(4): sum += L[i]</code>, <code>for i in range(len(L)): ...</code>, <code>for el in L: sum += el</code>. Operator <code>in</code>: <code>5 in L</code> → <code>True</code>, <code>4 in L</code> → <code>False</code>.</p>
+<p><strong>Listy dynamiczne</strong> (zmieniają długość):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>operacja</th>
+<th>działanie</th>
+<th>przykład (start <code>L=[10,20,30]</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L.append(e)</code></td>
+<td>dopisz <code>e</code> na koniec</td>
+<td><code>[10,20,30,e]</code></td>
+</tr>
+<tr>
+<td><code>L.insert(i, e)</code></td>
+<td>wstaw <code>e</code> <strong>przed</strong> pozycją <code>i</code> (<code>i</code> ≥ <code>len(L)</code> → na koniec)</td>
+<td><code>L.insert(0,5)</code> → <code>[5,10,20,30]</code></td>
+</tr>
+<tr>
+<td><code>L.pop(i)</code></td>
+<td>usuń element nr <code>i</code> i <strong>zwróć</strong> go</td>
+<td><code>L.pop(0)</code> zwraca 10, <code>L=[20,30]</code></td>
+</tr>
+<tr>
+<td><code>L.pop()</code></td>
+<td>usuń i zwróć <strong>ostatni</strong></td>
+<td>zwraca 30</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>pusta lista</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>L.append(e)</code> to to samo co <code>L.insert(len(L), e)</code>.</p>
+<h3 id="kolejki-z-listy" tabindex="-1">Kolejki z listy</h3>
+<ul>
+<li><strong>Kolejka FIFO</strong> (ang. <em>First In First Out</em>, „kto pierwszy przyszedł…”): wstawianie <code>append(e)</code>, zabieranie <code>pop(0)</code>.</li>
+<li><strong>Kolejka LIFO</strong> (ang. <em>Last In First Out</em> = stos): wstawianie <code>insert(0, e)</code>, zabieranie <code>pop(0)</code>.</li>
+<li><strong>Kolejka priorytetowa</strong> (ang. <em>priority queue</em>): <code>insert(e)</code> oraz <code>takeMax()</code> — zabiera zawsze <strong>największy</strong> element (najwyższy priorytet), niezależnie od kolejności wstawiania. Realizuje się ją kopcem (§6.5).</li>
+</ul>
+<h3 id="aliasy-b-a-to-nie-kopia" tabindex="-1">Aliasy: <code>b = a</code> to NIE kopia</h3>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Zmienna w Pythonie przechowuje <strong>odwołanie</strong> do listy (coś jak wskaźnik w C). <code>b = a</code> nie kopiuje listy — obie nazwy wskazują <strong>tę samą</strong> listę (b jest <strong>aliasem</strong> a). Kopię robi <code>a[:]</code>, <code>list(a)</code> lub <code>a.copy()</code>.</p>
+</blockquote>
+<pre class="hljs lang-python"><code>a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]
+b = a           <span class="hljs-comment"># alias</span>
+c = a[:]        <span class="hljs-comment"># kopia</span>
+b.append(<span class="hljs-number">3</span>)
+c.append(<span class="hljs-number">4</span>)
+<span class="hljs-built_in">print</span>(a, b, c)  <span class="hljs-comment"># [1, 2, 3] [1, 2, 3] [1, 2, 4]</span>
+</code></pre>
+<p>To samo dotyczy obiektów i przekazywania do funkcji: funkcja dostaje odwołanie, więc <code>k.metoda()</code> / <code>L.append()</code> wewnątrz funkcji zmienia obiekt na zewnątrz, ale <strong>przypisanie</strong> <code>k = nowy</code> wewnątrz funkcji zmienia tylko lokalną nazwę.</p>
+<p><strong>Lista list</strong> (tablica dwuwymiarowa): <code>T[i][j]</code> to element w wierszu <code>i</code>, kolumnie <code>j</code>. Bezpiecznie tworzy się ją <code>[[0]*3 for i in range(3)]</code>. Zapis <code>[[0]*3]*3</code> tworzy <strong>trzy odwołania do tego samego wiersza</strong> — zmiana <code>T[0][1]</code> zmienia wszystkie wiersze (pułapka!).</p>
+<h2 id="6-4-listy-w-c-lista-wskaznikowa" tabindex="-1">6.4. Listy w C (lista wskaźnikowa)</h2>
+<p>W C lista „rosnąca” to <strong>lista jednokierunkowa</strong>: każdy element to rekord z wartością <code>val</code> i wskaźnikiem <code>nxt</code> na następny (rekordy, <code>typedef</code>, <code>malloc</code>/<code>free</code> i <code>-&gt;</code> — rozdział 05). Wykład (W6, slajdy 80–87) używa elementu-strażnika <code>head</code>, który sam nie przechowuje danych; lista kończy się wskaźnikiem <code>NULL</code>.</p>
+<pre class="hljs lang-c"><code><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Ele</span> <span class="hljs-title">item</span>;</span>
+<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Ele</span> {</span><span class="hljs-type">int</span>   val;
+            item *nxt;  };
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> itemSize sizeof(item)</span>
+item head= {<span class="hljs-number">0</span>, <span class="hljs-literal">NULL</span>};
+
+<span class="hljs-type">void</span> <span class="hljs-title function_">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> indx, <span class="hljs-type">int</span> v)</span>{              <span class="hljs-comment">/* jak L.insert(indx, v) */</span>
+    item *elemAdr, *ptr, *tmp;
+    elemAdr= <span class="hljs-built_in">malloc</span>(itemSize);             <span class="hljs-comment">/* nowy element */</span>
+    elemAdr-&gt;val= v;
+    ptr= &amp;head;
+    <span class="hljs-keyword">while</span>(indx &gt; <span class="hljs-number">0</span> &amp;&amp; (*ptr).nxt != <span class="hljs-literal">NULL</span>){ <span class="hljs-comment">/* idź indx kroków (albo do końca) */</span>
+        ptr= (*ptr).nxt;
+        indx-= <span class="hljs-number">1</span>; }
+    tmp= (*ptr).nxt;                       <span class="hljs-comment">/* wepnij nowy element za ptr */</span>
+    (*ptr).nxt= elemAdr;
+    (*elemAdr).nxt= tmp;
+    <span class="hljs-keyword">return</span>; }
+</code></pre>
+<p>Wstawienie = przepięcie dwóch wskaźników: nowy element wskazuje na następnika <code>ptr</code>, a <code>ptr</code> wskazuje na nowy element. <code>pop(indx)</code> działa odwrotnie: znajduje element, „przepina” poprzednika na jego następnika (<code>prev-&gt;nxt = elemAdr-&gt;nxt</code>), zwalnia pamięć <code>free</code> i zwraca wartość. Przykład: <code>insert(0,7); insert(0,5); insert(5,3); insert(1,9);</code> daje listę <code>[5, 9, 7, 3]</code> (indeks 5 jest za końcem, więc 3 trafia na koniec) — sprawdzone gcc.</p>
+<h2 id="6-5-kopiec-sterta-ang-heap" tabindex="-1">6.5. Kopiec (sterta, ang. <em>heap</em>)</h2>
+<h3 id="drzewa-slowniczek" tabindex="-1">Drzewa — słowniczek</h3>
+<p>Kilka pojęć z wykładu (W6, slajdy 97–111):</p>
+<ul>
+<li><strong>drzewo</strong> (ang. <em>tree</em>): graf, w którym między dowolnymi dwoma wierzchołkami jest <strong>dokładnie jedna ścieżka</strong>;</li>
+<li><strong>korzeń</strong> (ang. <em>root</em>) — wierzchołek na samej górze; <strong>liść</strong> (ang. <em>leaf</em>) — wierzchołek bez dzieci; <strong>ojciec</strong> (ang. <em>father</em>) i <strong>synowie/dzieci</strong> (ang. <em>children</em>);</li>
+<li><strong>wysokość drzewa</strong> — długość (liczba krawędzi) najdłuższej ścieżki od korzenia do liścia;</li>
+<li><strong>drzewo binarne</strong> — każdy ojciec ma najwyżej 2 synów; <strong>zrównoważone</strong> — poziomy wypełnione do końca, tylko ostatni (wypełniany od lewej) może być niepełny.</li>
+</ul>
+<h3 id="max-kopiec" tabindex="-1">Max-kopiec</h3>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Max-kopiec</strong> (ang. <em>max-heap</em>) to zrównoważone drzewo binarne, w którym <strong>wartość(ojciec) ≥ wartość(syn)</strong> dla każdej krawędzi. Zatem <strong>największy element jest w korzeniu</strong>. Nic nie mówi się o kolejności między braćmi (lewy może być mniejszy lub większy od prawego).</p>
+</blockquote>
+<blockquote class="callout c-int"><p><strong>Intuicja.</strong> Hierarchia w firmie: każdy szef „waży” co najmniej tyle, co jego podwładni. Prezes (korzeń) waży najwięcej. Ale dwóch kierowników obok siebie może być w dowolnej kolejności.</p>
+</blockquote>
+<h3 id="kopiec-w-tablicy-bez-wskaznikow" tabindex="-1">Kopiec w tablicy (bez wskaźników)</h3>
+<p>Drzewo zapisujemy w tablicy <code>V[1..Last]</code> <strong>poziomami, od lewej do prawej</strong> (<code>V[0]</code> nieużywane; <code>Last</code> = liczba elementów). Wtedy:</p>
+<blockquote class="callout c-formula"><p><strong>Wzór.</strong> ojciec elementu <code>x</code> to <code>x // 2</code> (Python; w C <code>x/2</code> na liczbach całkowitych), synowie elementu <code>x</code> to <code>2x</code> i <code>2x+1</code>.</p>
+</blockquote>
+<p>Np. ojciec(6) = ojciec(7) = 3, ojciec(10) = ojciec(11) = 5.</p>
+<p><img loading="lazy" src="img/06-kopiec-slajd.png" alt="Max-kopiec z wykładu jako drzewo i tablica"></p>
+<p>Kopiec z wykładu: <code>V = [300, 250, 90, 160, 120, 40, 60, 130, 18, 22, 70]</code> (indeksy 1..11). Sprawdź: ojcem <code>V[8]=130</code> jest <code>V[4]=160</code> ≥ 130. Liście to indeksy <code>Last//2 + 1 … Last</code> = 6..11.</p>
+<h3 id="wstawianie-insert-e-przesiewanie-w-gore" tabindex="-1">Wstawianie <code>Insert(e)</code> — przesiewanie w górę</h3>
+<ol>
+<li>Dopisz <code>e</code> na <strong>koniec</strong> tablicy (<code>V[++Last] = e</code>; w Pythonie <code>H.append(e)</code>) — w drzewie to nowy liść na najniższym poziomie, najbardziej na prawo.</li>
+<li>Porównaj go z <strong>ojcem</strong> (indeks <code>son//2</code>). Jeśli jest <strong>większy</strong> — zamień ich miejscami i kontynuuj wyżej z tego nowego miejsca.</li>
+<li>Zatrzymaj się, gdy nowy element jest <strong>≤ ojca</strong> albo dotarł do korzenia (indeks 1).</li>
+</ol>
+<p>Przykład z wykładu: <code>Insert(150)</code>.</p>
+<p><img loading="lazy" src="img/06-insert150-a.png" alt="Insert(150): dopisanie na koniec"></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>krok</th>
+<th><code>son</code></th>
+<th><code>dad = son//2</code></th>
+<th>porównanie</th>
+<th>akcja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>12</td>
+<td>6</td>
+<td><code>V[12]=150 &gt; V[6]=40</code></td>
+<td>zamiana</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>3</td>
+<td><code>V[6]=150 &gt; V[3]=90</code></td>
+<td>zamiana</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td><code>V[3]=150 ≤ V[1]=300</code></td>
+<td>stop</td>
+</tr>
+</tbody>
+</table></div>
+<p><img loading="lazy" src="img/06-insert150-b.png" alt="Insert(150): wynik"></p>
+<p>Po: <code>V = [300, 250, 150, 160, 120, 90, 60, 130, 18, 22, 70, 40]</code> — <strong>3 porównania, 2 zamiany</strong> (sprawdzone <code>_work/check/06/heap.py</code>).</p>
+<h3 id="usuwanie-maksimum-takemax-przesiewanie-w-dol" tabindex="-1">Usuwanie maksimum <code>TakeMax()</code> — przesiewanie w dół</h3>
+<ol>
+<li>Zapamiętaj korzeń <code>V[1]</code> (to wynik — maksimum).</li>
+<li><strong>Ostatni</strong> element <code>V[Last]</code> przenieś do korzenia, <code>Last -= 1</code>.</li>
+<li>Porównaj go z <strong>większym z synów</strong> (<code>2x</code> i <code>2x+1</code>, o ile istnieją). Jeśli syn jest większy — zamień i kontynuuj w dół z nowego miejsca.</li>
+<li>Stop, gdy element ≥ obu synów albo jest liściem.</li>
+</ol>
+<p>Na kopcu po <code>Insert(150)</code>: zwracamy 300, ostatni element 40 idzie do korzenia i schodzi: zamiana z 250 (<code>V[2]</code>), potem z 160 (<code>V[4]</code>), potem z 130 (<code>V[8]</code>) → <code>V = [250, 160, 150, 130, 120, 90, 60, 40, 18, 22, 70]</code> (tak samo jak na slajdzie 126).</p>
+<p><img loading="lazy" src="img/06-takemax.png" alt="TakeMax"></p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> W dół zamieniamy zawsze z <strong>większym</strong> synem — gdybyśmy zamienili z mniejszym, ten mniejszy stałby się ojcem większego i warunek kopca by się zepsuł.</p>
+</blockquote>
+<p>Każda operacja robi najwyżej tyle zamian, ile wynosi wysokość drzewa, czyli <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> — szczegóły w rozdziale 07, §7.5.</p>
+<h3 id="kopiec-w-pythonie-z-egzaminu" tabindex="-1">Kopiec w Pythonie (z egzaminu)</h3>
+<p>Tak wygląda <code>insert</code> w stylu egzaminu (tablica <code>H</code>, <code>H[0]</code> nieużywane):</p>
+<pre class="hljs lang-python"><code>H= [<span class="hljs-number">0</span>]       <span class="hljs-comment"># H jak Heap</span>
+Count= <span class="hljs-number">0</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">e</span>):
+    <span class="hljs-keyword">global</span> Count          <span class="hljs-comment"># global: zmieniamy zmienną Count spoza funkcji</span>
+    H.append(e)           <span class="hljs-comment"># 1. dopisz na koniec</span>
+    son= <span class="hljs-built_in">len</span>(H) - <span class="hljs-number">1</span>       <span class="hljs-comment"># indeks nowego elementu (= Last)</span>
+    <span class="hljs-keyword">while</span> son &gt;= <span class="hljs-number">2</span>:       <span class="hljs-comment"># dopóki nie jesteśmy w korzeniu (indeks 1)</span>
+       Count+= <span class="hljs-number">1</span>          <span class="hljs-comment"># licznik: OBRÓT pętli = jedno porównanie</span>
+       dad= son//<span class="hljs-number">2</span>
+       <span class="hljs-keyword">if</span> H[son] &lt;= H[dad]:
+          <span class="hljs-keyword">break</span>           <span class="hljs-comment"># 3. nie większy od ojca → koniec</span>
+       tmp= H[son]        <span class="hljs-comment"># 2. zamiana z ojcem</span>
+       H[son]= H[dad]
+       H[dad]= tmp
+       son= dad
+</code></pre>
+<blockquote class="callout c-formula"><p><strong>Zapamiętaj.</strong> <code>Count += 1</code> stoi <strong>przed</strong> <code>if ... break</code>, więc liczy <strong>porównania</strong> (obroty pętli, także ten ostatni, zakończony <code>break</code>). Gdyby stał <strong>po</strong> <code>if ... break</code> (np. tuż przed <code>tmp=</code>), liczyłby tylko <strong>zamiany</strong>.</p>
+</blockquote>
+<h3 id="budowa-kopca-z-ciagu-przyklad" tabindex="-1">Budowa kopca z ciągu — przykład</h3>
+<p>Wstawiamy kolejno <code>3 1 4 1 5 9 2 6</code> (sprawdzone <code>_work/check/06/trening/trace.py</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>wstawiamy</th>
+<th>porównania (ojciec)</th>
+<th>zamiany</th>
+<th><code>H[1..]</code> po</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>— (korzeń)</td>
+<td>0</td>
+<td><code>[3]</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1≤3 stop</td>
+<td>0</td>
+<td><code>[3, 1]</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>4&gt;3 zam.</td>
+<td>1</td>
+<td><code>[4, 1, 3]</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1≤1 stop</td>
+<td>0</td>
+<td><code>[4, 1, 3, 1]</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>5&gt;1 zam., 5&gt;4 zam.</td>
+<td>2</td>
+<td><code>[5, 4, 3, 1, 1]</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>9&gt;3 zam., 9&gt;5 zam.</td>
+<td>2</td>
+<td><code>[9, 4, 5, 1, 1, 3]</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2≤5 stop</td>
+<td>0</td>
+<td><code>[9, 4, 5, 1, 1, 3, 2]</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>6&gt;1 zam., 6&gt;4 zam., 6≤9 stop</td>
+<td>2</td>
+<td><code>[9, 6, 5, 4, 1, 3, 2, 1]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Porównań (<code>Count</code>): 0+1+1+1+2+2+1+3 = <strong>11</strong>, zamian: <strong>7</strong>.</p>
+<h2 id="6-6-przepisy" tabindex="-1">6.6. Przepisy</h2>
+<h3 id="przepis-a-reczne-wstawianie-do-kopca" tabindex="-1">Przepis A: ręczne wstawianie do kopca</h3>
+<ol>
+<li>Narysuj tablicę z indeksami od 1 (i — pomocniczo — drzewo: poziom 1 = <code>[1]</code>, poziom 2 = <code>[2] [3]</code>, poziom 3 = <code>[4]…[7]</code>, poziom 4 = <code>[8]…[15]</code>).</li>
+<li>Dopisz nowy element na pierwszą wolną pozycję <code>Last+1</code>.</li>
+<li>Ojciec = indeks <code>// 2</code>. Porównaj. Większy od ojca → zamień, przejdź na indeks ojca, powtórz. Nie większy (<strong>≤</strong>, także <strong>równy</strong>!) → stop.</li>
+<li>Dojście do indeksu 1 kończy pętlę bez porównania (warunek <code>son &gt;= 2</code> fałszywy).</li>
+<li>Przy każdym wstawieniu zapisz liczbę porównań i zamian — o nie pytają zadania.</li>
+</ol>
+<h3 id="przepis-b-ile-wynosi-count-licznik-w-petli-insert" tabindex="-1">Przepis B: ile wynosi <code>Count</code> (licznik w pętli <code>insert</code>)</h3>
+<ol>
+<li>Ustal, <strong>co liczy</strong> licznik: jeśli <code>Count += 1</code> jest przed <code>if ... break</code> → liczy porównania; jeśli za nim → zamiany.</li>
+<li>Pierwszy element (do pustego kopca) — pętla się nie wykona: <strong>0</strong>.</li>
+<li>Każdy kolejny element: porównania = liczba zamian + 1 (to ostatnie, z <code>break</code>), <strong>chyba że</strong> element doszedł aż do korzenia — wtedy porównania = liczba zamian (pętla skończyła się warunkiem <code>son &gt;= 2</code>, nie <code>break</code>).</li>
+<li>Skróty dla całych ciągów długości <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>:
+<ul>
+<li><strong>nierosnący</strong> (malejący, także z powtórzeniami): nikt się nie zamienia, każdy element od 2. daje 1 porównanie → <code>Count</code> = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (porównania), 0 zamian;</li>
+<li><strong>wszystkie równe</strong>: jak wyżej (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span></span></span></span> kończy pętlę) → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>;</li>
+<li><strong>ściśle rosnący</strong>: każdy nowy jest maksimum i wędruje do korzenia → element nr <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> robi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mclose">⌋</span></span></span></span> porównań i tyle samo zamian. Suma dla <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span></span></span></span>: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">38</span></span></span></span>; dla <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>: 10; dla <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">31</span></span></span></span>: 98;</li>
+<li><strong>mieszany</strong>: tabelka jak w §6.5.</li>
+</ul>
+</li>
+<li>Uważaj na <strong>równe</strong> wartości: <code>&lt;=</code> zatrzymuje, więc równy ojcu element się nie zamienia.</li>
+</ol>
+<h3 id="przepis-c-takemax" tabindex="-1">Przepis C: <code>TakeMax</code></h3>
+<ol>
+<li>Wynik = <code>V[1]</code>. 2. <code>V[1] = V[Last]</code>, <code>Last -= 1</code>. 3. Porównuj z <strong>większym</strong> synem (<code>2x</code>, <code>2x+1</code> ≤ <code>Last</code>), zamieniaj, dopóki syn większy.</li>
+</ol>
+<h2 id="6-7-zadania-z-dawnych-testow" tabindex="-1">6.7. Zadania z dawnych testów</h2>
+<h3 id="egzamin-2024-02-07-zad-6-10-pkt" tabindex="-1">Egzamin 2024-02-07, zad. 6 (10 pkt)</h3>
+<blockquote>
+<p>Na wejście poniższego programu podano 16 pierwszych liczb Fibonacciego w kolejności od największej do najmniejszej. Jaki będzie wynik działania tego programu?</p>
+</blockquote>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">import</span> sys
+H= [<span class="hljs-number">0</span>]       <span class="hljs-comment"># H jak Heap</span>
+Count= <span class="hljs-number">0</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">e</span>):
+    <span class="hljs-keyword">global</span> Count
+    H.append(e)
+    son= <span class="hljs-built_in">len</span>(H) - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> son &gt;= <span class="hljs-number">2</span>:
+       Count+= <span class="hljs-number">1</span>
+       dad= son//<span class="hljs-number">2</span>
+       <span class="hljs-keyword">if</span> H[son] &lt;= H[dad]:
+          <span class="hljs-keyword">break</span>
+       tmp= H[son]
+       H[son]= H[dad]
+       H[dad]= tmp
+       son= dad
+<span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> sys.stdin:
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> line.split():
+        insert(<span class="hljs-built_in">int</span>(x))
+<span class="hljs-built_in">print</span>(Count)
+</code></pre>
+<p><strong>Rozwiązanie.</strong></p>
+<ol>
+<li>Co robi program: czyta liczby z wejścia (<code>for line in sys.stdin</code> — każda linia, <code>line.split()</code> — dzieli na słowa, <code>int(x)</code> — zamienia na liczbę) i każdą wstawia do max-kopca <code>H</code>. Na końcu wypisuje <code>Count</code>.</li>
+<li>Co liczy <code>Count</code>: zwiększa się na początku każdego obrotu pętli <code>while</code>, <strong>przed</strong> <code>break</code> → liczy porównania z ojcem.</li>
+<li>Wejście: <code>987 610 377 233 144 89 55 34 21 13 8 5 3 2 1 1</code> (16 liczb, malejąco; dwie jedynki są równe — to nie szkodzi).</li>
+<li>Pierwsza liczba (987): <code>son = 1</code>, warunek <code>son &gt;= 2</code> fałszywy → 0 obrotów.</li>
+<li>Każda następna liczba jest <strong>≤</strong> od wszystkich już wstawionych, więc także od swojego ojca. Pętla robi jeden obrót: <code>Count += 1</code>, porównanie <code>H[son] &lt;= H[dad]</code> prawdziwe → <code>break</code>. (Ostatnia 1 ma ojca <code>H[8] = 34</code>; równość 1 = 1 też dałaby <code>break</code>.)</li>
+<li>Razem: 15 liczb × 1 = <strong>15</strong>.</li>
+</ol>
+<p><img loading="lazy" src="img/06-egz-fib.png" alt="Kopiec po wstawieniu"></p>
+<p><strong>Odpowiedź: 15</strong> (zgodna z oficjalną; sprawdzone <code>_work/check/06/egz2024_z6.py</code> dla obu wersji ciągu: od 987 do 1 i od 610 do 0 — w obu wypadkach 15).</p>
+<blockquote class="callout c-exam"><p><strong>Na teście.</strong> Prowadzący w uzasadnieniu zauważa, że skoro warunek <code>H[son] &lt;= H[dad]</code> jest zawsze spełniony, <code>insert</code> „upraszcza się” do <code>if len(H) &gt;= 3: Count += 1</code>. Szukaj takich skrótów: przy ciągu malejącym kopiec się nie „naprawia”.</p>
+</blockquote>
+<p>Dla porównania: gdyby te same liczby podać <strong>rosnąco</strong>, <code>Count</code> wyniósłby <strong>38</strong> (każda nowa liczba wędruje do korzenia; jedynie druga jedynka zatrzymuje się po 1 porównaniu, bo 1 ≤ 1) — zob. trening T2.</p>
+<h3 id="test-2024-12-19-zad-5-funkcja-min-na-max-kopcu" tabindex="-1">Test 2024-12-19, zad. 5 — funkcja <code>Min</code> na max-kopcu</h3>
+<blockquote>
+<p>Sterta typu max-heap jest zaimplementowana za pomocą tablicy <code>v</code>, a zmienna <code>Last</code> wskazuje ostatni element. Funkcja w C znajduje minimalny element:</p>
+</blockquote>
+<pre class="hljs lang-c"><code><span class="hljs-type">int</span> <span class="hljs-title function_">Min</span><span class="hljs-params">(<span class="hljs-type">int</span> v[], <span class="hljs-type">int</span> Last)</span>{
+    <span class="hljs-type">int</span> i, min, Left= <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (Left*<span class="hljs-number">2</span> &lt;= Last) Left*= <span class="hljs-number">2</span>;
+    <span class="hljs-comment">/* Left= lewy liść */</span>
+    min= v[Left];
+    <span class="hljs-keyword">for</span> (i= Left; i&lt;= Last; i+= <span class="hljs-number">1</span>){
+        <span class="hljs-keyword">if</span> (v[i] &lt; min)
+           min= v[i];}
+    <span class="hljs-keyword">return</span> min;}
+</code></pre>
+<p>Pytanie dotyczyło <strong>złożoności</strong> (odpowiedź: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord text"><span class="mord">Last</span></span><span class="mclose">)</span></span></span></span> — pełne uzasadnienie w rozdziale 07). Tu zobaczmy, <strong>jak działa</strong>:</p>
+<ol>
+<li>Minimum max-kopca jest zawsze w <strong>liściu</strong> (gdyby było ojcem, jego syn byłby od niego ≤, więc też minimalny… a w końcu dochodzimy do liścia).</li>
+<li>Pętla <code>while</code> mnoży <code>Left</code> przez 2, póki <code>Left*2 &lt;= Last</code>: idzie po lewych synach (1, 2, 4, 8, …) aż do <strong>najbardziej lewego wierzchołka ostatniego poziomu</strong>.</li>
+<li><code>for</code> przegląda <code>v[Left..Last]</code> i szuka minimum.</li>
+</ol>
+<p>Na kopcu z wykładu (<code>Last = 11</code>): <code>Left</code>: 1 → 2 → 4 → 8 (16 &gt; 11 stop). Przegląda <code>v[8..11] = 130, 18, 22, 70</code> → <code>Min = 18</code> (sprawdzone <code>trening/kopiec.py</code>). Uwaga: funkcja przegląda tylko <strong>ostatni poziom</strong> — liście z przedostatniego poziomu (tu <code>v[6]=40</code>, <code>v[7]=60</code>) pomija. Tu to nie szkodzi, bo 18 &lt; 40, ale ogólnie poprawne minimum może leżeć na przedostatnim poziomie (np. kopiec <code>[10, 9, 1, 8]</code>: <code>Left = 4</code>, funkcja zwróci 8, a minimum to 1). Na teście pytano jednak tylko o złożoność: <code>for</code> wykonuje się do około <code>Last/2</code> razy → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord text"><span class="mord">Last</span></span><span class="mclose">)</span></span></span></span>.</p>
+<h2 id="6-8-typowe-bledy-i-pulapki" tabindex="-1">6.8. Typowe błędy i pułapki</h2>
+<ul>
+<li><strong>Indeksy kopca od 1</strong>, nie od 0 (<code>H[0]</code> to atrapa). Ojciec = <code>son // 2</code> — dzielenie <strong>całkowite</strong>.</li>
+<li><strong>Równy ojcu nie wędruje w górę</strong>: warunek to <code>&lt;=</code> → <code>break</code>.</li>
+<li><code>Count += 1</code> <strong>przed</strong> <code>break</code> liczy też ostatnie, „nieudane” porównanie; element, który doszedł do korzenia, nie ma tego ostatniego porównania.</li>
+<li>Pierwszy element nie daje porównań (<code>son = 1</code>).</li>
+<li><code>TakeMax</code>: zamiana z <strong>większym</strong> synem; do korzenia idzie <strong>ostatni</strong> element, nie większy syn.</li>
+<li>Kopiec <strong>nie jest posortowaną tablicą</strong>: <code>[9, 6, 5, 4, 1, 3, 2, 1]</code> to poprawny kopiec.</li>
+<li><code>b = a</code> → alias, nie kopia; <code>[[0]*3]*3</code> → trzy razy ten sam wiersz.</li>
+<li><code>self.n += 1</code> przy polu klasy tworzy pole obiektu; <code>self.L.append(x)</code> przy liście-polu klasy zmienia listę wspólną.</li>
+<li>Zapomniane <code>super().__init__()</code> w podklasie → brak pól ojca.</li>
+<li><code>insert(i, e)</code> wstawia <strong>przed</strong> pozycją <code>i</code>; <code>pop()</code> bez argumentu zabiera <strong>ostatni</strong>, <code>pop(0)</code> — pierwszy.</li>
+<li>Stos z wykładu zapełnia tablicę <strong>od końca</strong> (<code>S[--Top] = e</code>), a <code>pop</code> zwraca elementy w odwrotnej kolejności.</li>
+</ul>
+<h2 id="6-9-sciaga" tabindex="-1">6.9. Ściąga</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>pojęcie</th>
+<th>zapis / reguła</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>klasa w Pythonie</td>
+<td><code>class K:</code> … <code>def __init__(self, ...)</code>; obiekt <code>o = K(...)</code>; <code>o.metoda()</code> = <code>K.metoda(o)</code></td>
+</tr>
+<tr>
+<td>pole obiektu / klasy</td>
+<td><code>self.x = ...</code> / <code>x = ...</code> w ciele klasy (wspólne), <code>K.x</code></td>
+</tr>
+<tr>
+<td>dziedziczenie</td>
+<td><code>class Syn(Ojciec):</code>, <code>super().__init__()</code>, metoda o tej samej nazwie = nadpisanie</td>
+</tr>
+<tr>
+<td>C++</td>
+<td><code>public</code>/<code>private</code>/<code>protected</code>; konstruktor <code>K(...)</code>, destruktor <code>~K()</code>; <code>p-&gt;f()</code> ≡ <code>(*p).f()</code></td>
+</tr>
+<tr>
+<td>lista</td>
+<td><code>L[0]</code> pierwszy, <code>L[-1]</code> ostatni, <code>len(L)</code>, <code>append</code>, <code>insert(i,e)</code>, <code>pop(i)</code>, <code>pop()</code></td>
+</tr>
+<tr>
+<td>FIFO / LIFO</td>
+<td><code>append</code> + <code>pop(0)</code> / <code>insert(0,e)</code> + <code>pop(0)</code></td>
+</tr>
+<tr>
+<td>alias / kopia</td>
+<td><code>b = a</code> / <code>b = a[:]</code></td>
+</tr>
+<tr>
+<td>kopiec max</td>
+<td>ojciec ≥ syn, max w <code>V[1]</code>; ojciec(x) = <code>x//2</code>, synowie <code>2x</code>, <code>2x+1</code>; liście <code>Last//2+1 … Last</code></td>
+</tr>
+<tr>
+<td><code>Insert</code></td>
+<td>na koniec, w górę: zamieniaj, póki <strong>większy</strong> od ojca</td>
+</tr>
+<tr>
+<td><code>TakeMax</code></td>
+<td>wynik <code>V[1]</code>; ostatni do korzenia; w dół z <strong>większym</strong> synem</td>
+</tr>
+<tr>
+<td><code>Count</code> (przed <code>break</code>)</td>
+<td>malejący / równe: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>; ściśle rosnący: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.104em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">2</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mclose">⌋</span></span></span></span> (16 → 38)</td>
+</tr>
+<tr>
+<td>złożoność</td>
+<td><code>Insert</code>, <code>TakeMax</code> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> → rozdział 07</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-10-trening" tabindex="-1">6.10. Trening</h2>
+<p>Skrypty sprawdzające: <code>_work/check/06/trening/kopiec.py</code> (kopiec, <code>Count</code>, <code>TakeMax</code>, <code>Min</code>), <code>trace.py</code> (śledzenie wstawień), <code>klasy.py</code> (klasy i listy), <code>clist_t.c</code> (lista w C), <code>../winstack.py</code>. We wszystkich zadaniach z kopcem obowiązuje funkcja <code>insert</code> z egzaminu (§6.5): <code>H[0]</code> nieużywane, <code>Count += 1</code> przed <code>break</code>.</p>
+<h3 id="rozgrzewka" tabindex="-1">Rozgrzewka</h3>
+<p><strong>R1.</strong> Kopiec jest w tablicy <code>V[1..Last]</code>. Jaki indeks ma ojciec elementu <code>V[11]</code>? Jakie indeksy mają synowie <code>V[5]</code>?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Ojciec: <code>11 // 2 = 5</code>. Synowie <code>V[5]</code>: <code>2·5 = 10</code> i <code>2·5+1 = 11</code>. (Zgadza się: 11 jest synem 5, a 5 ojcem 11.)</p>
+<p><strong>Odp.: ojciec 5; synowie 10 i 11.</strong></p>
+</details>
+<p><strong>R2.</strong> Max-kopiec <code>H[1..] = [9, 7, 8, 3, 6]</code>. Wstawiamy 5. Ile porównań, ile zamian, jaka tablica po?</p>
+<details><summary>Rozwiązanie</summary>
+<p>5 ląduje w <code>H[6]</code>. Ojciec <code>6//2 = 3</code>, <code>H[3] = 8</code>. 5 ≤ 8 → <code>break</code>. 1 porównanie, 0 zamian.</p>
+<p><strong>Odp.: <code>[9, 7, 8, 3, 6, 5]</code>, 1 porównanie, 0 zamian.</strong></p>
+</details>
+<p><strong>R3.</strong> Czy tablica <code>[50, 30, 40, 35, 10, 20]</code> (indeksy od 1) jest max-kopcem?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Sprawdzamy każdego syna z ojcem <code>i//2</code>: <code>V[2]=30 ≤ 50</code>, <code>V[3]=40 ≤ 50</code>, <code>V[4]=35</code> ma ojca <code>V[2]=30</code> — <strong>35 &gt; 30</strong>. Warunek złamany.</p>
+<p><strong>Odp.: nie (para <code>V[4]=35</code>, <code>V[2]=30</code>).</strong></p>
+</details>
+<p><strong>R4.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code>L=[<span class="hljs-number">4</span>,<span class="hljs-number">8</span>,<span class="hljs-number">15</span>]; L.append(<span class="hljs-number">16</span>); L.insert(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>); x=L.pop(); <span class="hljs-built_in">print</span>(L, x)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>append(16)</code> → <code>[4,8,15,16]</code>; <code>insert(0,1)</code> → <code>[1,4,8,15,16]</code>; <code>pop()</code> zabiera ostatni: <code>x=16</code>, <code>L=[1,4,8,15]</code>.</p>
+<p><strong>Odp.: <code>[1, 4, 8, 15] 16</code></strong></p>
+</details>
+<p><strong>R5.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Licznik</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, start</span>):
+        <span class="hljs-variable language_">self</span>.n = start
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">krok</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.n += <span class="hljs-number">2</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.n
+a = Licznik(<span class="hljs-number">5</span>)
+b = Licznik(<span class="hljs-number">10</span>)
+a.krok(); a.krok(); b.krok()
+<span class="hljs-built_in">print</span>(a.n, b.n)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Każdy obiekt ma własne <code>n</code>. <code>a.n</code>: 5 → 7 → 9. <code>b.n</code>: 10 → 12.</p>
+<p><strong>Odp.: <code>9 12</code></strong></p>
+</details>
+<p><strong>R6.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code>Q=[]
+<span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> [<span class="hljs-number">10</span>,<span class="hljs-number">20</span>,<span class="hljs-number">30</span>]: Q.append(e)
+x=Q.pop(<span class="hljs-number">0</span>); Q.append(<span class="hljs-number">40</span>); y=Q.pop(<span class="hljs-number">0</span>)
+S=[]
+<span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> [<span class="hljs-number">10</span>,<span class="hljs-number">20</span>,<span class="hljs-number">30</span>]: S.insert(<span class="hljs-number">0</span>,e)
+z=S.pop(<span class="hljs-number">0</span>)
+<span class="hljs-built_in">print</span>(x, y, Q, z, S)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>FIFO: <code>Q=[10,20,30]</code>; <code>x=10</code>, <code>Q=[20,30]</code>; <code>Q=[20,30,40]</code>; <code>y=20</code>, <code>Q=[30,40]</code>.
+LIFO: <code>S</code> po wstawieniach na początek: <code>[30,20,10]</code>; <code>z=30</code>, <code>S=[20,10]</code>.</p>
+<p><strong>Odp.: <code>10 20 [30, 40] 30 [20, 10]</code></strong></p>
+</details>
+<h3 id="poziom-testu" tabindex="-1">Poziom testu</h3>
+<p><strong>T1.</strong> Na wejście programu z Egzaminu 2024 (zad. 6) podano liczby <code>1 2 3 … 16</code> (rosnąco). Jaki będzie wynik?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Każda nowa liczba jest większa od wszystkich w kopcu, więc wędruje aż do korzenia. Element wstawiany jako <code>i</code>-ty startuje z indeksu <code>i</code> i robi tyle zamian (i porównań — ostatnie porównanie nie występuje, bo pętla kończy się na <code>son = 1</code>), ile razy można podzielić <code>i</code> przez 2, zanim dojdzie do 1: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mclose">⌋</span></span></span></span>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><code>i</code></th>
+<th>1</th>
+<th>2–3</th>
+<th>4–7</th>
+<th>8–15</th>
+<th>16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>porównań każdy</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>razem</td>
+<td>0</td>
+<td>2</td>
+<td>8</td>
+<td>24</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Suma: 2 + 8 + 24 + 4 = <strong>38</strong>.</p>
+<p><strong>Odp.: 38</strong></p>
+</details>
+<p><strong>T2.</strong> To samo, ale wejście to 16 pierwszych liczb Fibonacciego <strong>rosnąco</strong>: <code>1 1 2 3 5 8 … 987</code>. Wynik? Ile byłoby zamian?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Jak w T1, z jednym wyjątkiem: druga jedynka (<code>i = 2</code>) jest <strong>równa</strong> ojcu: 1 porównanie, <code>1 &lt;= 1</code> → <code>break</code>, 0 zamian. Ale porównań nadal 1 — tyle samo, co w T1. Każda dalsza liczba (2, 3, 5, …) jest ściśle większa od wszystkich poprzednich → do korzenia.</p>
+<p><code>Count</code> = 38, zamian = 38 − 1 = 37.</p>
+<p><strong>Odp.: 38 (zamian 37).</strong></p>
+</details>
+<p><strong>T3.</strong> Wejście: dziesięć razy liczba 5. Wynik?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Pierwsza 5: 0 porównań. Każda następna: ojciec też 5, <code>5 &lt;= 5</code> → <code>break</code> po 1 porównaniu. 9 × 1.</p>
+<p><strong>Odp.: 9</strong></p>
+</details>
+<p><strong>T4.</strong> Wejście: <code>3 1 4 1 5 9 2 6</code>. Wynik?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Tabelka z §6.5: porównania 0, 1, 1, 1, 2, 2, 1, 3. Np. przy 6: ląduje w <code>H[8]</code>, ojciec <code>H[4]=1</code> → zamiana; <code>H[4]</code> ojciec <code>H[2]=4</code> → zamiana; <code>H[2]</code> ojciec <code>H[1]=9</code>, 6 ≤ 9 → break (3 porównania).</p>
+<p><strong>Odp.: 11</strong></p>
+</details>
+<p><strong>T5.</strong> Jaki stan tablicy <code>H[1..7]</code> po wstawieniu <code>1 2 3 4 5 6 7</code>? Ile wynosi <code>Count</code>?</p>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>wstawiamy</th>
+<th>po</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>[1]</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2&gt;1 zam. → <code>[2, 1]</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3&gt;2 zam. → <code>[3, 1, 2]</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>H[4]</code>: 4&gt;1 zam., 4&gt;3 zam. → <code>[4, 3, 2, 1]</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>H[5]</code>: 5&gt;3 zam., 5&gt;4 zam. → <code>[5, 4, 2, 1, 3]</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>H[6]</code>: 6&gt;2 zam., 6&gt;5 zam. → <code>[6, 4, 5, 1, 3, 2]</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>H[7]</code>: 7&gt;5 zam., 7&gt;6 zam. → <code>[7, 4, 6, 1, 3, 2, 5]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Count</code> = 0+1+1+2+2+2+2 = 10.</p>
+<p><img loading="lazy" src="img/06-rosnaco7.png" alt="Kopiec po 1..7"></p>
+<p><strong>Odp.: <code>[7, 4, 6, 1, 3, 2, 5]</code>, Count = 10.</strong></p>
+</details>
+<p><strong>T6.</strong> Wstawiamy <code>5 3 8 1 9 2</code>. Jaka jest tablica? <code>Count</code>? Ile zamian?</p>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>wstawiamy</th>
+<th>porównania</th>
+<th>po</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>0</td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3≤5 (1)</td>
+<td><code>[5, 3]</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>8&gt;5 zam. (1)</td>
+<td><code>[8, 3, 5]</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1≤3 (1)</td>
+<td><code>[8, 3, 5, 1]</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>H[5]</code>: 9&gt;3 zam., 9&gt;8 zam. (2)</td>
+<td><code>[9, 8, 5, 1, 3]</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>H[6]</code>: 2≤5 (1)</td>
+<td><code>[9, 8, 5, 1, 3, 2]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odp.: <code>[9, 8, 5, 1, 3, 2]</code>, Count = 6, zamiany = 3.</strong></p>
+</details>
+<p><strong>T7.</strong> Na kopcu z wykładu <code>[300, 250, 90, 160, 120, 40, 60, 130, 18, 22, 70]</code> wykonujemy dwa razy <code>TakeMax()</code>. Co zwracają i jaka jest tablica na końcu?</p>
+<details><summary>Rozwiązanie</summary>
+<ol>
+<li><code>TakeMax</code> → 300. Ostatni (70) do korzenia: <code>[70, 250, 90, 160, 120, 40, 60, 130, 18, 22]</code>. Synowie 250, 90 → większy 250 &gt; 70, zamiana. W <code>V[2]</code>: synowie <code>V[4]=160</code>, <code>V[5]=120</code> → 160 &gt; 70, zamiana. W <code>V[4]</code>: synowie <code>V[8]=130</code>, <code>V[9]=18</code> → 130 &gt; 70, zamiana. <code>V[8]</code> liść. → <code>[250, 160, 90, 130, 120, 40, 60, 70, 18, 22]</code>.</li>
+<li><code>TakeMax</code> → 250. Ostatni (22) do korzenia; większy syn 160 → zamiana; w <code>V[2]</code> synowie 130, 120 → 130, zamiana; w <code>V[4]</code> synowie <code>V[8]=70</code>, <code>V[9]=18</code> → 70, zamiana. → <code>[160, 130, 90, 70, 120, 40, 60, 22, 18]</code>.</li>
+</ol>
+<p><strong>Odp.: 300, 250; <code>[160, 130, 90, 70, 120, 40, 60, 22, 18]</code>.</strong></p>
+</details>
+<p><strong>T8.</strong> W programie z egzaminu przenosimy <code>Count+= 1</code> tak, by stał <strong>po</strong> <code>if ... break</code> (tuż przed <code>tmp= H[son]</code>). Wejście <code>3 1 4 1 5 9 2 6</code>. Wynik?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Teraz <code>Count</code> liczy <strong>zamiany</strong> (obrót zakończony <code>break</code> nie dolicza się). Z tabelki w §6.5 kolumna „zamiany”: 0+0+1+0+2+2+0+2 = 7. Porównań było 11 (T4) — różnica 4 to cztery wstawienia zakończone <code>break</code> (1, 1, 2 i 6); 4, 5 i 9 doszły do korzenia bez <code>break</code>, a pierwsza 3 nie weszła do pętli.</p>
+<p><strong>Odp.: 7</strong></p>
+</details>
+<p><strong>T9.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span>:
+    n = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-variable language_">self</span>.x = x
+        A.n += <span class="hljs-number">1</span>
+a = A(<span class="hljs-number">1</span>)
+b = A(<span class="hljs-number">2</span>)
+b.x = <span class="hljs-number">5</span>
+c = A(b.x + a.x)
+<span class="hljs-built_in">print</span>(A.n, a.x, b.x, c.x)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Trzy obiekty → <code>A.n = 3</code> (pole klasy, zwiększane przez <code>A.n</code>). <code>a.x=1</code>, <code>b.x</code> nadpisane na 5, <code>c.x = 5+1 = 6</code>.</p>
+<p><strong>Odp.: <code>3 1 5 6</code></strong></p>
+</details>
+<p><strong>T10.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Zwierze</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, imie</span>):
+        <span class="hljs-variable language_">self</span>.imie = imie
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">glos</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;...&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">przedstaw</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.imie + <span class="hljs-string">&quot;: &quot;</span> + <span class="hljs-variable language_">self</span>.glos()
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Pies</span>(<span class="hljs-title class_ inherited__">Zwierze</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">glos</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;hau&quot;</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Szczeniak</span>(<span class="hljs-title class_ inherited__">Pies</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, imie</span>):
+        <span class="hljs-built_in">super</span>().__init__(imie + <span class="hljs-string">&quot; junior&quot;</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">glos</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">super</span>().glos() + <span class="hljs-string">&quot;!&quot;</span>
+<span class="hljs-keyword">for</span> z <span class="hljs-keyword">in</span> [Zwierze(<span class="hljs-string">&quot;Kot&quot;</span>), Pies(<span class="hljs-string">&quot;Reks&quot;</span>), Szczeniak(<span class="hljs-string">&quot;Reks&quot;</span>)]:
+    <span class="hljs-built_in">print</span>(z.przedstaw())
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<ul>
+<li><code>Zwierze(&quot;Kot&quot;)</code>: <code>glos</code> ojca → <code>Kot: ...</code></li>
+<li><code>Pies(&quot;Reks&quot;)</code>: konstruktor odziedziczony; <code>przedstaw</code> (z <code>Zwierze</code>) wywołuje <code>self.glos()</code> — a <code>self</code> to pies, więc <strong>nadpisane</strong> <code>glos</code> → <code>Reks: hau</code></li>
+<li><code>Szczeniak(&quot;Reks&quot;)</code>: własny konstruktor przekazuje ojcu <code>&quot;Reks junior&quot;</code>; <code>glos</code> = <code>super().glos()</code> (czyli <code>Pies.glos</code> = <code>&quot;hau&quot;</code>) + <code>&quot;!&quot;</code> → <code>Reks junior: hau!</code></li>
+</ul>
+<p><strong>Odp.:</strong></p>
+<pre class="hljs lang-plaintext"><code>Kot: ...
+Reks: hau
+Reks junior: hau!
+</code></pre>
+</details>
+<p><strong>T11.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code>a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]
+b = a
+c = a[:]
+b.append(<span class="hljs-number">3</span>)
+c.append(<span class="hljs-number">4</span>)
+a[<span class="hljs-number">0</span>] = <span class="hljs-number">9</span>
+<span class="hljs-built_in">print</span>(a, b, c)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>a</code> i <code>b</code> to ta sama lista: po <code>b.append(3)</code> i <code>a[0]=9</code> → <code>[9, 2, 3]</code>. <code>c</code> to kopia zrobiona przed zmianami: <code>[1, 2]</code> + 4.</p>
+<p><strong>Odp.: <code>[9, 2, 3] [9, 2, 3] [1, 2, 4]</code></strong></p>
+</details>
+<p><strong>T12.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code>T = [[<span class="hljs-number">0</span>]*<span class="hljs-number">3</span>]*<span class="hljs-number">3</span>
+T[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] = <span class="hljs-number">5</span>
+U = [[<span class="hljs-number">0</span>]*<span class="hljs-number">3</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>)]
+U[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] = <span class="hljs-number">5</span>
+<span class="hljs-built_in">print</span>(T)
+<span class="hljs-built_in">print</span>(U)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>[[0]*3]*3</code> to trzy odwołania do <strong>jednego</strong> wiersza → zmiana widoczna „we wszystkich”. W <code>U</code> każdy wiersz jest osobną listą.</p>
+<p><strong>Odp.:</strong></p>
+<pre class="hljs lang-plaintext"><code>[[0, 5, 0], [0, 5, 0], [0, 5, 0]]
+[[0, 5, 0], [0, 0, 0], [0, 0, 0]]
+</code></pre>
+</details>
+<p><strong>T13.</strong> Program <code>WindowStack</code> z §6.2 dostaje wejście <code>1 2 3 4</code>. Co wypisze?</p>
+<details><summary>Rozwiązanie</summary>
+<p><code>Push</code> kładzie elementy od końca tablicy: <code>S[99]=1, S[98]=2, S[97]=3, S[96]=4</code>, <code>Top = 96</code>. <code>Start</code>: <code>Window = 96</code>. <code>LookUp</code> → <code>S[96] = 4</code>, <code>Window = 97</code>; <code>LookUp</code> → 3. Stos nienaruszony, więc <code>Pop</code> zdejmuje 4, 3, 2, 1.</p>
+<p><strong>Odp.:</strong></p>
+<pre class="hljs lang-plaintext"><code>4
+3
+4  3  2  1
+</code></pre>
+</details>
+<p><strong>T14.</strong> Które wejście da w programie z egzaminu wynik <code>3</code>? a) <code>4 3 2 1</code>, b) <code>1 2 3 4</code>, c) <code>2 1 4 3</code>, d) <code>1 3 2 4</code>.</p>
+<details><summary>Rozwiązanie</summary>
+<ul>
+<li>a) malejący: 0+1+1+1 = <strong>3</strong>.</li>
+<li>b) rosnący: 0+1+1+2 = 4.</li>
+<li>c) 2; 1≤2 (1); 4&gt;2 zam. do korzenia (1); 3 w <code>H[4]</code>, ojciec 1 → zam., ojciec 4 → stop (2) → 4.</li>
+<li>d) 1; 3&gt;1 zam. (1); 2≤3 (1); 4 w <code>H[4]</code>: &gt;1 zam., &gt;3 zam. (2) → 4.</li>
+</ul>
+<p><strong>Odp.: a)</strong></p>
+</details>
+<p><strong>T15.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Konto</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, saldo</span>):
+        <span class="hljs-variable language_">self</span>.saldo = saldo
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">wplac</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-variable language_">self</span>.saldo += x
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">zmien</span>(<span class="hljs-params">k</span>):
+    k.wplac(<span class="hljs-number">100</span>)
+    k = Konto(<span class="hljs-number">0</span>)
+    k.wplac(<span class="hljs-number">5</span>)
+k1 = Konto(<span class="hljs-number">50</span>)
+k2 = k1
+zmien(k2)
+k2.wplac(<span class="hljs-number">1</span>)
+<span class="hljs-built_in">print</span>(k1.saldo, k2.saldo)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>k2</code> to alias <code>k1</code> (jeden obiekt). W <code>zmien</code> parametr <code>k</code> wskazuje ten sam obiekt: <code>wplac(100)</code> → 150. Potem <code>k = Konto(0)</code> zmienia tylko lokalną nazwę <code>k</code> — wpłata 5 idzie na nowe, zaraz zapomniane konto. Na zewnątrz <code>k2.wplac(1)</code> → 151; <code>k1</code> i <code>k2</code> to wciąż ten sam obiekt.</p>
+<p><strong>Odp.: <code>151 151</code></strong></p>
+</details>
+<p><strong>T16.</strong> Funkcja <code>insert</code> z wykładu (lista w C, §6.4) zostaje wywołana: <code>insert(0, 7); insert(0, 5); insert(5, 3); insert(1, 9);</code>. Jaka jest lista (od <code>head.nxt</code>)?</p>
+<details><summary>Rozwiązanie</summary>
+<ul>
+<li><code>insert(0,7)</code>: <code>ptr=&amp;head</code>, pętla nie rusza → <code>[7]</code>.</li>
+<li><code>insert(0,5)</code>: wpięte za <code>head</code> → <code>[5, 7]</code>.</li>
+<li><code>insert(5,3)</code>: pętla idzie, dopóki <code>indx&gt;0</code> <strong>i</strong> jest następnik: head → 5 → 7 (<code>indx</code> 5→4→3), 7 nie ma następnika → stop, wpinamy za 7 → <code>[5, 7, 3]</code>.</li>
+<li><code>insert(1,9)</code>: jeden krok (head → 5), wpinamy za 5 → <code>[5, 9, 7, 3]</code>.</li>
+</ul>
+<p><strong>Odp.: <code>[5, 9, 7, 3]</code></strong> (sprawdzone gcc).</p>
+</details>
+<h3 id="trudniejsze" tabindex="-1">Trudniejsze</h3>
+<p><strong>H1.</strong> Program z egzaminu, wejście <code>1 2 3 … 31</code>. Wynik?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Ściśle rosnący → element <code>i</code> robi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mclose">⌋</span></span></span></span> porównań. Grupy: <code>i=2..3</code> (2×1), <code>4..7</code> (4×2), <code>8..15</code> (8×3), <code>16..31</code> (16×4): 2 + 8 + 24 + 64 = 98.</p>
+<p><strong>Odp.: 98</strong></p>
+</details>
+<p><strong>H2.</strong> Kolejka priorytetowa: wstawiamy <code>4 10 3 5 1</code> (<code>insert</code> z egzaminu), potem pięć razy <code>TakeMax()</code>. Jaki jest kopiec po wstawieniach, w jakiej kolejności wychodzą elementy i ile zamian wykonają łącznie wszystkie <code>TakeMax</code>?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Wstawianie: 4 → <code>[4]</code>; 10&gt;4 zam. → <code>[10,4]</code>; 3 → <code>[10,4,3]</code>; 5 w <code>H[4]</code>: 5&gt;4 zam., 5≤10 → <code>[10,5,3,4]</code>; 1 → <code>[10,5,3,4,1]</code>.</p>
+<p><code>TakeMax</code>:</p>
+<ol>
+<li>→ 10; 1 do korzenia <code>[1,5,3,4]</code>; większy syn 5: zam. <code>[5,1,3,4]</code>; syn <code>V[4]=4</code>: zam. <code>[5,4,3,1]</code> (2 zamiany).</li>
+<li>→ 5; 1 do korzenia <code>[1,4,3]</code>; większy syn 4: zam. <code>[4,1,3]</code> (1).</li>
+<li>→ 4; 3 do korzenia <code>[3,1]</code>; 3 ≥ 1 stop (0).</li>
+<li>→ 3; <code>[1]</code> (0). 5. → 1.</li>
+</ol>
+<p>Elementy wychodzą malejąco — to jest <strong>sortowanie przez kopcowanie</strong> (heapsort).</p>
+<p><strong>Odp.: kopiec <code>[10, 5, 3, 4, 1]</code>; kolejność 10 5 4 3 1; 3 zamiany.</strong></p>
+</details>
+<p><strong>H3.</strong> Funkcja <code>Min</code> z Testu 2024-12-19 (§6.7) dostaje kopiec z zadania T6, <code>[9, 8, 5, 1, 3, 2]</code>, <code>Last = 6</code>. Ile wynosi <code>Left</code>, ile obrotów robi pętla <code>for</code>, co zwraca funkcja?</p>
+<details><summary>Rozwiązanie</summary>
+<p><code>Left</code>: 1 → 2 → 4 (<code>8 &gt; 6</code> stop). Pętla <code>for i = 4..6</code>: 3 obroty, <code>v[4..6] = 1, 3, 2</code> → min 1.</p>
+<p><strong>Odp.: Left = 4, 3 obroty, wynik 1.</strong></p>
+</details>
+<p><strong>H4.</strong> Wejście programu z egzaminu: <code>7 7 8 8 9 9</code>. Wynik? Jaka tablica?</p>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>wstawiamy</th>
+<th>porównania</th>
+<th>po</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>0</td>
+<td><code>[7]</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>7≤7 stop (1)</td>
+<td><code>[7, 7]</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>8&gt;7 zam. (1, do korzenia)</td>
+<td><code>[8, 7, 7]</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>H[4]</code>: 8&gt;7 zam.; <code>H[2]</code>: 8≤8 stop (2)</td>
+<td><code>[8, 8, 7, 7]</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>H[5]</code>: 9&gt;8 zam.; <code>H[2]</code>: 9&gt;8 zam. (2)</td>
+<td><code>[9, 8, 7, 7, 8]</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>H[6]</code>: 9&gt;7 zam.; <code>H[3]</code>: 9≤9 stop (2)</td>
+<td><code>[9, 8, 9, 7, 8, 7]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Count = 0+1+1+2+2+2 = 8 (zamian 5).</p>
+<p><strong>Odp.: 8; <code>[9, 8, 9, 7, 8, 7]</code>.</strong></p>
+</details>
+<p><strong>H5.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">K</span>:
+    L = []
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.M = []
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dodaj</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-variable language_">self</span>.L.append(x)
+        <span class="hljs-variable language_">self</span>.M.append(x)
+p = K(); q = K()
+p.dodaj(<span class="hljs-number">1</span>); q.dodaj(<span class="hljs-number">2</span>); p.dodaj(<span class="hljs-number">3</span>)
+<span class="hljs-built_in">print</span>(p.L, q.L, p.M, q.M)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>L</code> to pole <strong>klasy</strong> — jedna lista dla wszystkich; <code>self.L.append</code> jej nie zastępuje, tylko dopisuje. <code>M</code> to pole <strong>obiektu</strong> (każdy ma swoje z <code>__init__</code>). <code>L = [1,2,3]</code> (widziana przez <code>p</code> i <code>q</code>), <code>p.M = [1,3]</code>, <code>q.M = [2]</code>.</p>
+<p><strong>Odp.: <code>[1, 2, 3] [1, 2, 3] [1, 3] [2]</code></strong></p>
+</details>
+<p><strong>H6.</strong> Co wypisze?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">B</span>:
+    ile = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.ile += <span class="hljs-number">1</span>
+x=B(); y=B()
+<span class="hljs-built_in">print</span>(B.ile, x.ile, y.ile)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>self.ile += 1</code> to <code>self.ile = self.ile + 1</code>: odczyt znajduje pole klasy (0), a <strong>przypisanie</strong> tworzy nowe pole obiektu = 1. Pole klasy zostaje 0.</p>
+<p><strong>Odp.: <code>0 1 1</code></strong></p>
+</details>
+
+</section>
+<nav class="pager"><a class="prev" href="05-rekurencja-rekordy-pamiec.html"><small>← Poprzedni</small>5. Rekurencja, funkcje jako parametry, rekordy i pamięć</a><a class="next" href="07-zlozonosc.html"><small>Następny →</small>7. Złożoność obliczeniowa</a></nav>
+</main>
+</div>
+<script>window.MD_CHAPTERS=["00-jak-zdac","01-programowanie-imperatywne","02-uklady-cyfrowe","03-asembler","04-stos-i-podprogramy","05-rekurencja-rekordy-pamiec","06-klasy-listy-kopiec","07-zlozonosc","08-liczby-rzeczywiste","09-przetwarzanie-tekstu","10-testy-z-lat-ubieglych","11-zestawy-cwiczeniowe"];</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.600
+Jak działa komputer? Według pomysłu von Neumanna każda operacja ma swój numer, czyli kod operacji. Program to ciąg takich liczb w pamięci.
+
+2
+00:00:10.050 --> 00:00:19.314
+Procesor w kółko powtarza cztery kroki: pobiera instrukcję spod adresu z licznika rozkazów, przesuwa licznik dalej, dekoduje ją i wykonuje.
+
+3
+00:00:19.764 --> 00:00:26.772
+Skok to po prostu wpisanie nowego adresu do licznika rozkazów. Dzięki skokom da się zrobić warunki i pętle.
+
+4
+00:00:27.622 --> 00:00:39.070
+Procesor 8086 ma 16-bitowe rejestry: AX, BX, CX, DX, SI oraz DI. To jak zmienne całkowite w języku C.
+
+5
+00:00:39.520 --> 00:00:50.176
+printReg wypisuje rejestr szesnastkowo, czterema cyframi. 258 to 0102, bo 1·256 + 2.
+
+6
+00:00:51.026 --> 00:01:00.914
+Instrukcja mov kopiuje, add dodaje, a sub odejmuje. Zawsze najpierw piszemy rejestr, który się zmienia, tak jak w przypisaniu w języku C.
+
+7
+00:01:01.364 --> 00:01:11.084
+Śledźmy przykład z wykładu. Na początku AX = 3, a BX = 5. mov bx, ax kopiuje trójkę do BX.
+
+8
+00:01:11.534 --> 00:01:17.126
+add ax, ax podwaja AX: 6. Drugi raz: 12.
+
+9
+00:01:17.576 --> 00:01:24.608
+sub ax, bx: 12 − 3 = 9. Ten kod liczy 3·AX.
+
+10
+00:01:25.458 --> 00:01:35.994
+Rejestr ma 16 bitów i liczy jak licznik kilometrów: po FFFF jest 0000. Wszystko liczymy modulo 65536.
+
+11
+00:01:36.444 --> 00:01:47.052
+Liczbę ujemną −x zapisujemy jako 65536 − x. Na przykład −17 to FFEF szesnastkowo.
+
+12
+00:01:47.502 --> 00:02:05.622
+Dla add, sub, inc, dec, neg i dla AX po mul możesz liczyć zwykłymi liczbami, także ujemnymi, i dopiero na końcu wziąć modulo. Ale przed div, oraz gdy pytają o DX po mul, zamień liczbę ujemną na 65536 − x.
+
+13
+00:02:06.472 --> 00:02:15.592
+mul ma jeden argument i mnoży przez niego AX. Wynik ma 32 bity: starsza połowa trafia do DX, a młodsza do AX.
+
+14
+00:02:16.042 --> 00:02:29.002
+div dzieli całą parę DX:AX. Iloraz trafia do AX, a reszta do DX. Zawsze sprawdź, co jest w DX. Zwykle program zeruje DX przed dzieleniem.
+
+15
+00:02:29.452 --> 00:02:39.844
+Na przykład 300 · 300 = 90000. To za dużo na 16 bitów: w DX jest 0001, a w AX 5F90 szesnastkowo.
+
+16
+00:02:40.694 --> 00:02:48.014
+cmp porównuje dwie liczby i ustawia flagi, ale nie zmienia rejestrów. Zaraz po nim stoi skok warunkowy.
+
+17
+00:02:48.464 --> 00:02:56.120
+je to „równe”, jg „większe”, jl „mniejsze”, a litera n znaczy „nie”. jmp skacze zawsze.
+
+18
+00:02:56.570 --> 00:03:06.722
+Uwaga: jg, jl, jng i jnl porównują liczby ze znakiem. FFFF to dla nich −1, czyli mniej niż 1.
+
+19
+00:03:07.172 --> 00:03:15.428
+Pętla to skok wstecz. Ten program dodaje do AX kolejne wartości CX. dec zmniejsza CX o jeden.
+
+20
+00:03:15.878 --> 00:03:26.726
+Dopóki CX > 0, jg wraca do etykiety pet. Po czterech obrotach CX = 0 i pętla się kończy. AX = 10.
+
+21
+00:03:27.576 --> 00:03:37.368
+push kładzie kopię rejestru na stos, a pop zdejmuje wartość ze szczytu. Jak ze stosem talerzy, więc instrukcje pop piszemy w odwrotnej kolejności.
+
+22
+00:03:37.818 --> 00:03:46.482
+pop nie musi trafić do tego samego rejestru. push ax, a potem pop cx kopiuje dawną wartość AX do CX.
+
+23
+00:03:47.332 --> 00:04:01.828
+Teraz zadanie z testu z 2025 roku. W BX była liczba naturalna mniejsza niż 32000, a na końcu AX = 0. Jakie mogło być BX? Podaj wszystkie możliwości.
+
+24
+00:04:02.278 --> 00:04:14.950
+Oznaczmy początkowe BX literą x. Dwie pierwsze instrukcje push tylko zapamiętują DX i CX. Dwie ostatnie instrukcje pop je przywrócą, więc na AX nie wpływają.
+
+25
+00:04:15.400 --> 00:04:27.304
+Do AX wpisujemy −17, czyli FFEF. mul bx mnoży to przez x. Liczy się tylko młodsza połowa wyniku: w AX jest −17x.
+
+26
+00:04:27.754 --> 00:04:31.426
+push ax odkłada −17x na stos.
+
+27
+00:04:31.876 --> 00:04:37.660
+Potem kopiujemy x do AX i mnożymy przez x. W AX jest x².
+
+28
+00:04:38.110 --> 00:04:43.510
+pop cx zdejmuje ze szczytu stosu −17x i wpisuje do CX.
+
+29
+00:04:43.960 --> 00:04:51.088
+Dodajemy CX i 30. W AX jest x² − 17x + 30.
+
+30
+00:04:51.538 --> 00:04:57.394
+Dwie ostatnie instrukcje pop przywracają CX i DX. AX już się nie zmienia.
+
+31
+00:04:57.844 --> 00:05:06.748
+Dostajemy równanie modulo 65536. Lewa strona to (x − 2)(x − 15).
+
+32
+00:05:07.198 --> 00:05:18.526
+Czynniki różnią się o 13, więc jeden jest nieparzysty i wszystkie dwójki siedzą w drugim. Dla x < 32000 zostaje x = 2 albo x = 15.
+
+33
+00:05:18.976 --> 00:05:25.552
+Sprawdźmy 15: −255 + 225 + 30 = 0.
+
+34
+00:05:26.002 --> 00:05:31.882
+Odpowiedź szesnastkowo: F oraz 2. Dokładnie tak brzmi oficjalna odpowiedź.
+
+35
+00:05:32.732 --> 00:05:45.092
+Zapamiętaj. Wynik podawaj szesnastkowo. mul zapisuje wynik w DX i AX, a div dzieli całą parę, więc sprawdź DX i zamień liczby ujemne na liczby bez znaku.
+
+36
+00:05:45.542 --> 00:05:53.294
+jg, jl, jng i jnl liczą ze znakiem. W zadaniu odwrotnym podaj wszystkie rozwiązania.
+

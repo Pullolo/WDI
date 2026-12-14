@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.528
+Komputer w środku liczy tylko na zerach i jedynkach. Jeden przewód niesie jeden bit: zero albo jeden.
+
+2
+00:00:06.978 --> 00:00:14.130
+Bramka logiczna liczy z bitów na wejściach jeden bit na wyjściu. Trzy podstawowe bramki to AND, OR i NOT.
+
+3
+00:00:14.580 --> 00:00:27.180
+Bramka AND daje jedynkę tylko wtedy, gdy oba wejścia są jedynkami. Bramka OR daje jedynkę, gdy choć jedno wejście jest jedynką. Uwaga: 1 OR 1 to też 1.
+
+4
+00:00:27.630 --> 00:00:36.294
+Bramka NOT odwraca bit: z zera robi jedynkę, a z jedynki zero. Kółeczko na rysunku bramki zawsze oznacza właśnie negację.
+
+5
+00:00:36.744 --> 00:00:46.560
+Z kółeczkiem powstają kolejne bramki. NAND to zanegowany AND, a NOR to zanegowany OR. XOR daje jedynkę wtedy, gdy wejścia są różne.
+
+6
+00:00:47.010 --> 00:00:59.538
+Przydaje się sztuczka z furtką. AND z zerem zawsze daje zero, a AND z jedynką przepuszcza drugi sygnał. OR z jedynką zawsze daje jedynkę, a OR z zerem przepuszcza drugi sygnał.
+
+7
+00:01:00.388 --> 00:01:11.956
+Weźmy układ z trzech bramek. Wejście A równe 1, wejście B równe 1, wejście C równe 0. Najpierw nazywamy przewody w środku układu: P i R.
+
+8
+00:01:12.406 --> 00:01:20.110
+P to wyjście bramki NAND z wejść A i B. 1 i 1 daje w bramce AND jedynkę, więc NAND daje zero.
+
+9
+00:01:20.560 --> 00:01:27.376
+R to bramka OR z wejść B i C. Wejście B jest jedynką, więc R = 1.
+
+10
+00:01:27.826 --> 00:01:37.378
+Na końcu Z to AND z P i R. 0 i 1 daje 0. Tablica prawdy to ten sam rachunek powtórzony dla każdej kombinacji wejść.
+
+11
+00:01:38.228 --> 00:01:47.780
+Bramki niczego nie pamiętają. Do zapamiętania bitu służy przerzutnik D. Ma wejście danych D, wejście zegarowe CL i wyjście Q.
+
+12
+00:01:48.230 --> 00:02:00.998
+Zegar to sygnał, który ciągle zmienia się z zera na jeden i z powrotem. Chwila zmiany z zera na jeden to zbocze narastające. Trójkącik przy wejściu CL mówi, że przerzutnik reaguje właśnie na nie.
+
+13
+00:02:01.448 --> 00:02:12.536
+Zasada jest jedna. W chwili zbocza narastającego przerzutnik zapisuje: Q staje się równe D. Przez resztę czasu Q stoi w miejscu, cokolwiek dzieje się z D.
+
+14
+00:02:12.986 --> 00:02:22.610
+Zobaczmy to na wykresie. Na zboczu pierwszym D = 0, więc Q zostaje zerem. Krótki impuls D tuż po zboczu niczego nie zmienia.
+
+15
+00:02:23.060 --> 00:02:28.916
+Na zboczu drugim D też jest zerem, choć zaraz potem rośnie. Q nadal równa się zero.
+
+16
+00:02:29.366 --> 00:02:36.758
+Na zboczu trzecim D = 1, więc Q zmienia się na jeden i trzyma tę wartość, nawet gdy D potem spada.
+
+17
+00:02:37.208 --> 00:02:45.272
+Gdy przerzutników jest kilka ze wspólnym zegarem, wszystkie przełączają się naraz, a każdy bierze stare wartości, sprzed zbocza.
+
+18
+00:02:46.122 --> 00:02:58.098
+Teraz prawdziwe zadanie z testu z grudnia 2025 roku. Trzy przerzutniki D mają wspólny zegar C. Jaka liczba Y2 Y1 Y0 będzie w chwili t?
+
+19
+00:02:58.548 --> 00:03:09.084
+Krok pierwszy: równania. Pierwszy przerzutnik dostaje X, drugi wyjście pierwszego, a trzeci wyjście drugiego. Na początku wszystkie wyjścia są zerami.
+
+20
+00:03:09.534 --> 00:03:16.518
+Krok drugi: na przebiegu C zaznaczamy zbocza narastające przed chwilą t i numerujemy je. Jest ich pięć.
+
+21
+00:03:16.968 --> 00:03:29.520
+Zbocze 1. X = 1. Y2 przyjmuje X, czyli 1. Y1 i Y0 przyjmują stare wartości, czyli zera. Stan 100.
+
+22
+00:03:29.970 --> 00:03:43.770
+Zbocze 2. X nadal równe 1. Y2 = 1, Y1 dostaje stare Y2, czyli 1, a Y0 stare Y1, czyli 0. Stan 110.
+
+23
+00:03:44.220 --> 00:03:51.684
+Zbocze 3. X = 1. Jedynki przesuwają się dalej w prawo. Stan 111.
+
+24
+00:03:52.134 --> 00:04:01.758
+Zbocze 4. Teraz X = 0. Y2 dostaje zero, a jedynki przesuwają się w prawo. Stan 011.
+
+25
+00:04:02.208 --> 00:04:13.200
+Zbocze 5. X znowu równe 1. Y2 = 1, Y1 dostaje stare 0, a Y0 starą jedynkę. Stan 101.
+
+26
+00:04:13.650 --> 00:04:24.738
+Uwaga na pułapkę. Tuż przed chwilą t X spada do zera, ale po piątym zboczu nie ma już zbocza, które by to zapisało. Liczą się tylko wartości X na zboczach.
+
+27
+00:04:25.188 --> 00:04:36.612
+Odpowiedź: Y2 Y1 Y0 = 101. Dziesiętnie 4 + 1, czyli 5. Dokładnie taka jest odpowiedź oficjalna.
+
+28
+00:04:37.462 --> 00:04:48.358
+Podsumujmy przepis. Wypisz równania D dla każdego przerzutnika. Zaznacz i ponumeruj zbocza narastające przed chwilą t. Na każdym zboczu odczytaj X.
+
+29
+00:04:48.808 --> 00:05:03.040
+Zrób tabelkę: jeden wiersz to jedno zbocze, a nowe wartości liczysz ze starych, z poprzedniego wiersza. Na końcu zamień wynik na liczbę: 4·Y2 + 2·Y1 + Y0.
+
+30
+00:05:03.490 --> 00:05:15.130
+I trzy pułapki. Zbocza opadające się nie liczą. Zbocza po chwili t się nie liczą. A wartość X w samej chwili t nie ma znaczenia. Powodzenia na teście!
+

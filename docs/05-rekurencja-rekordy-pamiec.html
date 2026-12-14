@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Rekurencja, funkcje jako parametry, rekordy i pamięć — WDI</title>
+<script>try{const t=localStorage.getItem('wdi-theme'); if(t) document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="05-rekurencja-rekordy-pamiec">
+<div id="readbar"></div>
+<button id="menu-btn" onclick="document.querySelector('nav.toc').classList.toggle('show')">☰ Spis treści</button>
+<div class="layout">
+<nav class="toc">
+  <div class="brand"><a href="index.html">Wprowadzenie do informatyki</a></div>
+  <div class="sub">Notatki na test (tematy 1–9) · 2026-12-14</div>
+  <input id="toc-search" type="search" placeholder="Szukaj w spisie (Enter = na stronie)…" autocomplete="off">
+  <div class="tools">
+    <button id="btn-sol" type="button">Pokaż wszystkie rozwiązania</button>
+    <button id="btn-theme" type="button" title="Przełącz motyw jasny/ciemny">◐</button>
+  </div>
+  <div class="progress-txt" id="progress-txt"></div>
+  <ul id="toc-list"><li class="t1" data-ch="00-jak-zdac"><a href="00-jak-zdac.html">0. Jak zdać test z WDI — instrukcja obsługi tych notatek</a><ul><li class="t2"><a href="00-jak-zdac.html#jak-wyglada-test">Jak wygląda test</a></li><li class="t2"><a href="00-jak-zdac.html#plan-nauki-gdy-zostaly-1-2-dni">Plan nauki (gdy zostały 1–2 dni)</a></li><li class="t2"><a href="00-jak-zdac.html#zlote-zasady-na-tescie">Złote zasady na teście</a></li><li class="t2"><a href="00-jak-zdac.html#jak-czytac-te-notatki">Jak czytać te notatki</a></li></ul></li><li class="t1" data-ch="01-programowanie-imperatywne"><a href="01-programowanie-imperatywne.html">1. Programowanie imperatywne: C i Python od zera</a><ul><li class="t2"><a href="01-programowanie-imperatywne.html#1-2-najprostszy-program-tylko-wypisywanie">1.2. Najprostszy program: tylko wypisywanie</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-3-zmienne-typy-przypisanie">1.3. Zmienne, typy, przypisanie</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-4-operatory-arytmetyczne-i-ich-priorytet">1.4. Operatory arytmetyczne i ich priorytet</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-5-dzielenie-calkowite-i-reszta-najwazniejsza-pulapka">1.5. Dzielenie całkowite i reszta — NAJWAŻNIEJSZA PUŁAPKA</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-6-wejscie-scanf-i-input">1.6. Wejście: scanf i input</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-7-warunki-porownania-if-else">1.7. Warunki: porównania, &amp;amp;&amp;amp;, ||, !, if/else, ?:</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-8-petle-while-i-for">1.8. Pętle: while i for</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-9-proste-tablice">1.9. Proste tablice</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-10-proste-funkcje">1.10. Proste funkcje</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-11-przepisy">1.11. Przepisy</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-12-programowanie-deklaratywne-prolog">1.12. Programowanie deklaratywne (Prolog)</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-13-zadania-z-dawnych-testow">1.13. Zadania z dawnych testów</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-14-typowe-bledy-i-pulapki">1.14. Typowe błędy i pułapki</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-15-sciaga">1.15. Ściąga</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-16-trening">1.16. Trening</a></li></ul></li><li class="t1" data-ch="02-uklady-cyfrowe"><a href="02-uklady-cyfrowe.html">2. Układy cyfrowe</a><ul><li class="t2"><a href="02-uklady-cyfrowe.html#2-2-bramki-logiczne">2.2. Bramki logiczne</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-3-jak-policzyc-wyjscie-ukladu-z-bramek">2.3. Jak policzyć wyjście układu z bramek</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-4-polsumator-sumator-i-sumator-4-bitowy">2.4. Półsumator, sumator i sumator 4-bitowy</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-5-bramka-toffoli-i-cnot">2.5. Bramka Toffoli i CNOT</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-6-multiplekser-i-dekoder">2.6. Multiplekser i dekoder</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-7-przerzutniki-i-rejestry-uklady-z-pamiecia">2.7. Przerzutniki i rejestry — układy z pamięcią</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-8-wykresy-czasowe-przepis-krok-po-kroku">2.8. Wykresy czasowe — przepis krok po kroku</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-9-zadania-z-dawnych-testow">2.9. Zadania z dawnych testów</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-10-typowe-bledy-i-pulapki">2.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-11-sciaga">2.11. Ściąga</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-12-trening">2.12. Trening</a></li></ul></li><li class="t1" data-ch="03-asembler"><a href="03-asembler.html">3. Komputer i asembler 8086</a><ul><li class="t2"><a href="03-asembler.html#3-2-rejestry-procesora-8086">3.2. Rejestry procesora 8086</a></li><li class="t2"><a href="03-asembler.html#3-3-instrukcje-mov-add-sub-oraz-inc-dec-neg">3.3. Instrukcje mov, add, sub (oraz inc, dec, neg)</a></li><li class="t2"><a href="03-asembler.html#3-4-arytmetyka-16-bitowa-przepelnienie-i-liczby-ujemne-kod-u2">3.4. Arytmetyka 16-bitowa: przepełnienie i liczby ujemne (kod U2)</a></li><li class="t2"><a href="03-asembler.html#3-5-mnozenie-i-dzielenie-mul-div-i-para-dx-ax">3.5. Mnożenie i dzielenie: mul, div i para DX:AX</a></li><li class="t2"><a href="03-asembler.html#3-6-porownania-i-skoki-cmp-flagi-sf-i-zf-je-jne-jg-jl-jng-jnl-jmp">3.6. Porównania i skoki: cmp, flagi SF i ZF, je/jne/jg/jl/jng/jnl, jmp</a></li><li class="t2"><a href="03-asembler.html#3-7-petle-w-asemblerze">3.7. Pętle w asemblerze</a></li><li class="t2"><a href="03-asembler.html#3-8-push-i-pop-przechowanie-rejestrow-minimum">3.8. push i pop — przechowanie rejestrów (minimum)</a></li><li class="t2"><a href="03-asembler.html#3-9-wykonanie-symboliczne-jaka-byla-wartosc-poczatkowa">3.9. Wykonanie symboliczne — „jaka była wartość początkowa?”</a></li><li class="t2"><a href="03-asembler.html#3-10-maszyna-turinga">3.10. Maszyna Turinga</a></li><li class="t2"><a href="03-asembler.html#3-11-przepisy-krok-po-kroku">3.11. Przepisy krok po kroku</a></li><li class="t2"><a href="03-asembler.html#3-12-zadania-z-dawnych-testow">3.12. Zadania z dawnych testów</a></li><li class="t2"><a href="03-asembler.html#3-13-typowe-bledy-i-pulapki">3.13. Typowe błędy i pułapki</a></li><li class="t2"><a href="03-asembler.html#3-14-sciaga">3.14. Ściąga</a></li><li class="t2"><a href="03-asembler.html#3-15-trening">3.15. Trening</a></li></ul></li><li class="t1" data-ch="04-stos-i-podprogramy"><a href="04-stos-i-podprogramy.html">4. Stos, podprogramy i wskaźniki</a><ul><li class="t2"><a href="04-stos-i-podprogramy.html#4-2-stos-sprzetowy-procesora-i-rejestr-sp">4.2. Stos sprzętowy procesora i rejestr SP</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-3-podprogramy-call-i-ret">4.3. Podprogramy: call i ret</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-4-parametry-podprogramow-przez-wartosc-i-przez-referencje">4.4. Parametry podprogramów: przez wartość i przez referencję</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-5-wskazniki-w-c-i">4.5. Wskaźniki w C: &amp;amp; i *</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-6-przepisy-krok-po-kroku">4.6. Przepisy krok po kroku</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-7-zadania-z-dawnych-testow">4.7. Zadania z dawnych testów</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-8-typowe-bledy-i-pulapki">4.8. Typowe błędy i pułapki</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-9-sciaga">4.9. Ściąga</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-10-trening">4.10. Trening</a></li></ul></li><li class="t1 current open" data-ch="05-rekurencja-rekordy-pamiec"><a href="05-rekurencja-rekordy-pamiec.html">5. Rekurencja, funkcje jako parametry, rekordy i pamięć</a><ul><li class="t2"><a href="#5-2-funkcja-jako-parametr">5.2. Funkcja jako parametr</a></li><li class="t2"><a href="#5-3-przepisy-jak-rozwiazac-zadanie-co-wypisze-program">5.3. Przepisy: jak rozwiązać zadanie „co wypisze program”</a></li><li class="t2"><a href="#5-4-wiecej-o-petlach-ang-more-on-loops">5.4. Więcej o pętlach (ang. More on loops)</a></li><li class="t2"><a href="#5-5-rekordy-struct-w-c">5.5. Rekordy: struct w C</a></li><li class="t2"><a href="#5-6-slowniki-w-pythonie">5.6. Słowniki w Pythonie</a></li><li class="t2"><a href="#5-7-dynamiczna-alokacja-pamieci">5.7. Dynamiczna alokacja pamięci</a></li><li class="t2"><a href="#5-8-klasy-jako-moduly-programowe-wstep">5.8. Klasy jako moduły programowe (wstęp)</a></li><li class="t2"><a href="#5-9-zadania-z-dawnych-testow">5.9. Zadania z dawnych testów</a></li><li class="t2"><a href="#5-10-typowe-bledy-i-pulapki">5.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="#5-11-sciaga">5.11. Ściąga</a></li><li class="t2"><a href="#5-12-trening">5.12. Trening</a></li></ul></li><li class="t1" data-ch="06-klasy-listy-kopiec"><a href="06-klasy-listy-kopiec.html">6. Klasy, listy i kopiec</a><ul><li class="t2"><a href="06-klasy-listy-kopiec.html#6-2-dziedziczenie">6.2. Dziedziczenie</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-3-listy-w-pythonie">6.3. Listy w Pythonie</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-4-listy-w-c-lista-wskaznikowa">6.4. Listy w C (lista wskaźnikowa)</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-5-kopiec-sterta-ang-heap">6.5. Kopiec (sterta, ang. heap)</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-6-przepisy">6.6. Przepisy</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-7-zadania-z-dawnych-testow">6.7. Zadania z dawnych testów</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-8-typowe-bledy-i-pulapki">6.8. Typowe błędy i pułapki</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-9-sciaga">6.9. Ściąga</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-10-trening">6.10. Trening</a></li></ul></li><li class="t1" data-ch="07-zlozonosc"><a href="07-zlozonosc.html">7. Złożoność obliczeniowa</a><ul><li class="t2"><a href="07-zlozonosc.html#7-2-notacja-duze-o">7.2. Notacja „duże O”</a></li><li class="t2"><a href="07-zlozonosc.html#7-3-zlozonosc-algorytmu-rodzaje">7.3. Złożoność algorytmu — rodzaje</a></li><li class="t2"><a href="07-zlozonosc.html#7-4-jak-liczyc-kroki-typowe-konstrukcje">7.4. Jak liczyć kroki — typowe konstrukcje</a></li><li class="t2"><a href="07-zlozonosc.html#7-5-kopiec-wstawianie-i-usuwanie-w-m">7.5. Kopiec: wstawianie i usuwanie w O(logn)</a></li><li class="t2"><a href="07-zlozonosc.html#7-6-rozmiar-danych-to-liczba-cyfr">7.6. Rozmiar danych to liczba cyfr</a></li><li class="t2"><a href="07-zlozonosc.html#7-7-zlozonosc-problemu">7.7. Złożoność problemu</a></li><li class="t2"><a href="07-zlozonosc.html#7-8-przepisy">7.8. Przepisy</a></li><li class="t2"><a href="07-zlozonosc.html#7-9-zadania-z-dawnych-testow">7.9. Zadania z dawnych testów</a></li><li class="t2"><a href="07-zlozonosc.html#7-10-typowe-bledy-i-pulapki">7.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="07-zlozonosc.html#7-11-sciaga">7.11. Ściąga</a></li><li class="t2"><a href="07-zlozonosc.html#7-12-trening">7.12. Trening</a></li></ul></li><li class="t1" data-ch="08-liczby-rzeczywiste"><a href="08-liczby-rzeczywiste.html">8. Liczby rzeczywiste i metody numeryczne</a><ul><li class="t2"><a href="08-liczby-rzeczywiste.html#8-2-ulamki-dwojkowe">8.2. Ułamki dwójkowe</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-3-zapis-zmiennoprzecinkowy-znak-cecha-mantysa">8.3. Zapis zmiennoprzecinkowy: znak, cecha, mantysa</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-4-standard-ieee-754-pojedyncza-precyzja-float">8.4. Standard IEEE 754 — pojedyncza precyzja (float)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-5-union-i-kolejnosc-bajtow-little-endian">8.5. union i kolejność bajtów (little-endian)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-6-niedomiar-nadmiar-i-stabilnosc-numeryczna">8.6. Niedomiar, nadmiar i stabilność numeryczna</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-7-wielomiany-funkcja-power-a-schemat-hornera">8.7. Wielomiany: funkcja Power a schemat Hornera</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-8-metoda-newtona-i-algorytm-herona-m">8.8. Metoda Newtona i algorytm Herona (a​)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-9-szereg-maclaurina-m-i-m">8.9. Szereg Maclaurina: ex i cosx</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-10-przepisy-krok-po-kroku">8.10. Przepisy krok po kroku</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-11-zadania-z-dawnych-testow">8.11. Zadania z dawnych testów</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-12-typowe-bledy-i-pulapki">8.12. Typowe błędy i pułapki</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-13-sciaga">8.13. Ściąga</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-14-trening">8.14. Trening</a></li></ul></li><li class="t1" data-ch="09-przetwarzanie-tekstu"><a href="09-przetwarzanie-tekstu.html">9. Przetwarzanie tekstu i wyrażenia regularne</a><ul><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-2-ascii-znaki-to-liczby">9.2. ASCII — znaki to liczby</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-3-konwersje-typow">9.3. Konwersje typów</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-4-getchar-putchar-i-eof">9.4. getchar, putchar i EOF</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-5-napisy-teksty">9.5. Napisy (teksty)</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-6-wyrazenia-regularne">9.6. Wyrażenia regularne</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-7-przepis-czy-napis-pasuje-do-wzorca">9.7. Przepis: czy napis pasuje do wzorca?</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-8-zadania-z-dawnych-testow">9.8. Zadania z dawnych testów</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-9-typowe-bledy-i-pulapki">9.9. Typowe błędy i pułapki</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-10-sciaga">9.10. Ściąga</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-11-trening">9.11. Trening</a></li></ul></li><li class="t1" data-ch="10-testy-z-lat-ubieglych"><a href="10-testy-z-lat-ubieglych.html">10. Testy z lat ubiegłych — arkusze do samodzielnego rozwiązania</a><ul><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-1-test-2025-12-19-najnowszy-najwazniejszy">Arkusz 1: Test 2025-12-19 (najnowszy — najważniejszy!)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-2-test-2024-12-19-a">Arkusz 2: Test 2024-12-19 (A)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-3-test-2023-12-21-grupa-a">Arkusz 3: Test 2023-12-21, grupa A</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-4-test-2023-12-21-grupa-b">Arkusz 4: Test 2023-12-21, grupa B</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-5-test-2022-12-15-a">Arkusz 5: Test 2022-12-15 (A)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-6-egzamin-2024-02-07">Arkusz 6: Egzamin 2024-02-07</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-7-egzamin-poprawkowy-2024-02-19">Arkusz 7: Egzamin poprawkowy 2024-02-19</a></li></ul></li><li class="t1" data-ch="11-zestawy-cwiczeniowe"><a href="11-zestawy-cwiczeniowe.html">11. Zestawy ćwiczeniowe — próbne testy</a><ul><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-1">Zestaw 1</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-2">Zestaw 2</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-3">Zestaw 3</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-4">Zestaw 4</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-5">Zestaw 5</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-6">Zestaw 6</a></li></ul></li></ul>
+</nav>
+<main>
+<section class="chapter" id="ch-05-rekurencja-rekordy-pamiec">
+<h1 id="5-rekurencja-funkcje-jako-parametry-rekordy-i-pamiec" tabindex="-1">5. Rekurencja, funkcje jako parametry, rekordy i pamięć</h1>
+<p>W tym rozdziale poznasz funkcje, które <strong>wywołują same siebie</strong> (rekurencja), funkcje <strong>przekazywane do innych funkcji jako parametr</strong>, a także więcej o pętlach, <strong>rekordy</strong> (<code>struct</code> w C, słowniki w Pythonie) i <strong>dynamiczną alokację pamięci</strong> (<code>malloc</code>/<code>free</code>).</p>
+<p>Na teście prawie zawsze jest <strong>jedno zadanie „co wypisze ten program w Pythonie?”</strong>, w którym jest rekurencja i funkcja przekazana jako parametr (Test 2025 zad. 1, Test 2023 zad. 6, Test 2022 zad. 3). Takie zadanie rozwiązuje się mechanicznie: <strong>podstawiasz nazwę funkcji za parametr</strong> i liczysz wartości <strong>tabelką od najmniejszego n w górę</strong>. Wszystko poniżej ćwiczymy na zadaniach z testów i na 27 nowych zadaniach.</p>
+<p>Jak działa stos przy wywołaniach (<code>call</code>/<code>ret</code>), przekazywanie przez wartość i wskaźniki w C — to jest w rozdziale 04. Tu z tego korzystamy, ale nie powtarzamy.</p>
+<figure class="video"><video controls preload="metadata" src="animacje/05-rekurencja-rekordy-pamiec.mp4"><track kind="subtitles" src="animacje/05-rekurencja-rekordy-pamiec.vtt" srclang="pl" label="Polski"></video><figcaption>🎬 Animacja: 05-rekurencja-rekordy-pamiec</figcaption></figure>
+## 5.1. Rekurencja
+<h3 id="co-to-jest" tabindex="-1">Co to jest</h3>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Rekurencja</strong> (ang. <em>recursion</em>) — funkcja w swojej treści <strong>wywołuje samą siebie</strong>, ale dla „mniejszego” argumentu. Każda funkcja rekurencyjna ma:</p>
+<ol>
+<li><strong>warunek końca</strong> (ang. <em>base case</em>) — dla małych argumentów zwraca wynik od razu, bez wywoływania siebie;</li>
+<li><strong>krok rekurencyjny</strong> — dla większych argumentów liczy wynik z wyników dla mniejszych argumentów.</li>
+</ol>
+</blockquote>
+<blockquote class="callout c-int"><p><strong>Intuicja.</strong> Jak lalki matrioszki: żeby dojść do środka, otwierasz lalkę, w niej jest mniejsza lalka, w niej jeszcze mniejsza… aż trafisz na najmniejszą, której się nie da otworzyć (warunek końca). Bez warunku końca funkcja wywoływałaby się w nieskończoność (w Pythonie: błąd <code>RecursionError</code>, w asemblerze — przepełnienie stosu, bo każde <code>call</code> zajmuje 4 bajty; patrz rozdział 04).</p>
+</blockquote>
+<h3 id="silnia-przyklad-z-wykladu" tabindex="-1">Silnia — przykład z wykładu</h3>
+<p>Silnia: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>, a <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">0</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Zauważ, że <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)!</span></span></span></span> — to jest gotowy przepis rekurencyjny.</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">fact</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n==<span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>             <span class="hljs-comment"># warunek końca</span>
+    <span class="hljs-keyword">return</span> n*fact(n-<span class="hljs-number">1</span>)       <span class="hljs-comment"># krok rekurencyjny</span>
+
+<span class="hljs-built_in">print</span>(fact(<span class="hljs-number">5</span>))
+</code></pre>
+<p>Wynik: <code>120</code>. Jak to się liczy:</p>
+<pre class="hljs lang-plaintext"><code>fact(5) = 5 * fact(4)
+              fact(4) = 4 * fact(3)
+                            fact(3) = 3 * fact(2)
+                                          fact(2) = 2 * fact(1)
+                                                        fact(1) = 1 * fact(0)
+                                                                      fact(0) = 1
+</code></pre>
+<p>Wywołania „schodzą w dół” aż do <code>fact(0)</code>, a potem wyniki <strong>wracają w górę</strong>: <code>fact(1)=1</code>, <code>fact(2)=2</code>, <code>fact(3)=6</code>, <code>fact(4)=24</code>, <code>fact(5)=120</code>.</p>
+<p>To samo w C (słowo <code>int</code> przed nazwą = funkcja zwraca liczbę całkowitą):</p>
+<pre class="hljs lang-c"><code><span class="hljs-type">int</span> <span class="hljs-title function_">fact</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span>{
+    <span class="hljs-keyword">if</span> (n==<span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">return</span> n*fact(n<span class="hljs-number">-1</span>);}
+</code></pre>
+<h3 id="fibonacci-dwa-wywolania-naraz" tabindex="-1">Fibonacci — dwa wywołania naraz</h3>
+<p>Na wykładzie ciąg Fibonacciego zaczyna się od <strong>dwóch jedynek</strong>: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span> dla <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>. Kolejne wyrazy: 1, 1, 2, 3, 5, 8, 13, 21…</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">F</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">return</span> F(n-<span class="hljs-number">1</span>) + F(n-<span class="hljs-number">2</span>)
+</code></pre>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Tu <code>F(0) = 1</code> (nie 0, jak w niektórych książkach). Zawsze czytaj warunek końca w kodzie, a nie z pamięci!</p>
+</blockquote>
+<p>Teraz funkcja wywołuje siebie <strong>dwa razy</strong>. Wywołania tworzą <strong>drzewo wywołań</strong> — każde wywołanie to węzeł, a jego „dzieci” to wywołania, które ono robi:</p>
+<pre class="hljs lang-plaintext"><code>                       F(4)
+                 /            \
+             F(3)               F(2)
+           /      \            /    \
+        F(2)      F(1)      F(1)    F(0)
+       /    \
+    F(1)    F(0)
+</code></pre>
+<p>Liście (dolne węzły) to warunki końca, każdy daje 1. <code>F(4)</code> = liczba liści = 5. Liczba <strong>wywołań</strong> = liczba wszystkich węzłów = 9.</p>
+<p><img loading="lazy" src="img/05-drzewo-fib.png" alt="Drzewo wywołań F(4)"></p>
+<h3 id="tabelka-zamiast-drzewa-najszybsza-metoda-na-tescie" tabindex="-1">Tabelka zamiast drzewa — najszybsza metoda na teście</h3>
+<p>Drzewo szybko rośnie (<code>F(6)</code> to już 25 węzłów). Do policzenia <strong>wartości</strong> nie trzeba rysować drzewa — wystarczy tabelka <strong>od najmniejszego n w górę</strong>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F(n)</td>
+<td>1</td>
+<td>1</td>
+<td>1+1=2</td>
+<td>2+1=3</td>
+<td>3+2=5</td>
+<td>5+3=8</td>
+<td>8+5=13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Każdą kolejną wartość liczysz z dwóch poprzednich, które już masz w tabelce.</p>
+<h3 id="liczenie-wywolan" tabindex="-1">Liczenie wywołań</h3>
+<p>Czasem pytają: <strong>ile razy zostanie wywołana funkcja?</strong> Też tabelka! Niech <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> = liczba wywołań przy obliczaniu <code>F(n)</code> (łącznie z pierwszym). Wtedy:</p>
+<ul>
+<li>dla <code>n &lt; 2</code>: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (tylko to jedno wywołanie);</li>
+<li>dla <code>n ≥ 2</code>: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span></span> (to wywołanie + wszystko, co zrobią dwa podwywołania).</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W(n)</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>9</td>
+<td>15</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout c-formula"><p><strong>Zapamiętaj.</strong> Liczba wywołań = 1 + suma wywołań dzieci. Wartość i liczba wywołań to <strong>dwie różne tabelki</strong>.</p>
+</blockquote>
+<h3 id="nwd-rekurencyjnie" tabindex="-1">NWD rekurencyjnie</h3>
+<p>Największy wspólny dzielnik (NWD, ang. <em>GCD</em>). Wersja z odejmowaniem (wykład) jest pętlą; wersja z resztą z dzielenia (algorytm Euklidesa) jest naturalnie rekurencyjna: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">NWD</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">NWD</span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span>, a <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">NWD</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>.</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">gcd</span>(<span class="hljs-params">a, b</span>):
+    <span class="hljs-keyword">if</span> b == <span class="hljs-number">0</span>: <span class="hljs-keyword">return</span> a
+    <span class="hljs-keyword">return</span> gcd(b, a % b)      <span class="hljs-comment"># % to reszta z dzielenia</span>
+
+<span class="hljs-built_in">print</span>(gcd(<span class="hljs-number">84</span>, <span class="hljs-number">36</span>))
+</code></pre>
+<p><code>gcd(84,36)</code> → <code>gcd(36,12)</code> (bo 84 % 36 = 12) → <code>gcd(12,0)</code> → <code>12</code>. Wynik: <code>12</code>, 3 wywołania.</p>
+<h3 id="kolejnosc-wypisywania-przed-czy-po-wywolaniu" tabindex="-1">Kolejność wypisywania: przed czy po wywołaniu?</h3>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">p</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">0</span>:
+        p(n-<span class="hljs-number">1</span>)
+        <span class="hljs-built_in">print</span>(n, end=<span class="hljs-string">&quot; &quot;</span>)      <span class="hljs-comment"># PO wywołaniu</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">q</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">0</span>:
+        <span class="hljs-built_in">print</span>(n, end=<span class="hljs-string">&quot; &quot;</span>)      <span class="hljs-comment"># PRZED wywołaniem</span>
+        q(n-<span class="hljs-number">1</span>)
+
+p(<span class="hljs-number">3</span>); <span class="hljs-built_in">print</span>()
+q(<span class="hljs-number">3</span>)
+</code></pre>
+<p>Wynik:</p>
+<pre class="hljs lang-plaintext"><code>1 2 3 
+3 2 1 
+</code></pre>
+<p><code>q</code> wypisuje „w drodze w dół” (3, potem 2, potem 1). <code>p</code> najpierw schodzi aż do <code>p(0)</code> i wypisuje dopiero „w drodze w górę”, czyli od najmniejszego. (<code>print(n, end=&quot; &quot;)</code> — wypisz n i zamiast znaku nowej linii dopisz spację.)</p>
+<h2 id="5-2-funkcja-jako-parametr" tabindex="-1">5.2. Funkcja jako parametr</h2>
+<h3 id="idea" tabindex="-1">Idea</h3>
+<p>W Pythonie (i w C) funkcję można <strong>przekazać do innej funkcji jak zwykłą wartość</strong>. Parametr, który dostał funkcję, można potem <strong>wywołać</strong> — z nawiasami.</p>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> Jeśli w wywołaniu <code>Sigma(1, 4, fact)</code> trzecim argumentem jest nazwa funkcji <code>fact</code> (<strong>bez nawiasów!</strong>), to wewnątrz <code>Sigma</code> parametr <code>F</code> <strong>jest</strong> funkcją <code>fact</code>, a zapis <code>F(j)</code> znaczy dokładnie <code>fact(j)</code>.</p>
+</blockquote>
+<p>Przykład z wykładu — suma <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.417em;vertical-align:-0.4358em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9812em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">m</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mord mathnormal mtight">o</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> dla dowolnej funkcji <code>F</code>:</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">Sigma</span>(<span class="hljs-params">From, To, F</span>):
+    Sum= <span class="hljs-number">0</span>
+    j= From
+    <span class="hljs-keyword">while</span> j &lt;= To:
+        Sum+= F(j)
+        j+= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> Sum
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fact</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n==<span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> n*fact(n-<span class="hljs-number">1</span>)
+
+<span class="hljs-built_in">print</span>(Sigma(<span class="hljs-number">1</span>, <span class="hljs-number">4</span>, fact))
+</code></pre>
+<p>Wynik: <code>33</code>, bo 1! + 2! + 3! + 4! = 1 + 2 + 6 + 24 = 33.</p>
+<p>W C robi się to samo, tylko typ parametru jest dziwny: <code>int (*F)(int n)</code> czyta się „F to (wskaźnik na) funkcję, która bierze <code>int</code> i zwraca <code>int</code>”:</p>
+<pre class="hljs lang-c"><code><span class="hljs-type">int</span> <span class="hljs-title function_">Sigma</span><span class="hljs-params">(<span class="hljs-type">int</span> From, <span class="hljs-type">int</span> To, <span class="hljs-type">int</span> (*F)(<span class="hljs-type">int</span> n))</span>{
+    <span class="hljs-type">int</span> j, Sum;
+    Sum= <span class="hljs-number">0</span>;
+    j= From;
+    <span class="hljs-keyword">while</span> (j&lt;=To){
+        Sum+= F(j);
+        j+= <span class="hljs-number">1</span>; }
+    <span class="hljs-keyword">return</span> Sum; }
+...
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, Sigma(<span class="hljs-number">1</span>, <span class="hljs-number">4</span>, fact));     <span class="hljs-comment">// 33</span>
+</code></pre>
+<h3 id="print-tez-jest-funkcja" tabindex="-1"><code>print</code> też jest funkcją!</h3>
+<p>W Pythonie <code>print</code> to zwykła funkcja, więc też można ją przekazać:</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>(<span class="hljs-params">x, a</span>):
+    a(x, end=<span class="hljs-string">&quot;  &quot;</span>)      <span class="hljs-comment"># a to teraz print</span>
+
+show(<span class="hljs-number">7</span>, <span class="hljs-built_in">print</span>)          <span class="hljs-comment"># działa jak print(7, end=&quot;  &quot;)</span>
+</code></pre>
+<p>Wynik: <code>7  </code> (siódemka i dwie spacje). Tak było w Teście 2022 (zad. 3 niżej).</p>
+<h3 id="funkcja-przekazana-samej-sobie" tabindex="-1">Funkcja przekazana… samej sobie</h3>
+<p>Najbardziej podchwytliwe: <code>print(f(5, 1, f))</code> — funkcja <code>f</code> dostaje <strong>samą siebie</strong> jako trzeci parametr <code>g</code>. Wtedy <code>g(1,1,g)</code> to po prostu <code>f(1,1,f)</code> — <strong>zwykłe wywołanie f</strong>, które trzeba policzyć! (Test 2023 zad. 6.)</p>
+<blockquote class="callout c-int"><p><strong>Wskazówka.</strong> Gdy widzisz parametr-funkcję, <strong>przepisz kod w głowie z podstawioną nazwą</strong>. Jeśli parametr jest przekazywany „w dół” bez zmian (<code>f(n-1, k, g)</code>), to przez całe obliczenie ma tę samą wartość — można go traktować jak stałą.</p>
+</blockquote>
+<h2 id="5-3-przepisy-jak-rozwiazac-zadanie-co-wypisze-program" tabindex="-1">5.3. Przepisy: jak rozwiązać zadanie „co wypisze program”</h2>
+<h3 id="przepis-a-sledzenie-rekurencji" tabindex="-1">Przepis A — śledzenie rekurencji</h3>
+<ol>
+<li>Znajdź <strong>warunek końca</strong> (<code>if n &lt; 2: return 1</code>). Zapisz, co zwraca dla małych n. Uważaj na <code>&lt;</code> vs <code>&lt;=</code>!</li>
+<li>Uprość: <strong>podstaw</strong> stałe parametry (np. <code>k = 1</code>) i funkcje-parametry (np. <code>g = f</code>). Jeśli w kodzie jest wywołanie o stałych argumentach (<code>g(1,1,g)</code>), policz je <strong>najpierw</strong> — to jest liczba.</li>
+<li>Zrób <strong>tabelkę wartości od najmniejszego n w górę</strong>: n = 0, 1, 2, … aż do potrzebnego. Każdą wartość licz z wcześniejszych kolumn.</li>
+<li>Jeśli pytają o <strong>liczbę wywołań</strong> — druga tabelka: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">suma </span></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord text"><span class="mord"> dzieci</span></span></span></span></span>, a dla warunku końca <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</li>
+<li>Jeśli funkcja <strong>wypisuje</strong> (<code>print</code>) — sprawdź, czy wypisuje <strong>przed</strong> wywołaniem rekurencyjnym (kolejność „w dół”), czy <strong>po</strong> (kolejność „w górę”). Tu narysuj małe drzewo i obchodź je po kolei.</li>
+<li>Na końcu przeczytaj, <strong>co dokładnie jest wypisywane</strong> (cała wartość? <code>end=&quot;  &quot;</code>? kilka liczb?).</li>
+</ol>
+<h3 id="przepis-b-funkcja-jako-parametr" tabindex="-1">Przepis B — funkcja jako parametr</h3>
+<ol>
+<li>W wywołaniu (np. <code>Log(F(6), F)</code>) zobacz, <strong>która nazwa</strong> trafia do którego parametru. <code>F(6)</code> to <strong>liczba</strong> (wynik), <code>F</code> bez nawiasów to <strong>funkcja</strong>.</li>
+<li>Policz najpierw argumenty-liczby (<code>F(6) = 13</code>).</li>
+<li>W treści funkcji zamień nazwę parametru na prawdziwą nazwę (<code>f(x+1)</code> → <code>F(x+1)</code>).</li>
+<li>Śledź pętlę/rekurencję tabelką (kolumny: zmienne, warunek, wynik warunku).</li>
+</ol>
+<h2 id="5-4-wiecej-o-petlach-ang-more-on-loops" tabindex="-1">5.4. Więcej o pętlach (ang. <em>More on loops</em>)</h2>
+<h3 id="for-w-c" tabindex="-1"><code>for</code> w C</h3>
+<p>Pętla <code>for</code> w C to skrócony zapis pętli <code>while</code>:</p>
+<pre class="hljs lang-c"><code><span class="hljs-keyword">for</span>(init; cond; next){          init;
+    body;                ≡      <span class="hljs-keyword">while</span> (cond){
+}                                   body;
+                                    next;
+                                }
+</code></pre>
+<p><code>init</code> — wykonywane raz na początku; <code>cond</code> — warunek sprawdzany <strong>przed</strong> każdym obrotem; <code>next</code> — wykonywane <strong>po</strong> każdym obrocie. Przykład (Fibonacci pętlą, z wykładu):</p>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">Fib</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span>{
+    <span class="hljs-type">int</span> F0, F1, F2, i;
+    <span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    F0= F1= <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span>(i= <span class="hljs-number">2</span>; i &lt; n+<span class="hljs-number">1</span>; i+= <span class="hljs-number">1</span>){
+        F2= F0 + F1;
+        F0= F1;
+        F1= F2; }
+    <span class="hljs-keyword">return</span> F1; }
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, Fib(<span class="hljs-number">5</span>));
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<p>Wynik: <code>8</code>. (<code>F0= F1= 1;</code> wpisuje 1 do obu zmiennych naraz.)</p>
+<h3 id="for-w-pythonie-i-range" tabindex="-1"><code>for</code> w Pythonie i <code>range</code></h3>
+<p>W Pythonie <code>for zmienna in range(start, limit, krok):</code> przebiega liczby od <code>start</code> <strong>do <code>limit</code>, ale bez niego</strong>, co <code>krok</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>zapis</th>
+<th>start</th>
+<th>krok</th>
+<th>przykład</th>
+<th>liczby</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range(b)</code></td>
+<td>0</td>
+<td>1</td>
+<td><code>range(5)</code></td>
+<td>0 1 2 3 4</td>
+</tr>
+<tr>
+<td><code>range(a, b)</code></td>
+<td>a</td>
+<td>1</td>
+<td><code>range(2, 6)</code></td>
+<td>2 3 4 5</td>
+</tr>
+<tr>
+<td><code>range(a, b, c)</code></td>
+<td>a</td>
+<td>c</td>
+<td><code>range(1, 10, 3)</code></td>
+<td>1 4 7</td>
+</tr>
+<tr>
+<td>krok ujemny</td>
+<td>a</td>
+<td>c &lt; 0</td>
+<td><code>range(10, 0, -3)</code></td>
+<td>10 7 4 1</td>
+</tr>
+<tr>
+<td>pusty</td>
+<td></td>
+<td></td>
+<td><code>range(5, 2)</code></td>
+<td>(nic)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> <code>limit</code> <strong>nigdy</strong> nie jest osiągany. Przy kroku dodatnim pętla idzie „dopóki <code>&lt; limit</code>”, przy ujemnym „dopóki <code>&gt; limit</code>”. <code>for i in range(2, n+1)</code> przebiega 2, 3, …, n.</p>
+</blockquote>
+<p>Fibonacci w Pythonie (z wykładu) — <code>F0, F1 = F1, F2</code> to przypisanie dwóch zmiennych naraz:</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">Fib</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">0</span>: <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+    F0, F1 = <span class="hljs-number">1</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n+<span class="hljs-number">1</span>, <span class="hljs-number">1</span>):
+        F2= F0 + F1
+        F0, F1 = F1, F2
+    <span class="hljs-keyword">return</span> F1
+<span class="hljs-built_in">print</span>(Fib(<span class="hljs-number">5</span>))           <span class="hljs-comment"># 8</span>
+</code></pre>
+<h3 id="break" tabindex="-1"><code>break</code></h3>
+<p><code>break</code> natychmiast <strong>wychodzi z pętli</strong> (najbliższej). Program idzie dalej za pętlą.</p>
+<h3 id="wczytywanie-znana-liczba-danych" tabindex="-1">Wczytywanie: znana liczba danych</h3>
+<p>Gdy na początku wejścia jest liczba danych <code>n</code> (slajd „What will the result be?”):</p>
+<pre class="hljs lang-c"><code><span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+sum= <span class="hljs-number">0</span>;
+i= <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (i &lt; n){
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;x);
+    sum+= x;
+    i+= <span class="hljs-number">1</span>; }
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, sum);
+</code></pre>
+<p>Dla wejścia <code>3 1 2 3</code> (najpierw n = 3, potem trzy liczby) wynik: <code>6</code>.</p>
+<h3 id="scanf-zwraca-liczbe-wczytanych-danych" tabindex="-1"><code>scanf</code> zwraca liczbę wczytanych danych</h3>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <code>scanf</code> to <strong>funkcja</strong> — zwraca wartość: <strong>liczbę poprawnie wczytanych pozycji</strong> albo <strong><code>EOF</code></strong> (stała równa <strong>−1</strong>), gdy skończyło się wejście (ang. <em>end of file</em>). Można ją wywołać jak procedurę (wtedy wynik jest ignorowany) albo użyć wyniku w warunku.</p>
+</blockquote>
+<p>Dzięki temu można czytać <strong>nieznaną liczbę danych</strong> — aż do końca wejścia:</p>
+<pre class="hljs lang-c"><code><span class="hljs-type">int</span> x, sum;
+sum= <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;x) != EOF){     <span class="hljs-comment">// dopóki nie koniec wejścia</span>
+    sum+= x;}
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, sum);
+</code></pre>
+<p>Wejście <code>1 2</code> <code>3</code> → wynik <code>6</code>. Bezpieczniejsza wersja (zatrzyma się też na „śmieciu”, np. literze):</p>
+<pre class="hljs lang-c"><code><span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;x) == <span class="hljs-number">1</span>){ ... }      <span class="hljs-comment">// dopóki udało się wczytać 1 liczbę</span>
+</code></pre>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> <code>scanf(&quot;%d %d&quot;, &amp;a, &amp;b)</code> może zwrócić 2 (obie wczytane), 1 (tylko pierwsza), 0 (nic, bo na wejściu np. litera) albo −1 (koniec wejścia). Wersja z <code>!= EOF</code> przy literze na wejściu <strong>zapętli się</strong>, bo <code>scanf</code> zwraca wtedy 0 (nie −1) i nie posuwa się dalej.</p>
+</blockquote>
+<p>W Pythonie do końca wejścia czytamy tak:</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">import</span> sys
+<span class="hljs-built_in">sum</span>= <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> sys.stdin:           <span class="hljs-comment"># każda linia wejścia</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> line.split():       <span class="hljs-comment"># każde słowo w linii</span>
+        <span class="hljs-built_in">sum</span>+= <span class="hljs-built_in">int</span>(x)
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">sum</span>)
+</code></pre>
+<h3 id="wyrazenie-przypisania-i-c" tabindex="-1">Wyrażenie przypisania, <code>++</code> i <code>--</code> (C)</h3>
+<p>W C przypisanie <strong>ma wartość</strong> (wpisaną liczbę): <code>printf(&quot;%d&quot;, n+= 1)</code> zwiększa n i wypisuje nową wartość. Ponadto:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>zapis</th>
+<th>co robi</th>
+<th>wartość wyrażenia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n++</code></td>
+<td>zwiększa n o 1</td>
+<td><strong>stara</strong> wartość</td>
+</tr>
+<tr>
+<td><code>++n</code></td>
+<td>zwiększa n o 1</td>
+<td><strong>nowa</strong> wartość</td>
+</tr>
+<tr>
+<td><code>n--</code>, <code>--n</code></td>
+<td>analogicznie zmniejsza</td>
+<td>stara / nowa</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hljs lang-c"><code><span class="hljs-type">int</span> n= <span class="hljs-number">2</span>;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;:  %d\n&quot;</span>, n++);    <span class="hljs-comment">// :  2   (potem n = 3)</span>
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;:: %d\n&quot;</span>, n);      <span class="hljs-comment">// :: 3</span>
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;:::%d\n&quot;</span>, ++n);    <span class="hljs-comment">// :::4</span>
+</code></pre>
+<h2 id="5-5-rekordy-struct-w-c" tabindex="-1">5.5. Rekordy: <code>struct</code> w C</h2>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Rekord</strong> (ang. <em>record</em>) — jedna zmienna złożona z kilku <strong>pól</strong> (ang. <em>fields</em>), każde ze swoją nazwą (i typem). Pierwszy język z rekordami to COBOL. W C rekord to <code>struct</code>.</p>
+</blockquote>
+<blockquote class="callout c-int"><p><strong>Intuicja.</strong> Rekord to formularz: „Osoba: rok urodzenia ___, gotówka ___”. Jedna zmienna <code>Einstein</code> ma dwie „rubryki”.</p>
+</blockquote>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Person</span> {</span><span class="hljs-type">int</span> Born;
+               <span class="hljs-type">int</span> Cash;
+              };                    <span class="hljs-comment">// definicja typu: rekord z polami Born i Cash</span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{
+    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Person</span> <span class="hljs-title">Einstein</span>;</span>         <span class="hljs-comment">// zmienna typu struct Person</span>
+    Einstein.Born= <span class="hljs-number">1879</span>;            <span class="hljs-comment">// dostęp do pola: Zmienna.Pole</span>
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, Einstein.Born); }
+</code></pre>
+<p>Wynik: <code>1879</code>. Dostęp do pola zapisujemy <strong>kropką</strong>: <code>RecordVar.Field</code>.</p>
+<h3 id="typedef-nowa-nazwa-typu" tabindex="-1"><code>typedef</code> — nowa nazwa typu</h3>
+<p><code>typedef staryTyp nowaNazwa;</code> nadaje typowi drugą nazwę:</p>
+<pre class="hljs lang-c"><code><span class="hljs-keyword">typedef</span> <span class="hljs-type">int</span> Natural;
+Natural x, y;                  <span class="hljs-comment">// to po prostu int x, y;</span>
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Person</span> <span class="hljs-title">Men</span>;</span>
+Men Einstein;                  <span class="hljs-comment">// to samo co struct Person Einstein;</span>
+</code></pre>
+<h3 id="tablica-rekordow-zadanie-z-wykladu-test-assignment" tabindex="-1">Tablica rekordów — zadanie z wykładu („Test assignment”)</h3>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Elem</span> {</span><span class="hljs-type">int</span> Id;
+             <span class="hljs-type">int</span> PLN;
+             <span class="hljs-type">int</span> Persn;};
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Elem</span> <span class="hljs-title">Student</span>;</span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{
+    <span class="hljs-type">int</span> j;
+    Student S[] = { <span class="hljs-number">10</span>, <span class="hljs-number">4200</span>, <span class="hljs-number">7</span>,
+                    <span class="hljs-number">20</span>, <span class="hljs-number">3000</span>, <span class="hljs-number">3</span>,
+                    <span class="hljs-number">30</span>, <span class="hljs-number">3000</span>, <span class="hljs-number">2</span>,
+                    <span class="hljs-number">40</span>, <span class="hljs-number">2200</span>, <span class="hljs-number">2</span>};
+    <span class="hljs-keyword">for</span>(j=<span class="hljs-number">0</span>; !(S[j].PLN/S[j].Persn &gt; <span class="hljs-number">900</span>); j++)
+        ;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d \n&quot;</span>, S[j].Id);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<ul>
+<li>Tablica <code>S</code> ma 4 rekordy; liczby wpisują się po kolei w pola: <code>S[0] = {Id 10, PLN 4200, Persn 7}</code> itd.</li>
+<li>Pętla <code>for</code> ma <strong>puste ciało</strong> (sam średnik <code>;</code>) — tylko zwiększa <code>j</code>, dopóki warunek jest prawdziwy. <code>!</code> to zaprzeczenie: pętla kręci się, <strong>dopóki NIE</strong> (dochód na osobę &gt; 900). <code>/</code> na liczbach <code>int</code> to dzielenie całkowite.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>j</th>
+<th>PLN / Persn</th>
+<th>&gt; 900?</th>
+<th>pętla dalej?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>4200 / 7 = 600</td>
+<td>nie</td>
+<td>tak (j++)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3000 / 3 = 1000</td>
+<td>tak</td>
+<td><strong>stop</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Wynik: <code>20</code>.</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> <code>int</code> + <code>/</code> = dzielenie całkowite (4200/7 = 600, 3000/2 = 1500, 2200/2 = 1100, 5/2 = 2). Patrz rozdział 01.</p>
+</blockquote>
+<h2 id="5-6-slowniki-w-pythonie" tabindex="-1">5.6. Słowniki w Pythonie</h2>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Słownik</strong> (ang. <em>dictionary</em>, typ <code>dict</code>) — zbiór par <strong>klucz : wartość</strong> w nawiasach klamrowych: <code>{ klucz : wartość, klucz : wartość }</code>. Do wartości dostajemy się przez klucz w nawiasach kwadratowych: <code>Słownik[Klucz]</code>. W Pythonie słownik pełni rolę rekordu (klucze = nazwy pól).</p>
+</blockquote>
+<pre class="hljs lang-python"><code>Einstein= {<span class="hljs-string">&quot;Born&quot;</span>: <span class="hljs-number">0</span>,
+           <span class="hljs-string">&quot;Cash&quot;</span>: <span class="hljs-number">0</span>}
+Einstein[<span class="hljs-string">&quot;Born&quot;</span>]= <span class="hljs-number">1879</span>
+<span class="hljs-built_in">print</span>(Einstein[<span class="hljs-string">&quot;Born&quot;</span>])          <span class="hljs-comment"># 1879</span>
+Einstein[<span class="hljs-string">&quot;Name&quot;</span>]= <span class="hljs-string">&quot;Albert&quot;</span>       <span class="hljs-comment"># nowy klucz — słownik się powiększa</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">len</span>(Einstein), <span class="hljs-string">&quot;Cash&quot;</span> <span class="hljs-keyword">in</span> Einstein)    <span class="hljs-comment"># 3 True</span>
+</code></pre>
+<ul>
+<li>przypisanie do <strong>nowego</strong> klucza dodaje parę; odczyt <strong>nieistniejącego</strong> klucza = błąd <code>KeyError</code>;</li>
+<li><code>len(d)</code> — liczba par; <code>k in d</code> — czy jest taki klucz.</li>
+</ul>
+<p>Zadanie „Test assignment” w Pythonie — lista słowników (<code>//</code> to dzielenie całkowite w Pythonie):</p>
+<pre class="hljs lang-python"><code>S = [ {<span class="hljs-string">&quot;Id&quot;</span>: <span class="hljs-number">10</span>, <span class="hljs-string">&quot;PLN&quot;</span>: <span class="hljs-number">4200</span>, <span class="hljs-string">&quot;Persn&quot;</span>: <span class="hljs-number">7</span>},
+      {<span class="hljs-string">&quot;Id&quot;</span>: <span class="hljs-number">20</span>, <span class="hljs-string">&quot;PLN&quot;</span>: <span class="hljs-number">3000</span>, <span class="hljs-string">&quot;Persn&quot;</span>: <span class="hljs-number">3</span>},
+      {<span class="hljs-string">&quot;Id&quot;</span>: <span class="hljs-number">30</span>, <span class="hljs-string">&quot;PLN&quot;</span>: <span class="hljs-number">3000</span>, <span class="hljs-string">&quot;Persn&quot;</span>: <span class="hljs-number">2</span>},
+      {<span class="hljs-string">&quot;Id&quot;</span>: <span class="hljs-number">40</span>, <span class="hljs-string">&quot;PLN&quot;</span>: <span class="hljs-number">2200</span>, <span class="hljs-string">&quot;Persn&quot;</span>: <span class="hljs-number">2</span>},
+]
+j= <span class="hljs-number">0</span>
+<span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> (S[j][<span class="hljs-string">&quot;PLN&quot;</span>] // S[j][<span class="hljs-string">&quot;Persn&quot;</span>] &gt; <span class="hljs-number">900</span>):
+    j+= <span class="hljs-number">1</span>
+<span class="hljs-built_in">print</span>(S[j][<span class="hljs-string">&quot;Id&quot;</span>])                 <span class="hljs-comment"># 20</span>
+</code></pre>
+<h3 id="zagadka-z-wykladu-10" tabindex="-1">Zagadka z wykładu: <code>[{...}]*10</code></h3>
+<pre class="hljs lang-python"><code>data= [{<span class="hljs-string">&quot;Id&quot;</span>: <span class="hljs-number">0</span>}]*<span class="hljs-number">10</span>
+data[<span class="hljs-number">0</span>][<span class="hljs-string">&quot;Id&quot;</span>]= <span class="hljs-number">1</span>
+<span class="hljs-built_in">print</span>(data[<span class="hljs-number">0</span>][<span class="hljs-string">&quot;Id&quot;</span>])
+data[<span class="hljs-number">1</span>][<span class="hljs-string">&quot;Id&quot;</span>]= <span class="hljs-number">2</span>
+<span class="hljs-built_in">print</span>(data[<span class="hljs-number">1</span>][<span class="hljs-string">&quot;Id&quot;</span>])
+<span class="hljs-built_in">print</span>(data[<span class="hljs-number">0</span>][<span class="hljs-string">&quot;Id&quot;</span>])
+</code></pre>
+<p>Wynik:</p>
+<pre class="hljs lang-plaintext"><code>1
+2
+2
+</code></pre>
+<p><strong>Niespodzianka:</strong> <code>data[0][&quot;Id&quot;]</code> też jest 2! <code>[{&quot;Id&quot;: 0}]*10</code> <strong>nie robi 10 słowników</strong> — tworzy listę 10 <strong>odwołań (referencji) do jednego i tego samego</strong> słownika. Zmiana przez <code>data[1]</code> zmienia ten jedyny słownik, więc widać ją przez każdy element. (Z liczbami <code>[0]*10</code> problemu nie ma, bo <code>data[1]= 1</code> <strong>podmienia</strong> element listy, a nie zmienia obiektu.) Poprawnie: <code>data= [{&quot;Id&quot;: 0} for i in range(10)]</code> — 10 osobnych słowników. Podobnie <code>[[0]*3]*3</code> to 3 razy ta sama lista. Więcej o listach — rozdział 06.</p>
+<h2 id="5-7-dynamiczna-alokacja-pamieci" tabindex="-1">5.7. Dynamiczna alokacja pamięci</h2>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Dynamiczna alokacja pamięci</strong> (ang. <em>dynamic storage allocation</em>, DSA) — program w trakcie działania <strong>prosi o blok pamięci</strong> potrzebnego rozmiaru i <strong>oddaje go</strong>, gdy już nie jest potrzebny. W C:</p>
+<ul>
+<li><code>pointer= malloc(size);</code> — przydziel blok <code>size</code> bajtów, zwróć jego adres (wskaźnik);</li>
+<li><code>free(pointer);</code> — zwolnij blok.</li>
+</ul>
+</blockquote>
+<p>Na tym opierają się <strong>dynamiczne struktury danych</strong> (listy, drzewa) i <strong>obiekty</strong>. W Pythonie listy i słowniki są dynamiczne — rosną same (<code>append</code>, nowy klucz), a pamięcią zarządza interpreter.</p>
+<h3 id="strategia-pierwszy-pasujacy-ang-first-fit" tabindex="-1">Strategia „pierwszy pasujący” (ang. <em>first-fit</em>)</h3>
+<p>Pamięć to ciąg komórek. Każdy blok zaczyna się od <strong>nagłówka</strong>:</p>
+<ul>
+<li>liczba <strong>ujemna</strong> <code>-n</code> = blok <strong>zajęty</strong>, n komórek danych za nagłówkiem;</li>
+<li>liczba <strong>dodatnia</strong> <code>n</code> = blok <strong>wolny</strong>, n komórek.</li>
+</ul>
+<p><code>free(p)</code> zmienia znak nagłówka na dodatni. <code>malloc(s)</code> szuka <strong>od początku pierwszego</strong> wolnego bloku o rozmiarze ≥ s; bierze z niego s komórek (nagłówek <code>-s</code>), a reszta (minus jedna komórka na nowy nagłówek) zostaje wolnym blokiem.</p>
+<p>Przykład ze slajdu (nagłówki bloków po kolei):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>operacja</th>
+<th>bloki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start</td>
+<td><code>-3</code>, <code>-4</code> (to wskazuje p), <code>-2</code>, <code>4</code></td>
+</tr>
+<tr>
+<td><code>free(p);</code></td>
+<td><code>-3</code>, <strong><code>4</code></strong>, <code>-2</code>, <code>4</code></td>
+</tr>
+<tr>
+<td><code>r = malloc(2);</code></td>
+<td><code>-3</code>, <strong><code>-2</code></strong>, <strong><code>1</code></strong>, <code>-2</code>, <code>4</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Wolny blok 4 został podzielony: 2 komórki dla <code>r</code> + 1 nagłówek + 1 komórka wolna (nagłówek <code>1</code>).</p>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Fragmentacja pamięci</strong> — nie ma wolnego bloku ≥ s, choć <strong>suma</strong> wolnych bloków ≥ s (np. wolne 1 i 4, a chcemy <code>malloc(5)</code>). Ratunek: <strong>kompaktowanie</strong> (ang. <em>compaction</em>) — przesunięcie zajętych bloków do siebie. Problem: trzeba poprawić wszystkie wskaźniki na przesunięte bloki (a może ich być wiele: <code>r2= r;</code>). Rozwiązanie: <strong>adresy pośrednie</strong> — wskaźnik pokazuje na komórkę z adresem bloku, więc przy przesunięciu poprawia się tylko jeden adres.</p>
+</blockquote>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Odśmiecanie</strong> (ang. <em>garbage collection</em>) z <strong>licznikiem odwołań</strong> (ang. <em>reference counting</em>) — każdy blok ma licznik <code>Count</code> = ile zmiennych na niego wskazuje. Gdy <code>Count == 0</code>, blok jest zwalniany automatycznie. Tak robi Python (nie trzeba wołać <code>free</code>).</p>
+</blockquote>
+<h2 id="5-8-klasy-jako-moduly-programowe-wstep" tabindex="-1">5.8. Klasy jako moduły programowe (wstęp)</h2>
+<p><strong>Klasa = rekord + funkcje</strong> (ang. <em>encapsulation</em> — hermetyzacja; pomysł z języka Simula 67). Na wykładzie W5 klasa występuje najpierw jako <strong>moduł programowy</strong>: pakuje dane (np. tablicę stosu i jego szczyt <code>Top</code>) razem z funkcjami (<code>push</code>, <code>pop</code>, <code>empty</code>) i <strong>ukrywa</strong> szczegóły (ang. <em>information hiding</em>, D. Parnas) — reszta programu woła tylko <code>Stack::push(x)</code> / <code>Stack.push(x)</code>, nie dotyka tablicy.</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">import</span> sys
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Stack</span>:
+    MAX = <span class="hljs-number">100</span>
+    Top = MAX
+    S = [<span class="hljs-number">0</span>]*MAX
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">push</span>(<span class="hljs-params">e</span>):
+        Stack.Top -= <span class="hljs-number">1</span>
+        Stack.S[Stack.Top] = e
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pop</span>():
+        e = Stack.S[Stack.Top]
+        Stack.Top += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> e
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">empty</span>():
+        <span class="hljs-keyword">return</span> Stack.Top == Stack.MAX
+
+<span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> sys.stdin:
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> line.split():
+        Stack.push(<span class="hljs-built_in">int</span>(x))
+<span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> Stack.empty(): <span class="hljs-built_in">print</span>(Stack.pop(), end=<span class="hljs-string">&quot;  &quot;</span>)
+</code></pre>
+<p>Dla wejścia <code>1 2 3</code> wynik: <code>3  2  1  </code> (stos odwraca kolejność). Pominęliśmy tu kontrolę pełnego/pustego stosu ze slajdu. Klasy jako <strong>szablony obiektów</strong> i dziedziczenie — rozdział 06.</p>
+<h2 id="5-9-zadania-z-dawnych-testow" tabindex="-1">5.9. Zadania z dawnych testów</h2>
+<h3 id="test-2025-12-19-zad-1" tabindex="-1">Test 2025-12-19, zad. 1</h3>
+<blockquote>
+<p>Jaki wynik da poniższy program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">F</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">return</span> F(n-<span class="hljs-number">1</span>) + F(n-<span class="hljs-number">2</span>)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">Log</span>(<span class="hljs-params">n, f</span>):
+    <span class="hljs-comment"># n - number; f - function</span>
+    x=<span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> f(x+<span class="hljs-number">1</span>) &lt; n:
+          x+= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> x
+<span class="hljs-built_in">print</span>(Log(F(<span class="hljs-number">6</span>), F))
+</code></pre>
+</blockquote>
+<p><strong>Krok 1 — kto jest kim.</strong> W <code>Log(F(6), F)</code> pierwszy argument <code>F(6)</code> to <strong>liczba</strong>, drugi <code>F</code> (bez nawiasów) to <strong>funkcja</strong>. W <code>Log</code> mamy więc <code>n = F(6)</code>, <code>f = F</code>.</p>
+<p><strong>Krok 2 — policz <code>F(6)</code> tabelką</strong> (warunek końca: <code>n &lt; 2</code> → 1):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F(n)</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Czyli <code>n = 13</code>.</p>
+<p><strong>Krok 3 — śledź pętlę</strong> <code>while F(x+1) &lt; 13: x += 1</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>F(x+1)</th>
+<th>&lt; 13?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>F(1) = 1</td>
+<td>tak → x = 1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>F(2) = 2</td>
+<td>tak → x = 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>F(3) = 3</td>
+<td>tak → x = 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>F(4) = 5</td>
+<td>tak → x = 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>F(5) = 8</td>
+<td>tak → x = 5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>F(6) = 13</td>
+<td><strong>nie</strong> → koniec</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Log</code> zwraca 5. <strong>Odpowiedź: <code>5</code></strong> (zgodna z oficjalną).</p>
+<blockquote class="callout c-int"><p><strong>Intuicja.</strong> <code>Log(n, f)</code> szuka, „dla jakiego x funkcja f dochodzi do n” — jak logarytm, który odwraca potęgowanie. Tu odwraca Fibonacciego: F(6) = 13, a wynik to 5, bo pętla zatrzymuje się, gdy <code>f(x+1)</code> <strong>osiąga</strong> n (warunek <code>&lt;</code>, nie <code>&lt;=</code>).</p>
+</blockquote>
+<h3 id="test-2023-12-21-grupa-a-zad-6" tabindex="-1">Test 2023-12-21 (grupa A), zad. 6</h3>
+<blockquote>
+<p>Jaki wynik da poniższy program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">n, k, g</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">2</span>:
+      <span class="hljs-keyword">return</span> f(n-k, k, g) + f(n-g(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,g), k, g)
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">2</span>
+<span class="hljs-built_in">print</span>(f(<span class="hljs-number">5</span>, <span class="hljs-number">1</span>, f))
+</code></pre>
+</blockquote>
+<p><strong>Krok 1 — podstaw parametry.</strong> <code>print(f(5, 1, f))</code>: <code>k = 1</code>, <code>g = f</code>. Oba są przekazywane „w dół” bez zmian, więc w całym obliczeniu <code>k = 1</code> i <code>g = f</code>.</p>
+<p><strong>Krok 2 — policz <code>g(1,1,g)</code></strong> = <code>f(1, 1, f)</code>. Ponieważ <code>1 &gt; 2</code> jest fałszem → zwraca <strong>2</strong>. Czyli <code>n - g(1,1,g)</code> = <code>n - 2</code>.</p>
+<p><strong>Krok 3 — uproszczona funkcja</strong> (tak samo upraszcza prowadzący w uzasadnieniu):</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">2</span>: <span class="hljs-keyword">return</span> f(n-<span class="hljs-number">1</span>) + f(n-<span class="hljs-number">2</span>)
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">2</span>
+</code></pre>
+<p><strong>Krok 4 — tabelka:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f(n)</td>
+<td>2</td>
+<td>2</td>
+<td>f(2)+f(1) = 4</td>
+<td>f(3)+f(2) = 6</td>
+<td>f(4)+f(3) = 10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>10</code></strong> (zgodna z oficjalną).</p>
+<h3 id="test-2023-12-21-grupa-b-zad-6-pulapka" tabindex="-1">Test 2023-12-21 (grupa B), zad. 6 — pułapka</h3>
+<p>Ten sam kod, ale <code>else: return 3</code>.</p>
+<p><strong>Pułapka:</strong> teraz <code>g(1,1,g) = f(1,1,f) = 3</code> (bo <code>1 &gt; 2</code> fałsz → zwraca 3), więc drugie wywołanie to <code>f(n-3)</code>, a <strong>nie</strong> <code>f(n-2)</code>! Kto przepisze rozwiązanie z grupy A, pomyli się.</p>
+<p>Uproszczona funkcja: <code>f(n) = f(n-1) + f(n-3)</code> dla <code>n &gt; 2</code>, inaczej 3. Uwaga: argument może zejść <strong>do zera i poniżej</strong> (np. <code>f(3)</code> woła <code>f(0)</code>) — też zwraca 3, bo <code>0 &gt; 2</code> fałsz.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f(n)</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>f(2)+f(0) = 6</td>
+<td>f(3)+f(1) = 9</td>
+<td>f(4)+f(2) = 12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>12</code></strong> (zgodna z oficjalną).</p>
+<h3 id="test-2022-12-15-grupa-a-zad-3" tabindex="-1">Test 2022-12-15 (grupa A), zad. 3</h3>
+<blockquote>
+<p>Jaki będzie wynik działania poniższego programu?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">x, d, a</span>):
+    <span class="hljs-keyword">if</span> d &lt;= x:
+       c= <span class="hljs-number">0</span>
+       <span class="hljs-keyword">while</span> x % d == <span class="hljs-number">0</span>:
+             c+= <span class="hljs-number">1</span>
+             x //= d
+       a(c, end=<span class="hljs-string">&quot;  &quot;</span>)
+       f(x, d+<span class="hljs-number">1</span>, a)
+f(<span class="hljs-number">120</span>, <span class="hljs-number">2</span>, <span class="hljs-built_in">print</span>)
+</code></pre>
+</blockquote>
+<p><strong>Krok 1 — podstaw funkcję.</strong> <code>a = print</code>, więc <code>a(c, end=&quot;  &quot;)</code> to <code>print(c, end=&quot;  &quot;)</code> — wypisz <code>c</code> i dwie spacje (bez nowej linii).</p>
+<p><strong>Krok 2 — co robi jedno wywołanie.</strong> Pętla <code>while</code> dzieli <code>x</code> przez <code>d</code>, dopóki się dzieli bez reszty (<code>x % d == 0</code>), i liczy te dzielenia w <code>c</code>. Czyli <code>c</code> = ile razy <code>d</code> występuje w rozkładzie <code>x</code> na czynniki. Potem rekurencja z <strong>nowym</strong> (podzielonym) <code>x</code> i <code>d+1</code>. Koniec, gdy <code>d &gt; x</code>.</p>
+<p><strong>Krok 3 — tabelka wywołań:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>wywołanie</th>
+<th>d ≤ x?</th>
+<th>dzielenia</th>
+<th>c</th>
+<th>wypisuje</th>
+<th>nowe x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f(120, 2)</td>
+<td>tak</td>
+<td>120→60→30→15</td>
+<td>3</td>
+<td><code>3  </code></td>
+<td>15</td>
+</tr>
+<tr>
+<td>f(15, 3)</td>
+<td>tak</td>
+<td>15→5</td>
+<td>1</td>
+<td><code>1  </code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>f(5, 4)</td>
+<td>tak</td>
+<td>(5 % 4 ≠ 0)</td>
+<td>0</td>
+<td><code>0  </code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>f(5, 5)</td>
+<td>tak</td>
+<td>5→1</td>
+<td>1</td>
+<td><code>1  </code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>f(1, 6)</td>
+<td><strong>nie</strong> (6 &gt; 1)</td>
+<td>—</td>
+<td>—</td>
+<td>nic</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>3  1  0  1</code></strong> (zgodna z oficjalną). To rozkład 120 = 2³ · 3¹ · 4⁰ · 5¹.</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Pułapka: dla <code>d = 4</code> wypisuje się <strong>0</strong> (warunek <code>d &lt;= x</code> jest spełniony, 4 ≤ 5), choć 4 nie jest liczbą pierwszą.</p>
+</blockquote>
+<h3 id="quiz-z-wykladu-test-assignment-i-zagadka-data" tabindex="-1">Quiz z wykładu: „Test assignment” i zagadka <code>data</code></h3>
+<p>Rozwiązane wyżej w 5.5 (wynik <code>20</code>) i 5.6 (wynik <code>1</code>, <code>2</code>, a <code>data[0][&quot;Id&quot;]</code> też <code>2</code>).</p>
+<h2 id="5-10-typowe-bledy-i-pulapki" tabindex="-1">5.10. Typowe błędy i pułapki</h2>
+<ul>
+<li><strong>Warunek końca czytaj dokładnie:</strong> <code>n &lt; 2</code> vs <code>n &lt;= 2</code> vs <code>n &gt; 2</code> w <code>if</code> z <code>else</code>. Sprawdź, co zwraca dla <strong>n = 0 i ujemnych</strong> (argument może „przeskoczyć” poniżej 1, np. <code>f(n-3)</code>).</li>
+<li><strong><code>F</code> vs <code>F(6)</code>:</strong> bez nawiasów = funkcja, z nawiasami = wynik (liczba).</li>
+<li><strong><code>g(1,1,g)</code> to wywołanie</strong> — policz je; wynik zależy od <code>return</code> w warunku końca (Test 2023: A → 2, B → 3).</li>
+<li><strong>Wartość ≠ liczba wywołań.</strong> <code>F(6) = 13</code>, ale wywołań jest 25.</li>
+<li><strong><code>print</code> przed czy po</strong> wywołaniu rekurencyjnym — zmienia kolejność wypisywania.</li>
+<li><strong><code>while f(x+1) &lt; n</code></strong> — kończy się, gdy <code>f(x+1) &gt;= n</code>; wynik to x, nie x+1.</li>
+<li><strong><code>range(a, b)</code> nie zawiera b.</strong> <code>range(10, 0, -3)</code> = 10 7 4 1.</li>
+<li><strong><code>scanf</code></strong> zwraca liczbę wczytanych pozycji lub EOF = −1 (nie 0!).</li>
+<li><strong><code>int / int</code> w C</strong> i <code>//</code> w Pythonie = dzielenie całkowite.</li>
+<li><strong><code>for(...);</code> ze średnikiem</strong> = pusta pętla — ciało to sam średnik.</li>
+<li><strong><code>[{...}]*10</code></strong> = 10 odwołań do <strong>jednego</strong> słownika.</li>
+<li><strong>Fibonacci z wykładu:</strong> F(0) = F(1) = 1.</li>
+</ul>
+<h2 id="5-11-sciaga" tabindex="-1">5.11. Ściąga</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>temat</th>
+<th>najważniejsze</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rekurencja</td>
+<td>warunek końca + wywołanie dla mniejszego argumentu</td>
+</tr>
+<tr>
+<td>wartość</td>
+<td>tabelka od najmniejszego n w górę</td>
+</tr>
+<tr>
+<td>liczba wywołań</td>
+<td>W = 1 dla warunku końca; W(n) = 1 + suma W dzieci</td>
+</tr>
+<tr>
+<td>Fibonacci (wykład)</td>
+<td>1 1 2 3 5 8 13 21 34 (F(0)=F(1)=1); wywołania: 1 1 3 5 9 15 25 41</td>
+</tr>
+<tr>
+<td>funkcja jako parametr</td>
+<td><code>Sigma(1, 4, fact)</code> → w środku <code>F(j)</code> = <code>fact(j)</code>; C: <code>int (*F)(int)</code></td>
+</tr>
+<tr>
+<td><code>print</code> jako parametr</td>
+<td><code>a(c, end=&quot;  &quot;)</code> = <code>print(c, end=&quot;  &quot;)</code></td>
+</tr>
+<tr>
+<td><code>for</code> C</td>
+<td><code>for(init; cond; next) body</code> ≡ <code>init; while(cond){ body; next; }</code></td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td><code>range(b)</code>: 0..b−1; <code>range(a,b,c)</code>: od a co c, bez b</td>
+</tr>
+<tr>
+<td><code>scanf</code></td>
+<td>zwraca liczbę wczytanych / EOF (−1); <code>while (scanf(&quot;%d&quot;,&amp;x)==1)</code></td>
+</tr>
+<tr>
+<td><code>n++</code> / <code>++n</code></td>
+<td>stara / nowa wartość</td>
+</tr>
+<tr>
+<td><code>struct</code></td>
+<td><code>struct P {int a; int b;};</code> <code>struct P t; t.a = 5;</code></td>
+</tr>
+<tr>
+<td><code>typedef</code></td>
+<td><code>typedef struct P Para;</code> → <code>Para t;</code></td>
+</tr>
+<tr>
+<td>słownik</td>
+<td><code>d = {&quot;k&quot;: 1}</code>; <code>d[&quot;k&quot;]</code>; nowy klucz = dodanie; <code>len(d)</code></td>
+</tr>
+<tr>
+<td><code>malloc</code>/<code>free</code></td>
+<td><code>p = malloc(size); free(p);</code> first-fit: pierwszy wolny blok ≥ s</td>
+</tr>
+<tr>
+<td>nagłówki bloków</td>
+<td>ujemny = zajęty, dodatni = wolny</td>
+</tr>
+<tr>
+<td>fragmentacja</td>
+<td>brak bloku ≥ s, choć suma wolnych ≥ s</td>
+</tr>
+<tr>
+<td>GC</td>
+<td>licznik odwołań, <code>Count == 0</code> → zwolnij</td>
+</tr>
+<tr>
+<td>klasa</td>
+<td>rekord + funkcje; moduł ukrywający szczegóły</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-12-trening" tabindex="-1">5.12. Trening</h2>
+<p>Odpowiedzi sprawdzone uruchomieniem: <code>_work/check/05/trening/t_py.py</code>, <code>t25.py</code>, <code>t27_firstfit.py</code> (Python) oraz <code>t5.c</code>, <code>t14.c</code>, <code>t15.c</code>, <code>t24.c</code>, <code>t26.c</code> (gcc).</p>
+<h3 id="rozgrzewka" tabindex="-1">Rozgrzewka</h3>
+<p><strong>Zadanie 1.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">s</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> n + s(n-<span class="hljs-number">1</span>)
+<span class="hljs-built_in">print</span>(s(<span class="hljs-number">4</span>))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Tabelka: s(0) = 0, s(1) = 1 + 0 = 1, s(2) = 2 + 1 = 3, s(3) = 3 + 3 = 6, s(4) = 4 + 6 = 10. Funkcja sumuje 1 + 2 + … + n.</p>
+<p><strong>Odpowiedź: <code>10</code></strong></p>
+</details>
+<p><strong>Zadanie 2.</strong> Co wypiszą wywołania <code>p(3)</code> i <code>q(3)</code> (każde w osobnej linii)?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">p</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">0</span>:
+        p(n-<span class="hljs-number">1</span>)
+        <span class="hljs-built_in">print</span>(n, end=<span class="hljs-string">&quot; &quot;</span>)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">q</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">0</span>:
+        <span class="hljs-built_in">print</span>(n, end=<span class="hljs-string">&quot; &quot;</span>)
+        q(n-<span class="hljs-number">1</span>)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>q</code> wypisuje przed zejściem: q(3) wypisuje 3, woła q(2) → 2, q(1) → 1, q(0) nic. <code>p</code> najpierw schodzi do p(0), a wypisuje w drodze powrotnej: p(1) wypisuje 1, wraca do p(2) → 2, do p(3) → 3.</p>
+<p><strong>Odpowiedź:</strong> <code>p(3)</code> → <code>1 2 3</code>, <code>q(3)</code> → <code>3 2 1</code></p>
+</details>
+<p><strong>Zadanie 3.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">twice</span>(<span class="hljs-params">f, x</span>): <span class="hljs-keyword">return</span> f(f(x))
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">inc</span>(<span class="hljs-params">x</span>): <span class="hljs-keyword">return</span> x + <span class="hljs-number">3</span>
+<span class="hljs-built_in">print</span>(twice(inc, <span class="hljs-number">1</span>))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Podstawiamy <code>f = inc</code>: <code>twice(inc, 1) = inc(inc(1)) = inc(4) = 7</code>.</p>
+<p><strong>Odpowiedź: <code>7</code></strong></p>
+</details>
+<p><strong>Zadanie 4.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10</span>, <span class="hljs-number">0</span>, -<span class="hljs-number">3</span>): <span class="hljs-built_in">print</span>(i, end=<span class="hljs-string">&quot; &quot;</span>)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Start 10, krok −3, dopóki <code>&gt; 0</code>: 10, 7, 4, 1 (następne −2 już nie jest &gt; 0).</p>
+<p><strong>Odpowiedź: <code>10 7 4 1</code></strong></p>
+</details>
+<p><strong>Zadanie 5.</strong> Co wypisze program w C?</p>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">P</span> {</span><span class="hljs-type">int</span> a; <span class="hljs-type">int</span> b;};
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">P</span> <span class="hljs-title">Para</span>;</span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{ Para t = {<span class="hljs-number">3</span>, <span class="hljs-number">4</span>}, u;
+  t.a = t.a * t.b; u = t; u.b = u.a - t.b;
+  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d %d\n&quot;</span>, t.a, t.b, u.b); <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>t = {a: 3, b: 4}</code>. <code>t.a = 3 · 4 = 12</code>. <code>u = t</code> <strong>kopiuje</strong> cały rekord: <code>u = {12, 4}</code>. <code>u.b = 12 − 4 = 8</code> (zmienia tylko <code>u</code>, nie <code>t</code>).</p>
+<p><strong>Odpowiedź: <code>12 4 8</code></strong></p>
+</details>
+<p><strong>Zadanie 6.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code>d = {<span class="hljs-string">&quot;a&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;b&quot;</span>: <span class="hljs-number">2</span>}
+d[<span class="hljs-string">&quot;a&quot;</span>] += d[<span class="hljs-string">&quot;b&quot;</span>]
+d[<span class="hljs-string">&quot;c&quot;</span>] = d[<span class="hljs-string">&quot;a&quot;</span>] * <span class="hljs-number">2</span>
+<span class="hljs-built_in">print</span>(d[<span class="hljs-string">&quot;c&quot;</span>], <span class="hljs-built_in">len</span>(d))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>d[&quot;a&quot;] = 1 + 2 = 3</code>. Nowy klucz <code>&quot;c&quot;</code> = 3 · 2 = 6. Słownik ma teraz 3 pary.</p>
+<p><strong>Odpowiedź: <code>6 3</code></strong></p>
+</details>
+<h3 id="poziom-testu" tabindex="-1">Poziom testu</h3>
+<p><strong>Zadanie 7.</strong> Co wypisze program? (funkcja <code>Log</code> jak w Teście 2025)</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">G</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">1</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">2</span> * G(n-<span class="hljs-number">1</span>)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">Log</span>(<span class="hljs-params">n, f</span>):
+    x = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> f(x+<span class="hljs-number">1</span>) &lt; n:
+        x += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> x
+<span class="hljs-built_in">print</span>(Log(G(<span class="hljs-number">5</span>), G))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>G(0) = 1, G(1) = 2, G(2) = 4, G(3) = 8, G(4) = 16, G(5) = 32 (potęgi dwójki). <code>n = 32</code>, <code>f = G</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>G(x+1)</th>
+<th>&lt; 32?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>3</td>
+<td>16</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>4</td>
+<td>32</td>
+<td><strong>nie</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>4</code></strong> (pułapka: nie 5 — pętla staje, gdy G(x+1) <strong>osiąga</strong> 32).</p>
+</details>
+<p><strong>Zadanie 8.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">n, k, g</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">3</span>:
+        <span class="hljs-keyword">return</span> f(n-k, k, g) + f(n-g(<span class="hljs-number">2</span>, <span class="hljs-number">1</span>, g), k, g)
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+<span class="hljs-built_in">print</span>(f(<span class="hljs-number">6</span>, <span class="hljs-number">1</span>, f))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>k = 1</code>, <code>g = f</code>. <code>g(2,1,g) = f(2,1,f)</code>: <code>2 &gt; 3</code> fałsz → 1. Zatem f(n) = f(n−1) + f(n−1) dla n &gt; 3, inaczej 1.</p>
+<p>f(3) = 1, f(4) = 1 + 1 = 2, f(5) = 4, f(6) = 8.</p>
+<p><strong>Odpowiedź: <code>8</code></strong></p>
+</details>
+<p><strong>Zadanie 9.</strong> Ile razy zostanie wywołana funkcja <code>F</code> (łącznie z pierwszym wywołaniem) podczas obliczania <code>F(5)</code>? Ile wynosi <code>F(5)</code>?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">F</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">return</span> F(n-<span class="hljs-number">1</span>) + F(n-<span class="hljs-number">2</span>)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F(n)</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+</tr>
+<tr>
+<td>W(n) = 1 + W(n−1) + W(n−2)</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>9</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>F(5) = 8</code>, 15 wywołań.</strong></p>
+</details>
+<p><strong>Zadanie 10.</strong> Co wypisze program? (wariant Testu 2022)</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">x, d, a</span>):
+    <span class="hljs-keyword">if</span> d &lt;= x:
+        c = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">while</span> x % d == <span class="hljs-number">0</span>:
+            c += <span class="hljs-number">1</span>
+            x //= d
+        a(c, end=<span class="hljs-string">&quot;  &quot;</span>)
+        f(x, d+<span class="hljs-number">1</span>, a)
+f(<span class="hljs-number">90</span>, <span class="hljs-number">2</span>, <span class="hljs-built_in">print</span>)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>wywołanie</th>
+<th>dzielenia</th>
+<th>c</th>
+<th>nowe x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f(90, 2)</td>
+<td>90→45</td>
+<td>1</td>
+<td>45</td>
+</tr>
+<tr>
+<td>f(45, 3)</td>
+<td>45→15→5</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>f(5, 4)</td>
+<td>—</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>f(5, 5)</td>
+<td>5→1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>f(1, 6)</td>
+<td>6 &gt; 1 → koniec</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>1  2  0  1</code></strong></p>
+</details>
+<p><strong>Zadanie 11.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">Sigma</span>(<span class="hljs-params">From, To, F</span>):
+    Sum = <span class="hljs-number">0</span>; j = From
+    <span class="hljs-keyword">while</span> j &lt;= To:
+        Sum += F(j); j += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> Sum
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">Fb</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> Fb(n-<span class="hljs-number">1</span>) + Fb(n-<span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(Sigma(<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, Fb))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>F = Fb</code>; sumujemy Fb(2) + Fb(3) + Fb(4) + Fb(5) = 2 + 3 + 5 + 8 = 18 (ciąg 1, 1, 2, 3, 5, 8).</p>
+<p><strong>Odpowiedź: <code>18</code></strong></p>
+</details>
+<p><strong>Zadanie 12.</strong> Co wypisze <code>print(gcd(84, 36))</code> i ile razy wywołano <code>gcd</code>?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">gcd</span>(<span class="hljs-params">a, b</span>):
+    <span class="hljs-keyword">if</span> b == <span class="hljs-number">0</span>: <span class="hljs-keyword">return</span> a
+    <span class="hljs-keyword">return</span> gcd(b, a % b)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>gcd(84, 36) → 84 % 36 = 12 → gcd(36, 12) → 36 % 12 = 0 → gcd(12, 0) → zwraca 12.</p>
+<p><strong>Odpowiedź: <code>12</code>, 3 wywołania.</strong></p>
+</details>
+<p><strong>Zadanie 13.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">h</span>(<span class="hljs-params">n, a</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">0</span>:
+        a(n, end=<span class="hljs-string">&quot;&quot;</span>)
+        h(n-<span class="hljs-number">2</span>, a)
+        a(n, end=<span class="hljs-string">&quot;&quot;</span>)
+h(<span class="hljs-number">5</span>, <span class="hljs-built_in">print</span>)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>a = print</code>, <code>end=&quot;&quot;</code> — bez odstępów. h(5): wypisz 5, h(3): wypisz 3, h(1): wypisz 1, h(−1): nic; powrót do h(1): wypisz 1; powrót do h(3): 3; do h(5): 5.</p>
+<p><strong>Odpowiedź: <code>531135</code></strong></p>
+</details>
+<p><strong>Zadanie 14.</strong> Co wypisze program w C dla wejścia <code>3 5 -2 7</code>?</p>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{ <span class="hljs-type">int</span> x, sum = <span class="hljs-number">0</span>, cnt = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;x) == <span class="hljs-number">1</span>){
+    <span class="hljs-keyword">if</span> (x &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;
+    sum += x; cnt++; }
+  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>, sum, cnt); <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>x &lt; 0?</th>
+<th>sum</th>
+<th>cnt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>nie</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>nie</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><strong>tak → break</strong></td>
+<td>8</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Liczba 7 nie jest już czytana.</p>
+<p><strong>Odpowiedź: <code>8 2</code></strong></p>
+</details>
+<p><strong>Zadanie 15.</strong> Co wypisze program w C?</p>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Elem</span> {</span><span class="hljs-type">int</span> Id; <span class="hljs-type">int</span> Pts; <span class="hljs-type">int</span> Age;};
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Elem</span> <span class="hljs-title">Gracz</span>;</span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{ <span class="hljs-type">int</span> j;
+  Gracz G[] = { <span class="hljs-number">1</span>, <span class="hljs-number">50</span>, <span class="hljs-number">20</span>,  <span class="hljs-number">2</span>, <span class="hljs-number">90</span>, <span class="hljs-number">30</span>,  <span class="hljs-number">3</span>, <span class="hljs-number">80</span>, <span class="hljs-number">16</span>,  <span class="hljs-number">4</span>, <span class="hljs-number">70</span>, <span class="hljs-number">14</span> };
+  <span class="hljs-keyword">for</span> (j = <span class="hljs-number">0</span>; !(G[j].Pts / G[j].Age &gt;= <span class="hljs-number">5</span>); j++)
+     ;
+  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, G[j].Id); <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>j</th>
+<th>Pts / Age (całkowite)</th>
+<th>≥ 5?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>50 / 20 = 2</td>
+<td>nie → j++</td>
+</tr>
+<tr>
+<td>1</td>
+<td>90 / 30 = 3</td>
+<td>nie → j++</td>
+</tr>
+<tr>
+<td>2</td>
+<td>80 / 16 = 5</td>
+<td><strong>tak</strong> → stop</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>3</code></strong></p>
+</details>
+<p><strong>Zadanie 16.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code>txt = <span class="hljs-string">&quot;ala ma kota a kot ma ale ala&quot;</span>.split()
+c = {}
+<span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> txt:
+    <span class="hljs-keyword">if</span> w <span class="hljs-keyword">in</span> c: c[w] += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">else</span>: c[w] = <span class="hljs-number">1</span>
+<span class="hljs-built_in">print</span>(c[<span class="hljs-string">&quot;ala&quot;</span>], c[<span class="hljs-string">&quot;ma&quot;</span>], <span class="hljs-built_in">len</span>(c))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>split()</code> dzieli na słowa: ala, ma, kota, a, kot, ma, ale, ala. Słownik liczy wystąpienia: ala 2, ma 2, kota 1, a 1, kot 1, ale 1 — 6 różnych kluczy.</p>
+<p><strong>Odpowiedź: <code>2 2 6</code></strong></p>
+</details>
+<p><strong>Zadanie 17.</strong> Program <code>print(F(n))</code> (F jak w Teście 2025, <code>F(0) = F(1) = 1</code>) wypisał <code>13</code>. Jakie było n?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Tabelka: F = 1, 1, 2, 3, 5, 8, <strong>13</strong>, 21 dla n = 0…7. 13 jest dla n = 6 (i tylko dla niego).</p>
+<p><strong>Odpowiedź: <code>n = 6</code></strong></p>
+</details>
+<p><strong>Zadanie 18.</strong> Co wypisze program? (funkcje przekazują sobie nawzajem)</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">A</span>(<span class="hljs-params">n, f</span>):
+    <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">0</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> f(n-<span class="hljs-number">1</span>, B)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">B</span>(<span class="hljs-params">n, f</span>):
+    <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">0</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">2</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">3</span> * f(n-<span class="hljs-number">1</span>, A)
+<span class="hljs-built_in">print</span>(A(<span class="hljs-number">3</span>, B))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Pilnuj, <strong>co jest w <code>f</code></strong> w każdym wywołaniu:</p>
+<ul>
+<li>A(3, f=B) → <code>f(2, B)</code> = B(2, B)</li>
+<li>B(2, f=B) → <code>3 * f(1, A)</code> = 3 · B(1, A)</li>
+<li>B(1, f=A) → <code>3 * f(0, A)</code> = 3 · A(0, A)</li>
+<li>A(0, …) → 1</li>
+</ul>
+<p>B(1, A) = 3, B(2, B) = 9, A(3, B) = 9.</p>
+<p><strong>Odpowiedź: <code>9</code></strong></p>
+</details>
+<p><strong>Zadanie 19.</strong> Co wypisze program?</p>
+<pre class="hljs lang-python"><code>data = [[<span class="hljs-number">0</span>]*<span class="hljs-number">2</span>]*<span class="hljs-number">3</span>
+data[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] = <span class="hljs-number">5</span>
+<span class="hljs-built_in">print</span>(data[<span class="hljs-number">2</span>][<span class="hljs-number">1</span>], data[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>])
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>[[0]*2]*3</code> to trzy odwołania do <strong>tej samej</strong> listy <code>[0, 0]</code>. Po <code>data[0][1] = 5</code> ta jedna lista to <code>[0, 5]</code>, widoczna jako <code>data[0]</code>, <code>data[1]</code> i <code>data[2]</code>.</p>
+<p><strong>Odpowiedź: <code>5 0</code></strong></p>
+</details>
+<p><strong>Zadanie 20.</strong> Strategia first-fit (nagłówek ujemny = zajęty, dodatni = wolny). Bloki: <code>-3, 4, -2, 4</code>. Wykonano kolejno <code>malloc(2)</code>, <code>malloc(1)</code>, <code>malloc(2)</code>. Jakie są teraz nagłówki bloków?</p>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>operacja</th>
+<th>pierwszy wolny ≥ s</th>
+<th>bloki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start</td>
+<td></td>
+<td>-3, 4, -2, 4</td>
+</tr>
+<tr>
+<td>malloc(2)</td>
+<td>4 (drugi blok): 2 + nagłówek + 1</td>
+<td>-3, <strong>-2, 1</strong>, -2, 4</td>
+</tr>
+<tr>
+<td>malloc(1)</td>
+<td>1 — pasuje dokładnie</td>
+<td>-3, -2, <strong>-1</strong>, -2, 4</td>
+</tr>
+<tr>
+<td>malloc(2)</td>
+<td>4 (ostatni)</td>
+<td>-3, -2, -1, -2, <strong>-2, 1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>-3, -2, -1, -2, -2, 1</code></strong></p>
+</details>
+<h3 id="trudniejsze" tabindex="-1">Trudniejsze</h3>
+<p><strong>Zadanie 21.</strong> Co wypisze program i ile razy wywołano <code>r</code> (łącznie z pierwszym)?</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">r</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">3</span>: <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> r(n-<span class="hljs-number">1</span>) + r(n-<span class="hljs-number">3</span>)
+<span class="hljs-built_in">print</span>(r(<span class="hljs-number">6</span>))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Argument może spaść do 0 (r(3) woła r(0)). W(n) = 1 dla n &lt; 3, inaczej 1 + W(n−1) + W(n−3).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r(n)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1+1 = 2</td>
+<td>2+1 = 3</td>
+<td>3+1 = 4</td>
+<td>4+2 = 6</td>
+</tr>
+<tr>
+<td>W(n)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+<td>1+7+3 = 11</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: <code>6</code>, 11 wywołań.</strong></p>
+</details>
+<p><strong>Zadanie 22.</strong> Ile ruchów (<code>moves</code>) wykona program (wieże Hanoi)?</p>
+<pre class="hljs lang-python"><code>moves = <span class="hljs-number">0</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">hanoi</span>(<span class="hljs-params">n, a, b, c</span>):
+    <span class="hljs-keyword">global</span> moves
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>: <span class="hljs-keyword">return</span>
+    hanoi(n-<span class="hljs-number">1</span>, a, c, b); moves += <span class="hljs-number">1</span>; hanoi(n-<span class="hljs-number">1</span>, c, b, a)
+hanoi(<span class="hljs-number">4</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>); <span class="hljs-built_in">print</span>(moves)
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>M(0) = 0, M(n) = M(n−1) + 1 + M(n−1). M(1) = 1, M(2) = 3, M(3) = 7, M(4) = 15 (= 2⁴ − 1). (<code>global moves</code> — funkcja zmienia zmienną globalną, nie lokalną.)</p>
+<p><strong>Odpowiedź: <code>15</code></strong></p>
+</details>
+<p><strong>Zadanie 23.</strong> Co wypisze program? (<code>min</code> i <code>max</code> to wbudowane funkcje Pythona)</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">f3</span>(<span class="hljs-params">n, k, g</span>):
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> f3(n-k, k, g) + f3(n-g(k, <span class="hljs-number">3</span>), k, g)
+    <span class="hljs-keyword">else</span>: <span class="hljs-keyword">return</span> n
+<span class="hljs-built_in">print</span>(f3(<span class="hljs-number">7</span>, <span class="hljs-number">2</span>, <span class="hljs-built_in">min</span>), f3(<span class="hljs-number">7</span>, <span class="hljs-number">2</span>, <span class="hljs-built_in">max</span>))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Uwaga: warunek końca zwraca <strong>n</strong> (a nie stałą).</p>
+<ul>
+<li><code>g = min</code>: <code>min(2, 3) = 2</code>, więc f(n) = f(n−2) + f(n−2) = 2·f(n−2). f(1) = 1, f(3) = 2, f(5) = 4, f(7) = 8.</li>
+<li><code>g = max</code>: <code>max(2, 3) = 3</code>, więc f(n) = f(n−2) + f(n−3). f(0) = 0, f(1) = 1, f(2) = 2, f(3) = f(1) + f(0) = 1, f(4) = f(2) + f(1) = 3, f(5) = f(3) + f(2) = 3, f(7) = f(5) + f(4) = 6.</li>
+</ul>
+<p><strong>Odpowiedź: <code>8 6</code></strong></p>
+</details>
+<p><strong>Zadanie 24.</strong> Co wypisze program? (<code>Log</code> jak w Teście 2025)</p>
+<pre class="hljs lang-python"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">H</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">3</span>: <span class="hljs-keyword">return</span> n
+    <span class="hljs-keyword">return</span> H(n-<span class="hljs-number">1</span>) + H(n-<span class="hljs-number">3</span>)
+<span class="hljs-built_in">print</span>(Log(H(<span class="hljs-number">8</span>), H))
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H(n)</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>2+0 = 2</td>
+<td>2+1 = 3</td>
+<td>3+2 = 5</td>
+<td>5+2 = 7</td>
+<td>7+3 = 10</td>
+<td>10+5 = 15</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>n = 15</code>. Pętla zwiększa x, dopóki H(x+1) &lt; 15: H(1)…H(7) = 1, 2, 2, 3, 5, 7, 10 są &lt; 15; H(8) = 15 nie. Kończy się przy x = 7.</p>
+<p><strong>Odpowiedź: <code>7</code></strong></p>
+</details>
+<p><strong>Zadanie 25.</strong> Ile razy łącznie zostanie wywołana funkcja <code>F</code> w programie z Testu 2025 (<code>print(Log(F(6), F))</code>)?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Liczby wywołań W(n) dla F: 1, 1, 3, 5, 9, 15, 25 (n = 0…6).</p>
+<ul>
+<li>obliczenie argumentu <code>F(6)</code>: 25;</li>
+<li>pętla w <code>Log</code> woła F(1), F(2), F(3), F(4), F(5), F(6) (ostatnie kończy pętlę): 1 + 3 + 5 + 9 + 15 + 25 = 58.</li>
+</ul>
+<p>Razem 25 + 58 = 83.</p>
+<p><strong>Odpowiedź: <code>83</code></strong> (a wypisany wynik to <code>5</code>).</p>
+</details>
+<p><strong>Zadanie 26.</strong> Co wypisze program w C?</p>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">r</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span>{ <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>, n); <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + r(n<span class="hljs-number">-1</span>) + r(n<span class="hljs-number">-1</span>); }
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{ <span class="hljs-type">int</span> k = r(<span class="hljs-number">3</span>); <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;| %d\n&quot;</span>, k); <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>r(n) wypisuje n, potem dwa razy całe r(n−1). Wydruk r(1) = <code>1</code>, r(2) = <code>2 1 1</code>, r(3) = <code>3</code> + <code>2 1 1</code> + <code>2 1 1</code>. Wartość: r(0) = 0, r(1) = 1, r(2) = 1 + 1 + 1 = 3, r(3) = 1 + 3 + 3 = 7 (= liczba wypisanych liczb).</p>
+<p><strong>Odpowiedź: <code>3 2 1 1 2 1 1 | 7</code></strong></p>
+</details>
+<p><strong>Zadanie 27.</strong> Co wypisze program w C dla wejścia a) <code>2 3 4 5 6</code>, b) <code>2 3 4 x 6</code>?</p>
+<pre class="hljs lang-c"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span>{ <span class="hljs-type">int</span> a = <span class="hljs-number">0</span>, b = <span class="hljs-number">0</span>, n, s = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">while</span> ((n = <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;a, &amp;b)) == <span class="hljs-number">2</span>)
+     s += a * b;
+  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>, s, n); <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>n = scanf(...)</code> zapamiętuje, ile liczb wczytano (wyrażenie przypisania ma wartość).</p>
+<p>a) para (2,3): s = 6; para (4,5): s = 26; potem wczytuje tylko 6, a dalej jest koniec → <code>scanf</code> zwraca 1, pętla staje. <strong><code>26 1</code></strong>.</p>
+<p>b) para (2,3): s = 6; potem wczytuje 4, a <code>x</code> nie jest liczbą → zwraca 1. <strong><code>6 1</code></strong>.</p>
+<p>(Gdyby na wejściu była parzysta liczba liczb, np. <code>2 3</code>, ostatni <code>scanf</code> zwróciłby EOF = −1 → wynik <code>6 -1</code>.)</p>
+</details>
+
+</section>
+<nav class="pager"><a class="prev" href="04-stos-i-podprogramy.html"><small>← Poprzedni</small>4. Stos, podprogramy i wskaźniki</a><a class="next" href="06-klasy-listy-kopiec.html"><small>Następny →</small>6. Klasy, listy i kopiec</a></nav>
+</main>
+</div>
+<script>window.MD_CHAPTERS=["00-jak-zdac","01-programowanie-imperatywne","02-uklady-cyfrowe","03-asembler","04-stos-i-podprogramy","05-rekurencja-rekordy-pamiec","06-klasy-listy-kopiec","07-zlozonosc","08-liczby-rzeczywiste","09-przetwarzanie-tekstu","10-testy-z-lat-ubieglych","11-zestawy-cwiczeniowe"];</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

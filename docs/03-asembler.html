@@ -1,0 +1,3248 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Komputer i asembler 8086 — WDI</title>
+<script>try{const t=localStorage.getItem('wdi-theme'); if(t) document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="03-asembler">
+<div id="readbar"></div>
+<button id="menu-btn" onclick="document.querySelector('nav.toc').classList.toggle('show')">☰ Spis treści</button>
+<div class="layout">
+<nav class="toc">
+  <div class="brand"><a href="index.html">Wprowadzenie do informatyki</a></div>
+  <div class="sub">Notatki na test (tematy 1–9) · 2026-12-14</div>
+  <input id="toc-search" type="search" placeholder="Szukaj w spisie (Enter = na stronie)…" autocomplete="off">
+  <div class="tools">
+    <button id="btn-sol" type="button">Pokaż wszystkie rozwiązania</button>
+    <button id="btn-theme" type="button" title="Przełącz motyw jasny/ciemny">◐</button>
+  </div>
+  <div class="progress-txt" id="progress-txt"></div>
+  <ul id="toc-list"><li class="t1" data-ch="00-jak-zdac"><a href="00-jak-zdac.html">0. Jak zdać test z WDI — instrukcja obsługi tych notatek</a><ul><li class="t2"><a href="00-jak-zdac.html#jak-wyglada-test">Jak wygląda test</a></li><li class="t2"><a href="00-jak-zdac.html#plan-nauki-gdy-zostaly-1-2-dni">Plan nauki (gdy zostały 1–2 dni)</a></li><li class="t2"><a href="00-jak-zdac.html#zlote-zasady-na-tescie">Złote zasady na teście</a></li><li class="t2"><a href="00-jak-zdac.html#jak-czytac-te-notatki">Jak czytać te notatki</a></li></ul></li><li class="t1" data-ch="01-programowanie-imperatywne"><a href="01-programowanie-imperatywne.html">1. Programowanie imperatywne: C i Python od zera</a><ul><li class="t2"><a href="01-programowanie-imperatywne.html#1-2-najprostszy-program-tylko-wypisywanie">1.2. Najprostszy program: tylko wypisywanie</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-3-zmienne-typy-przypisanie">1.3. Zmienne, typy, przypisanie</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-4-operatory-arytmetyczne-i-ich-priorytet">1.4. Operatory arytmetyczne i ich priorytet</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-5-dzielenie-calkowite-i-reszta-najwazniejsza-pulapka">1.5. Dzielenie całkowite i reszta — NAJWAŻNIEJSZA PUŁAPKA</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-6-wejscie-scanf-i-input">1.6. Wejście: scanf i input</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-7-warunki-porownania-if-else">1.7. Warunki: porównania, &amp;amp;&amp;amp;, ||, !, if/else, ?:</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-8-petle-while-i-for">1.8. Pętle: while i for</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-9-proste-tablice">1.9. Proste tablice</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-10-proste-funkcje">1.10. Proste funkcje</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-11-przepisy">1.11. Przepisy</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-12-programowanie-deklaratywne-prolog">1.12. Programowanie deklaratywne (Prolog)</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-13-zadania-z-dawnych-testow">1.13. Zadania z dawnych testów</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-14-typowe-bledy-i-pulapki">1.14. Typowe błędy i pułapki</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-15-sciaga">1.15. Ściąga</a></li><li class="t2"><a href="01-programowanie-imperatywne.html#1-16-trening">1.16. Trening</a></li></ul></li><li class="t1" data-ch="02-uklady-cyfrowe"><a href="02-uklady-cyfrowe.html">2. Układy cyfrowe</a><ul><li class="t2"><a href="02-uklady-cyfrowe.html#2-2-bramki-logiczne">2.2. Bramki logiczne</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-3-jak-policzyc-wyjscie-ukladu-z-bramek">2.3. Jak policzyć wyjście układu z bramek</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-4-polsumator-sumator-i-sumator-4-bitowy">2.4. Półsumator, sumator i sumator 4-bitowy</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-5-bramka-toffoli-i-cnot">2.5. Bramka Toffoli i CNOT</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-6-multiplekser-i-dekoder">2.6. Multiplekser i dekoder</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-7-przerzutniki-i-rejestry-uklady-z-pamiecia">2.7. Przerzutniki i rejestry — układy z pamięcią</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-8-wykresy-czasowe-przepis-krok-po-kroku">2.8. Wykresy czasowe — przepis krok po kroku</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-9-zadania-z-dawnych-testow">2.9. Zadania z dawnych testów</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-10-typowe-bledy-i-pulapki">2.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-11-sciaga">2.11. Ściąga</a></li><li class="t2"><a href="02-uklady-cyfrowe.html#2-12-trening">2.12. Trening</a></li></ul></li><li class="t1 current open" data-ch="03-asembler"><a href="03-asembler.html">3. Komputer i asembler 8086</a><ul><li class="t2"><a href="#3-2-rejestry-procesora-8086">3.2. Rejestry procesora 8086</a></li><li class="t2"><a href="#3-3-instrukcje-mov-add-sub-oraz-inc-dec-neg">3.3. Instrukcje mov, add, sub (oraz inc, dec, neg)</a></li><li class="t2"><a href="#3-4-arytmetyka-16-bitowa-przepelnienie-i-liczby-ujemne-kod-u2">3.4. Arytmetyka 16-bitowa: przepełnienie i liczby ujemne (kod U2)</a></li><li class="t2"><a href="#3-5-mnozenie-i-dzielenie-mul-div-i-para-dx-ax">3.5. Mnożenie i dzielenie: mul, div i para DX:AX</a></li><li class="t2"><a href="#3-6-porownania-i-skoki-cmp-flagi-sf-i-zf-je-jne-jg-jl-jng-jnl-jmp">3.6. Porównania i skoki: cmp, flagi SF i ZF, je/jne/jg/jl/jng/jnl, jmp</a></li><li class="t2"><a href="#3-7-petle-w-asemblerze">3.7. Pętle w asemblerze</a></li><li class="t2"><a href="#3-8-push-i-pop-przechowanie-rejestrow-minimum">3.8. push i pop — przechowanie rejestrów (minimum)</a></li><li class="t2"><a href="#3-9-wykonanie-symboliczne-jaka-byla-wartosc-poczatkowa">3.9. Wykonanie symboliczne — „jaka była wartość początkowa?”</a></li><li class="t2"><a href="#3-10-maszyna-turinga">3.10. Maszyna Turinga</a></li><li class="t2"><a href="#3-11-przepisy-krok-po-kroku">3.11. Przepisy krok po kroku</a></li><li class="t2"><a href="#3-12-zadania-z-dawnych-testow">3.12. Zadania z dawnych testów</a></li><li class="t2"><a href="#3-13-typowe-bledy-i-pulapki">3.13. Typowe błędy i pułapki</a></li><li class="t2"><a href="#3-14-sciaga">3.14. Ściąga</a></li><li class="t2"><a href="#3-15-trening">3.15. Trening</a></li></ul></li><li class="t1" data-ch="04-stos-i-podprogramy"><a href="04-stos-i-podprogramy.html">4. Stos, podprogramy i wskaźniki</a><ul><li class="t2"><a href="04-stos-i-podprogramy.html#4-2-stos-sprzetowy-procesora-i-rejestr-sp">4.2. Stos sprzętowy procesora i rejestr SP</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-3-podprogramy-call-i-ret">4.3. Podprogramy: call i ret</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-4-parametry-podprogramow-przez-wartosc-i-przez-referencje">4.4. Parametry podprogramów: przez wartość i przez referencję</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-5-wskazniki-w-c-i">4.5. Wskaźniki w C: &amp;amp; i *</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-6-przepisy-krok-po-kroku">4.6. Przepisy krok po kroku</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-7-zadania-z-dawnych-testow">4.7. Zadania z dawnych testów</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-8-typowe-bledy-i-pulapki">4.8. Typowe błędy i pułapki</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-9-sciaga">4.9. Ściąga</a></li><li class="t2"><a href="04-stos-i-podprogramy.html#4-10-trening">4.10. Trening</a></li></ul></li><li class="t1" data-ch="05-rekurencja-rekordy-pamiec"><a href="05-rekurencja-rekordy-pamiec.html">5. Rekurencja, funkcje jako parametry, rekordy i pamięć</a><ul><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-2-funkcja-jako-parametr">5.2. Funkcja jako parametr</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-3-przepisy-jak-rozwiazac-zadanie-co-wypisze-program">5.3. Przepisy: jak rozwiązać zadanie „co wypisze program”</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-4-wiecej-o-petlach-ang-more-on-loops">5.4. Więcej o pętlach (ang. More on loops)</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-5-rekordy-struct-w-c">5.5. Rekordy: struct w C</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-6-slowniki-w-pythonie">5.6. Słowniki w Pythonie</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-7-dynamiczna-alokacja-pamieci">5.7. Dynamiczna alokacja pamięci</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-8-klasy-jako-moduly-programowe-wstep">5.8. Klasy jako moduły programowe (wstęp)</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-9-zadania-z-dawnych-testow">5.9. Zadania z dawnych testów</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-10-typowe-bledy-i-pulapki">5.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-11-sciaga">5.11. Ściąga</a></li><li class="t2"><a href="05-rekurencja-rekordy-pamiec.html#5-12-trening">5.12. Trening</a></li></ul></li><li class="t1" data-ch="06-klasy-listy-kopiec"><a href="06-klasy-listy-kopiec.html">6. Klasy, listy i kopiec</a><ul><li class="t2"><a href="06-klasy-listy-kopiec.html#6-2-dziedziczenie">6.2. Dziedziczenie</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-3-listy-w-pythonie">6.3. Listy w Pythonie</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-4-listy-w-c-lista-wskaznikowa">6.4. Listy w C (lista wskaźnikowa)</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-5-kopiec-sterta-ang-heap">6.5. Kopiec (sterta, ang. heap)</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-6-przepisy">6.6. Przepisy</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-7-zadania-z-dawnych-testow">6.7. Zadania z dawnych testów</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-8-typowe-bledy-i-pulapki">6.8. Typowe błędy i pułapki</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-9-sciaga">6.9. Ściąga</a></li><li class="t2"><a href="06-klasy-listy-kopiec.html#6-10-trening">6.10. Trening</a></li></ul></li><li class="t1" data-ch="07-zlozonosc"><a href="07-zlozonosc.html">7. Złożoność obliczeniowa</a><ul><li class="t2"><a href="07-zlozonosc.html#7-2-notacja-duze-o">7.2. Notacja „duże O”</a></li><li class="t2"><a href="07-zlozonosc.html#7-3-zlozonosc-algorytmu-rodzaje">7.3. Złożoność algorytmu — rodzaje</a></li><li class="t2"><a href="07-zlozonosc.html#7-4-jak-liczyc-kroki-typowe-konstrukcje">7.4. Jak liczyć kroki — typowe konstrukcje</a></li><li class="t2"><a href="07-zlozonosc.html#7-5-kopiec-wstawianie-i-usuwanie-w-m">7.5. Kopiec: wstawianie i usuwanie w O(logn)</a></li><li class="t2"><a href="07-zlozonosc.html#7-6-rozmiar-danych-to-liczba-cyfr">7.6. Rozmiar danych to liczba cyfr</a></li><li class="t2"><a href="07-zlozonosc.html#7-7-zlozonosc-problemu">7.7. Złożoność problemu</a></li><li class="t2"><a href="07-zlozonosc.html#7-8-przepisy">7.8. Przepisy</a></li><li class="t2"><a href="07-zlozonosc.html#7-9-zadania-z-dawnych-testow">7.9. Zadania z dawnych testów</a></li><li class="t2"><a href="07-zlozonosc.html#7-10-typowe-bledy-i-pulapki">7.10. Typowe błędy i pułapki</a></li><li class="t2"><a href="07-zlozonosc.html#7-11-sciaga">7.11. Ściąga</a></li><li class="t2"><a href="07-zlozonosc.html#7-12-trening">7.12. Trening</a></li></ul></li><li class="t1" data-ch="08-liczby-rzeczywiste"><a href="08-liczby-rzeczywiste.html">8. Liczby rzeczywiste i metody numeryczne</a><ul><li class="t2"><a href="08-liczby-rzeczywiste.html#8-2-ulamki-dwojkowe">8.2. Ułamki dwójkowe</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-3-zapis-zmiennoprzecinkowy-znak-cecha-mantysa">8.3. Zapis zmiennoprzecinkowy: znak, cecha, mantysa</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-4-standard-ieee-754-pojedyncza-precyzja-float">8.4. Standard IEEE 754 — pojedyncza precyzja (float)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-5-union-i-kolejnosc-bajtow-little-endian">8.5. union i kolejność bajtów (little-endian)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-6-niedomiar-nadmiar-i-stabilnosc-numeryczna">8.6. Niedomiar, nadmiar i stabilność numeryczna</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-7-wielomiany-funkcja-power-a-schemat-hornera">8.7. Wielomiany: funkcja Power a schemat Hornera</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-8-metoda-newtona-i-algorytm-herona-m">8.8. Metoda Newtona i algorytm Herona (a​)</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-9-szereg-maclaurina-m-i-m">8.9. Szereg Maclaurina: ex i cosx</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-10-przepisy-krok-po-kroku">8.10. Przepisy krok po kroku</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-11-zadania-z-dawnych-testow">8.11. Zadania z dawnych testów</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-12-typowe-bledy-i-pulapki">8.12. Typowe błędy i pułapki</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-13-sciaga">8.13. Ściąga</a></li><li class="t2"><a href="08-liczby-rzeczywiste.html#8-14-trening">8.14. Trening</a></li></ul></li><li class="t1" data-ch="09-przetwarzanie-tekstu"><a href="09-przetwarzanie-tekstu.html">9. Przetwarzanie tekstu i wyrażenia regularne</a><ul><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-2-ascii-znaki-to-liczby">9.2. ASCII — znaki to liczby</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-3-konwersje-typow">9.3. Konwersje typów</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-4-getchar-putchar-i-eof">9.4. getchar, putchar i EOF</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-5-napisy-teksty">9.5. Napisy (teksty)</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-6-wyrazenia-regularne">9.6. Wyrażenia regularne</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-7-przepis-czy-napis-pasuje-do-wzorca">9.7. Przepis: czy napis pasuje do wzorca?</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-8-zadania-z-dawnych-testow">9.8. Zadania z dawnych testów</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-9-typowe-bledy-i-pulapki">9.9. Typowe błędy i pułapki</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-10-sciaga">9.10. Ściąga</a></li><li class="t2"><a href="09-przetwarzanie-tekstu.html#9-11-trening">9.11. Trening</a></li></ul></li><li class="t1" data-ch="10-testy-z-lat-ubieglych"><a href="10-testy-z-lat-ubieglych.html">10. Testy z lat ubiegłych — arkusze do samodzielnego rozwiązania</a><ul><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-1-test-2025-12-19-najnowszy-najwazniejszy">Arkusz 1: Test 2025-12-19 (najnowszy — najważniejszy!)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-2-test-2024-12-19-a">Arkusz 2: Test 2024-12-19 (A)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-3-test-2023-12-21-grupa-a">Arkusz 3: Test 2023-12-21, grupa A</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-4-test-2023-12-21-grupa-b">Arkusz 4: Test 2023-12-21, grupa B</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-5-test-2022-12-15-a">Arkusz 5: Test 2022-12-15 (A)</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-6-egzamin-2024-02-07">Arkusz 6: Egzamin 2024-02-07</a></li><li class="t2"><a href="10-testy-z-lat-ubieglych.html#arkusz-7-egzamin-poprawkowy-2024-02-19">Arkusz 7: Egzamin poprawkowy 2024-02-19</a></li></ul></li><li class="t1" data-ch="11-zestawy-cwiczeniowe"><a href="11-zestawy-cwiczeniowe.html">11. Zestawy ćwiczeniowe — próbne testy</a><ul><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-1">Zestaw 1</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-2">Zestaw 2</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-3">Zestaw 3</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-4">Zestaw 4</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-5">Zestaw 5</a></li><li class="t2"><a href="11-zestawy-cwiczeniowe.html#zestaw-6">Zestaw 6</a></li></ul></li></ul>
+</nav>
+<main>
+<section class="chapter" id="ch-03-asembler">
+<h1 id="3-komputer-i-asembler-8086" tabindex="-1">3. Komputer i asembler 8086</h1>
+<p>Jak to się dzieje, że komputer „wykonuje program”? W tym rozdziale zaglądamy do środka: zobaczysz pomysł von Neumanna (program to liczby zapisane w pamięci), poznasz rejestry procesora 8086 i najważniejsze instrukcje jego asemblera. Na końcu krótko o maszynie Turinga — matematycznym modelu komputera.</p>
+<p>Na teście prawie zawsze jest <strong>jedno zadanie z asemblera</strong> (ok. 10 pkt). Dostajesz kilka–kilkanaście instrukcji (<code>mov</code>, <code>add</code>, <code>sub</code>, <code>mul</code>, <code>div</code>, <code>cmp</code>, skoki, <code>push</code>/<code>pop</code>) i masz:</p>
+<ul>
+<li>podać końcową wartość rejestru <strong>szesnastkowo</strong> (np. <code>AX = 0018</code>), albo</li>
+<li>ustalić, <strong>jaka była wartość początkowa</strong> rejestru, skoro na końcu wyszło coś konkretnego.</li>
+</ul>
+<p>Oba typy rozwiązuje się mechanicznie: <strong>tabelką rejestrów</strong> (śledzenie instrukcja po instrukcji), a przy zadaniach odwrotnych — <strong>wykonaniem symbolicznym</strong> (zamiast liczby wpisujesz <code>x</code>). Wszystko to ćwiczymy niżej na prawdziwych zadaniach z testów i na 30 nowych zadaniach.</p>
+<figure class="video"><video controls preload="metadata" src="animacje/03-asembler.mp4"><track kind="subtitles" src="animacje/03-asembler.vtt" srclang="pl" label="Polski"></video><figcaption>🎬 Animacja: 03-asembler</figcaption></figure>
+## 3.1. Od kalkulatora do komputera — pomysł von Neumanna
+<h3 id="kalkulator-na-przewodach" tabindex="-1">Kalkulator „na przewodach”</h3>
+<p>W rozdziale 02 zbudowaliśmy z bramek <strong>sumator 4-bitowy</strong> — układ, który dodaje dwie liczby. To jest <strong>kalkulator, a nie komputer</strong>: robi zawsze to samo. Jak policzyć nim np. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>? Trzeba połączyć dwa sumatory przewodami: pierwszy liczy <code>Z = A + A</code>, drugi <code>S = Z + 3</code>. Żeby policzyć coś innego, trzeba <strong>przełożyć przewody</strong>. Tak programowano pierwsze maszyny liczące — przez przepinanie kabli.</p>
+<h3 id="pomysl-von-neumanna" tabindex="-1">Pomysł von Neumanna</h3>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Architektura von Neumanna</strong> (John von Neumann, 1903–1957) odpowiada na pytanie „jak pozbyć się przewodów?”:</p>
+<ol>
+<li><strong>Operacje kodujemy liczbami binarnymi</strong> — każda operacja (dodaj, odejmij, wpisz…) dostaje swój numer, tzw. <strong>kod operacji</strong> (ang. <em>op code</em>).</li>
+<li><strong>Kody operacji przechowujemy w pamięci</strong> — razem z danymi.</li>
+</ol>
+<p>Program to więc po prostu <strong>ciąg liczb w pamięci</strong>. Zmiana programu = wpisanie innych liczb, bez lutowania.</p>
+</blockquote>
+<blockquote class="callout c-int"><p><strong>Intuicja.</strong> Wewnątrz procesora układ arytmetyczny liczy <em>naraz</em> A + B, A − B, A · B… a <strong>multiplekser</strong> (rozdział 02) wybiera, który z tych wyników trafi na wyjście. Sygnałem wyboru (adresem multipleksera) jest właśnie <strong>kod operacji</strong>. Tak liczba z pamięci „steruje” tym, co robi procesor.</p>
+</blockquote>
+<p>Przykładowe kody operacji z wykładu (<code>Rd</code> — rejestr docelowy, ang. <em>destination</em>; <code>Rs</code> — rejestr źródłowy, ang. <em>source</em>; <code>Const</code> — stała liczba; strzałka ← znaczy „wpisz do”):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>kod operacji</th>
+<th>operacja (schemat instrukcji)</th>
+<th>przykład: kod</th>
+<th>znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Rd ← Rd + Rs</td>
+<td><code>0 0 1</code></td>
+<td>R0 ← R0 + R1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Rd ← Rd + Const</td>
+<td><code>1 0 11</code></td>
+<td>R0 ← R0 + 11</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rd ← Rd − Rs</td>
+<td><code>2 0 1</code></td>
+<td>R0 ← R0 − R1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rd ← Rd − Const</td>
+<td><code>3 1 10</code></td>
+<td>R1 ← R1 − 10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rd ← Const</td>
+<td><code>4 1 11</code></td>
+<td>R1 ← 11</td>
+</tr>
+</tbody>
+</table></div>
+<p>Instrukcja = kod operacji + argumenty (w tej tabeli zawsze dwa; w ogólności instrukcje mogą mieć różną długość — na slajdzie pod adresami 16–17 stoi instrukcja <code>6 3</code>, która ma tylko jeden argument). Program „R1 ← 1, potem R0 ← R0 + R1” to liczby <code>4 1 1</code> i <code>0 0 1</code>, zapisane w kolejnych komórkach pamięci, np. od adresu 10 (rysunek poniżej).</p>
+<h3 id="budowa-komputera-ibm-pc" tabindex="-1">Budowa komputera (IBM PC)</h3>
+<p><img loading="lazy" src="img/03-komputer.png" alt="Budowa komputera: mikroprocesor, magistrala systemowa, pamięć z programem i urządzenia wejścia-wyjścia"></p>
+<ul>
+<li><strong>Mikroprocesor</strong> (procesor) — wykonuje instrukcje. W środku ma:
+<ul>
+<li><strong>jednostkę sterującą</strong> (ang. <em>control unit</em>) — kieruje całym cyklem pracy,</li>
+<li><strong>licznik rozkazów</strong> (ang. <em>instruction counter</em>, IC; w procesorze 8086 nazywa się <strong>IP</strong>, ang. <em>instruction pointer</em>) — przechowuje <strong>adres następnej instrukcji</strong> w pamięci,</li>
+<li><strong>słowo stanu</strong> (ang. <em>status word</em>, PSW) — zbiór pojedynczych bitów, tzw. <strong>flag</strong> (np. SF, ZF — patrz 3.6),</li>
+<li><strong>rejestry</strong> (ang. <em>registers</em>) — kilka bardzo szybkich „szufladek” na liczby, na których procesor liczy,</li>
+<li><strong>jednostkę arytmetyczno-logiczną</strong> (ALU, ang. <em>arithmetic and logical unit</em>) — to ona dodaje, odejmuje, mnoży…</li>
+</ul>
+</li>
+<li><strong>Pamięć</strong> (ang. <em>memory</em>) — ciąg ponumerowanych komórek; numer komórki to jej <strong>adres</strong>. Są w niej i program, i dane.</li>
+<li><strong>Urządzenia wejścia-wyjścia</strong> (ang. <em>input-output devices</em>) — klawiatura, ekran, dysk…</li>
+<li><strong>Magistrala systemowa</strong> (ang. <em>system bus</em>) — wiązka przewodów łącząca procesor z pamięcią i urządzeniami.</li>
+</ul>
+<h3 id="cykl-rozkazowy-4-kroki" tabindex="-1">Cykl rozkazowy — 4 kroki</h3>
+<p>Procesor w kółko powtarza te same cztery kroki:</p>
+<ol>
+<li><strong>Pobranie</strong> (ang. <em>fetching</em>) — czyta z pamięci instrukcję spod adresu z licznika rozkazów.</li>
+<li><strong>Następna instrukcja</strong> (ang. <em>next instruction</em>) — zwiększa licznik rozkazów tak, by wskazywał kolejną instrukcję.</li>
+<li><strong>Dekodowanie</strong> (ang. <em>decoding</em>) — sprawdza, co znaczy kod operacji.</li>
+<li><strong>Wykonanie</strong> (ang. <em>executing</em>) — wykonuje operację (np. dodawanie w ALU).</li>
+</ol>
+<blockquote class="callout c-ex"><p><strong>Przykład (z wykładu).</strong> W pamięci od adresu 10 leżą liczby <code>1 0 1 | 4 0 2 | …</code>, licznik rozkazów = 10, rejestry R0 = 3, R1 = 5.</p>
+<ol>
+<li>Pobranie: kod operacji = 1, argument 1 = 0, argument 2 = 1.</li>
+<li>Następna instrukcja: licznik rozkazów = 10 + 3 = <strong>13</strong> (instrukcja zajmuje 3 komórki).</li>
+<li>Dekodowanie: kod 1 to „Rd ← Rd + Const”, czyli <strong>R0 ← R0 + 1</strong>.</li>
+<li>Wykonanie: R0 = 3 + 1 = <strong>4</strong> (R1 bez zmian, 5).</li>
+</ol>
+<p>Następny obrót cyklu zacznie się od adresu 13: <code>4 0 2</code>, czyli R0 ← 2.</p>
+</blockquote>
+<h3 id="skok-to-zmiana-licznika-rozkazow" tabindex="-1">Skok to zmiana licznika rozkazów</h3>
+<p>Normalnie instrukcje wykonują się po kolei, bo krok 2 przesuwa licznik rozkazów na następną. <strong>Skok</strong> (ang. <em>jump</em>) pod adres 99 to po prostu wpisanie 99 do licznika rozkazów — w kroku 1 następnego cyklu procesor pobierze instrukcję spod adresu 99.</p>
+<blockquote class="callout c-formula"><p><strong>Zapamiętaj.</strong> <code>jmp adr</code> działa tak samo jak <code>mov IC, adr</code> — skok = wpisanie nowego adresu do licznika rozkazów.</p>
+</blockquote>
+<h3 id="jezyki-wysokiego-poziomu-asembler-kod-binarny" tabindex="-1">Języki: wysokiego poziomu → asembler → kod binarny</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>poziom</th>
+<th>przykład</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>język wysokiego poziomu (C, Python)</td>
+<td><code>X = 4*X + 1</code></td>
+</tr>
+<tr>
+<td><strong>język asemblera</strong> (ang. <em>assembly language</em>)</td>
+<td><code>add ax, ax</code> / <code>add ax, ax</code> / <code>add ax, 1</code></td>
+</tr>
+<tr>
+<td>kod binarny (maszynowy)</td>
+<td><code>10011111</code> <code>11001110</code> <code>10111001</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Język asemblera to <strong>czytelny zapis kodu maszynowego</strong>: zamiast numeru operacji piszemy jej nazwę (<code>add</code>), zamiast numeru rejestru — jego nazwę (<code>ax</code>). Program, który tłumaczy tekst w asemblerze na kod binarny, nazywa się <strong>asembler</strong> (ang. <em>assembler</em>). Na wykładzie używamy asemblera NASM i procesora Intel 8086 (16-bitowego).</p>
+<p>(W przykładzie z tabeli: pierwsze <code>add ax, ax</code> podwaja AX, drugie podwaja jeszcze raz — razem 4·X; <code>add ax, 1</code> dodaje 1. Wychodzi X = 4·X + 1.)</p>
+<h2 id="3-2-rejestry-procesora-8086" tabindex="-1">3.2. Rejestry procesora 8086</h2>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Rejestr</strong> to mała, bardzo szybka komórka pamięci <strong>wewnątrz procesora</strong>. W 8086 najważniejsze rejestry mają <strong>16 bitów</strong> i nazwy <strong>AX, BX, CX, DX, SI, DI</strong>.</p>
+</blockquote>
+<blockquote class="callout c-int"><p><strong>Intuicja.</strong> Rejestry traktuj jak <strong>zmienne w C</strong>, które zawsze istnieją: <code>int ax, bx, cx, dx, si, di;</code> (każda 16-bitowa). Instrukcja asemblera to prawie zawsze jedno proste przypisanie na tych zmiennych.</p>
+</blockquote>
+<p>Inne rejestry, które spotkasz:</p>
+<ul>
+<li><strong>SP</strong> (ang. <em>stack pointer</em>, wskaźnik stosu) — adres szczytu stosu; zmieniają go <code>push</code>, <code>pop</code>, <code>call</code>, <code>ret</code> (szczegóły w rozdziale 04).</li>
+<li><strong>IP</strong> — licznik rozkazów (adres następnej instrukcji). Nie piszesz do niego wprost; zmieniają go skoki.</li>
+<li><strong>Flagi</strong> (bity słowa stanu) <strong>SF</strong> i <strong>ZF</strong> — ustawia je <code>cmp</code>, ale także <code>add</code>, <code>sub</code>, <code>inc</code>, <code>dec</code> i <code>neg</code> (według swojego wyniku); odczytują je skoki warunkowe (3.6). Skok patrzy na flagi z <strong>ostatniej</strong> takiej instrukcji — dlatego <code>cmp</code> stawiamy tuż przed skokiem.</li>
+</ul>
+<h3 id="rejestry-32-bitowe-eax-zawiera-ax" tabindex="-1">Rejestry 32-bitowe: EAX zawiera AX</h3>
+<p>Nowsze procesory mają rejestry 32-bitowe EAX, EBX, ECX, EDX, ESI, EDI. <strong>AX to młodsza (prawa) połowa EAX</strong> — ten sam kawałek sprzętu, a nie osobna zmienna:</p>
+<p><img loading="lazy" src="img/03-rejestry.png" alt="Rejestry: AX jest młodszą połową EAX; para DX:AX tworzy liczbę 32-bitową"></p>
+<blockquote class="callout c-ex"><p><strong>Przykład (wykład 4, „Question”).</strong> Co wypisze program?</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-number">1</span>      <span class="hljs-comment">; ax = 1;</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">eax</span>, <span class="hljs-number">3</span>     <span class="hljs-comment">; eax = 3;  -&gt; zmienia też AX!</span>
+printReg <span class="hljs-built_in">ax</span>     <span class="hljs-comment">; printf(&quot;%x\n&quot;, ax);</span>
+return0
+</code></pre>
+<p>Wypisze <code>ax = 0003</code>. Wpisanie 3 do EAX nadpisuje też jego młodszą połowę, czyli AX.</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> W prawdziwym 8086 rejestr AX dzieli się jeszcze na bajty AH (starszy) i AL (młodszy). Na wykładzie i w testach tego nie było — możesz to pominąć.</p>
+</blockquote>
+<h3 id="zapis-szesnastkowy-hex-szybki-kurs" tabindex="-1">Zapis szesnastkowy (hex) — szybki kurs</h3>
+<p>Wyniki z rejestrów podaje się <strong>szesnastkowo</strong> (ang. <em>hexadecimal</em>, „hex”). Cyfry: <code>0 1 2 3 4 5 6 7 8 9 A B C D E F</code>, gdzie A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Jedna cyfra hex to 4 bity, więc rejestr 16-bitowy = <strong>dokładnie 4 cyfry hex</strong>. <code>printReg</code> wypisuje zawsze 4 cyfry, z zerami z przodu (<code>000C</code>).</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> W odpowiedzi na teście zera z przodu <strong>można pominąć</strong> — oficjalna odpowiedź z testu 2025 to „F, 2” (zapis <code>000F, 0002</code> też jest dobry). Błędem jest natomiast podanie wartości <strong>dziesiętnej</strong>, np. 24 zamiast <code>18</code> (albo <code>0018</code>).</p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>hex</th>
+<th>dziesiętnie</th>
+<th>hex</th>
+<th>dziesiętnie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>000A</code></td>
+<td>10</td>
+<td><code>0100</code></td>
+<td>256</td>
+</tr>
+<tr>
+<td><code>0010</code></td>
+<td>16</td>
+<td><code>1000</code></td>
+<td>4096</td>
+</tr>
+<tr>
+<td><code>0018</code></td>
+<td>24</td>
+<td><code>7FFF</code></td>
+<td>32767</td>
+</tr>
+<tr>
+<td><code>001E</code></td>
+<td>30</td>
+<td><code>8000</code></td>
+<td>32768</td>
+</tr>
+<tr>
+<td><code>0064</code></td>
+<td>100</td>
+<td><code>FFFF</code></td>
+<td>65535</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hex → dziesiętnie:</strong> cyfry mają wagi 4096, 256, 16, 1 (kolejne potęgi 16). Np. <code>012C</code> = 0·4096 + 1·256 + 2·16 + 12·1 = 300.</p>
+<p><strong>Dziesiętnie → hex:</strong> dziel przez 16 i zbieraj reszty. Np. 300 : 16 = 18 reszta <strong>12 (C)</strong>; 18 : 16 = 1 reszta <strong>2</strong>; 1 : 16 = 0 reszta <strong>1</strong>. Reszty czytamy od ostatniej: <code>12C</code>, czyli <code>012C</code>.</p>
+<p>W kodzie liczbę szesnastkową piszemy z przedrostkiem <code>0x</code> (np. <code>0x8000</code>). W uzasadnieniach prowadzący pisze też np. 12₁₀ = 0xC (indeks 10 = zapis dziesiętny).</p>
+<h3 id="jak-wyglada-caly-program-nasm" tabindex="-1">Jak wygląda cały program (NASM)</h3>
+<pre class="hljs lang-x86asm"><code><span class="hljs-meta">%include</span> AuxMacros<span class="hljs-number">.</span>asm   <span class="hljs-comment">; makra printReg i return0 (przygotowane przez prowadzącego)</span>
+ <span class="hljs-meta">section</span> .text           <span class="hljs-comment">; tu zaczyna się kod</span>
+  <span class="hljs-meta">global</span> _start
+<span class="hljs-symbol">_start:</span>                  <span class="hljs-comment">; od tej etykiety zaczyna się wykonanie</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">258</span>          <span class="hljs-comment">; dx = 258;</span>
+    printReg <span class="hljs-built_in">dx</span>          <span class="hljs-comment">; printf(&quot;%x\n&quot;, dx);   -&gt; wypisze: dx = 0102</span>
+    return0              <span class="hljs-comment">; return 0;   (koniec programu)</span>
+<span class="hljs-meta">section</span> .data            <span class="hljs-comment">; dalej dane pomocnicze dla makr — można je ignorować</span>
+</code></pre>
+<ul>
+<li><code>printReg r</code> — wypisuje nazwę i wartość rejestru <strong>szesnastkowo, 4 cyframi</strong>: 258 = 0x0102, więc <code>dx = 0102</code>.</li>
+<li><code>return0</code> — kończy program.</li>
+<li><code>etykieta:</code> (ang. <em>label</em>) — nazwa miejsca w programie; służy jako cel skoków. Wykonanie zaczyna się od <code>_start:</code>.</li>
+<li>Średnik <code>;</code> rozpoczyna <strong>komentarz</strong> — wszystko za nim (do końca wiersza) pomija już asembler, czyli program tłumaczący; procesor w ogóle tego nie widzi (pułapka w teście z 2022 r.!).</li>
+</ul>
+<p>W zadaniach testowych zwykle widzisz tylko „środek” programu — samą sekwencję instrukcji.</p>
+<h2 id="3-3-instrukcje-mov-add-sub-oraz-inc-dec-neg" tabindex="-1">3.3. Instrukcje mov, add, sub (oraz inc, dec, neg)</h2>
+<p>Ogólna postać: <code>NAZWA cel, źródło</code>. <strong>Cel</strong> (<code>d</code>, ang. <em>destination</em>) to rejestr, do którego trafia wynik. <strong>Źródło</strong> (<code>s</code>, ang. <em>source</em>) to rejestr albo liczba. Kolejność jak w przypisaniu w C: <strong>najpierw to, co się zmienia</strong>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>odpowiednik w C</th>
+<th>przykład</th>
+<th>efekt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov d, s</code></td>
+<td><code>d = s;</code></td>
+<td><code>mov bx, ax</code></td>
+<td>BX dostaje kopię AX (AX bez zmian)</td>
+</tr>
+<tr>
+<td><code>add d, s</code></td>
+<td><code>d = d + s;</code></td>
+<td><code>add ax, 5</code></td>
+<td>AX większe o 5</td>
+</tr>
+<tr>
+<td><code>sub d, s</code></td>
+<td><code>d = d - s;</code></td>
+<td><code>sub ax, bx</code></td>
+<td>od AX odejmujemy BX</td>
+</tr>
+<tr>
+<td><code>inc d</code></td>
+<td><code>d = d + 1;</code></td>
+<td><code>inc cx</code></td>
+<td>CX większe o 1</td>
+</tr>
+<tr>
+<td><code>dec d</code></td>
+<td><code>d = d - 1;</code></td>
+<td><code>dec cx</code></td>
+<td>CX mniejsze o 1</td>
+</tr>
+<tr>
+<td><code>neg c</code></td>
+<td><code>c = -c;</code></td>
+<td><code>neg ax</code></td>
+<td>zmiana znaku (negacja algebraiczna)</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<code>inc</code> i <code>dec</code> nie było na slajdach — to skróty <code>add d, 1</code> i <code>sub d, 1</code>, wygodne w pętlach.)</p>
+<blockquote class="callout c-ex"><p><strong>Przykład (wykład, „Basic instructions”).</strong> Początkowo AX = 3, BX = 5. Co robi ten kod?</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+</code></pre>
+<p>Śledzimy tabelką — <strong>jeden wiersz = stan rejestrów po wykonaniu instrukcji</strong>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(start)</td>
+<td>3</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mov bx, ax</code></td>
+<td>3</td>
+<td><strong>3</strong></td>
+<td>BX = kopia AX</td>
+</tr>
+<tr>
+<td><code>add ax, ax</code></td>
+<td><strong>6</strong></td>
+<td>3</td>
+<td>3 + 3</td>
+</tr>
+<tr>
+<td><code>add ax, ax</code></td>
+<td><strong>12</strong></td>
+<td>3</td>
+<td>6 + 6</td>
+</tr>
+<tr>
+<td><code>sub ax, bx</code></td>
+<td><strong>9</strong></td>
+<td>3</td>
+<td>12 − 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wynik: AX = 9 = 3 · (początkowe AX). Kod liczy <code>ax = 3 * ax;</code>, tyle że okrężną drogą (4·ax − ax). Krócej: <code>mov bx, ax</code> / <code>add ax, ax</code> / <code>add ax, bx</code> (2·ax + ax).</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Na następnym slajdzie prowadzący pokazuje tę krótszą, trzylinijkową wersję i nazywa ją „śmierdzącą” (ang. <em>smelly code</em>). Obie wersje — cztero- i trzylinijkowa — mają ten sam efekt uboczny: <strong>zamazują BX</strong> — jeśli była tam ważna wartość, przepadła. Dlatego w zadaniach z testów często widzisz <code>push</code>/<code>pop</code>, które chronią rejestry (3.8).</p>
+</blockquote>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Na slajdzie „Example of a simple program” po obliczeniu wyniku w AX jest <code>printReg dx</code> — wypisałoby to DX, a nie wynik. Żeby zobaczyć wynik (6 dla AX = 2), trzeba napisać <code>printReg ax</code>.</p>
+</blockquote>
+<h2 id="3-4-arytmetyka-16-bitowa-przepelnienie-i-liczby-ujemne-kod-u2" tabindex="-1">3.4. Arytmetyka 16-bitowa: przepełnienie i liczby ujemne (kod U2)</h2>
+<h3 id="licznik-ktory-sie-przekreca" tabindex="-1">Licznik, który się „przekręca”</h3>
+<p>Rejestr ma 16 bitów, więc mieści liczby od 0 (<code>0000</code>) do 65535 (<code>FFFF</code>). Co, gdy wynik wyjdzie poza ten zakres? <strong>Rejestr liczy jak licznik kilometrów w samochodzie</strong>: po <code>FFFF</code> przychodzi <code>0000</code>, a przed <code>0000</code> jest <code>FFFF</code>. Matematycznie: <strong>każdy wynik bierzemy modulo 65536</strong> (65536 = 2¹⁶ = 0x10000) — część, która się nie zmieściła, znika. To <strong>przepełnienie</strong> (ang. <em>overflow</em>).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>działanie</th>
+<th>„prawdziwy” wynik</th>
+<th>w rejestrze 16-bitowym</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FFFF</code> + 1</td>
+<td>65536 = 0x10000</td>
+<td><code>0000</code></td>
+</tr>
+<tr>
+<td><code>0000</code> − 1</td>
+<td>−1</td>
+<td><code>FFFF</code></td>
+</tr>
+<tr>
+<td>5 − 8</td>
+<td>−3</td>
+<td><code>FFFD</code></td>
+</tr>
+<tr>
+<td><code>FFE2</code> + <code>001E</code></td>
+<td>65536 = 0x10000</td>
+<td><code>0000</code></td>
+</tr>
+<tr>
+<td><code>7FFF</code> + 1</td>
+<td>32768</td>
+<td><code>8000</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="liczby-ujemne-kod-u2" tabindex="-1">Liczby ujemne: kod U2</h3>
+<p>Skąd wiadomo, że <code>FFFD</code> to −3? Procesor tego <strong>nie wie</strong> — to my decydujemy, jak czytać bity. Przyjęto <strong>kod uzupełnień do dwóch</strong> (U2, ang. <em>two's complement</em>):</p>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> W kodzie U2 na 16 bitach liczbę ujemną −x zapisujemy jako <strong>65536 − x</strong>. Wartości <code>0000</code>–<code>7FFF</code> czytamy jako 0…32767 (dodatnie), a <code>8000</code>–<code>FFFF</code> jako −32768…−1 (ujemne). Najstarszy bit = 1 (pierwsza cyfra hex ≥ 8) oznacza liczbę ujemną.</p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>liczba</th>
+<th>U2 (hex)</th>
+<th>rachunek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−1</td>
+<td><code>FFFF</code></td>
+<td>65536 − 1 = 65535</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>FFFE</code></td>
+<td>65536 − 2 = 65534</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>FFFD</code></td>
+<td>65536 − 3 = 65533</td>
+</tr>
+<tr>
+<td>−17</td>
+<td><code>FFEF</code></td>
+<td>65536 − 17 = 65519</td>
+</tr>
+<tr>
+<td>−30</td>
+<td><code>FFE2</code></td>
+<td>65536 − 30 = 65506</td>
+</tr>
+<tr>
+<td>−32768</td>
+<td><code>8000</code></td>
+<td>65536 − 32768 = 32768</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Szybki sposób w hex:</strong> −x = <code>FFFF</code> − x + 1. Np. −17: x = 17 = <code>0011</code>; <code>FFFF</code> − <code>0011</code> = <code>FFEE</code> (każdą cyfrę odejmij od F); + 1 = <strong><code>FFEF</code></strong>.</p>
+<p><strong>Odwrotnie</strong> — jaka liczba to <code>FFE2</code>? Pierwsza cyfra ≥ 8, więc ujemna: <code>FFFF</code> − <code>FFE2</code> = <code>001D</code>, + 1 = <code>001E</code> = 30. To jest <strong>−30</strong>.</p>
+<blockquote class="callout c-formula"><p><strong>Zapamiętaj.</strong> <code>add</code>, <code>sub</code>, <code>inc</code>, <code>dec</code>, <code>neg</code> oraz <strong>AX po <code>mul</code></strong> (młodsze 16 bitów iloczynu) dają <strong>te same bity</strong>, niezależnie od tego, czy liczbę uważasz za „ze znakiem”, czy „bez znaku”. Dla nich można liczyć zwykłymi liczbami całkowitymi (także ujemnymi), a dopiero na końcu wziąć wynik modulo 65536 i zamienić na hex.</p>
+<p><strong>To nie działa dla <code>div</code> ani dla DX po <code>mul</code></strong> — one traktują rejestry jako liczby bez znaku. Przed <code>div</code>, oraz gdy pytają o DX po <code>mul</code>, zamień liczbę ujemną −x na 65536 − x (przykłady w 3.5).</p>
+</blockquote>
+<blockquote class="callout c-ex"><p><strong>Przykład.</strong> <code>mov ax, -17</code> wpisuje do AX bity <code>FFEF</code>. Potem <code>add ax, 30</code> daje 13 (bo −17 + 30 = 13), czyli <code>000D</code>. Sprawdzenie „na liczniku”: 0xFFEF + 0x1E = 0x1000D → zostaje <code>000D</code>.</p>
+</blockquote>
+<h2 id="3-5-mnozenie-i-dzielenie-mul-div-i-para-dx-ax" tabindex="-1">3.5. Mnożenie i dzielenie: mul, div i para DX:AX</h2>
+<h3 id="dlaczego-wynik-mnozenia-potrzebuje-dwoch-rejestrow" tabindex="-1">Dlaczego wynik mnożenia potrzebuje dwóch rejestrów?</h3>
+<p>Iloczyn dwóch liczb 4-cyfrowych może mieć 8 cyfr (na slajdzie: 9999 · 99 = 989 901, 999 · 999 = 998 001). Tak samo iloczyn dwóch liczb 16-bitowych może mieć <strong>32 bity</strong>. Dlatego <code>mul</code> zapisuje wynik w <strong>dwóch</strong> rejestrach: w parze <strong>DX:AX</strong> — DX to starsze 16 bitów, AX młodsze.</p>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> (wykład)</p>
+<ul>
+<li><code>mul z</code> — mnożenie: <code>(dx:ax) = ax * z;</code> — mnoży <strong>AX</strong> przez <code>z</code> (rejestr); wynik 32-bitowy: starsza połowa → <strong>DX</strong>, młodsza → <strong>AX</strong>.</li>
+<li><code>div z</code> — dzielenie: <code>ax = (dx:ax) / z;</code> oraz <code>dx = (dx:ax) % z;</code> — dzieli 32-bitową liczbę <strong>DX:AX</strong> przez <code>z</code>; <strong>iloraz</strong> (dzielenie całkowite) → <strong>AX</strong>, <strong>reszta</strong> → <strong>DX</strong>.</li>
+</ul>
+</blockquote>
+<p>Wartość pary DX:AX = DX · 65536 + AX. Np. DX = <code>0001</code>, AX = <code>5F90</code> to 0x00015F90 = 65536 + 24464 = 90000 (rysunek w 3.2).</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> <code>mul</code> i <code>div</code> mają <strong>jeden</strong> argument. Drugi czynnik i dzielna są „ukryte” w AX i DX:AX. <code>mul</code> <strong>zawsze nadpisuje DX</strong> — nawet gdy wynik jest mały (wtedy DX = 0).</p>
+</blockquote>
+<blockquote class="callout c-ex"><p><strong>Przykład (wykład).</strong> Początkowo AX = 7, BX = 7, DX = 7.</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mul</span> <span class="hljs-built_in">ax</span>        <span class="hljs-comment">; (dx:ax) = ax * ax</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">10</span>
+<span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>        <span class="hljs-comment">; ax = (dx:ax) / 10,  dx = (dx:ax) % 10</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-built_in">dx</span>
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>DX</th>
+<th>AX</th>
+<th>BX</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(start)</td>
+<td>7</td>
+<td>7</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mul ax</code></td>
+<td><strong>0</strong></td>
+<td><strong>49</strong></td>
+<td>7</td>
+<td>7·7 = 49 mieści się w 16 bitach, więc DX = 0</td>
+</tr>
+<tr>
+<td><code>mov bx, 10</code></td>
+<td>0</td>
+<td>49</td>
+<td><strong>10</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>div bx</code></td>
+<td><strong>9</strong></td>
+<td><strong>4</strong></td>
+<td>10</td>
+<td>49 : 10 = 4 reszta 9</td>
+</tr>
+<tr>
+<td><code>mov bx, dx</code></td>
+<td>9</td>
+<td>4</td>
+<td><strong>9</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ten kod liczy <code>bx = (ax*ax) % 10;</code> — ostatnią cyfrę kwadratu.</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> Działa to tylko dla AX od 0 do 809. Już dla AX = 810 iloczyn to 656100, a iloraz 656100 / 10 = 65610 nie mieści się w AX (jest większy niż 65535) — procesor zgłasza błąd dzielenia i program się przerywa.</p>
+</blockquote>
+<blockquote class="callout c-ex"><p><strong>Przykład (duży iloczyn).</strong> <code>mov ax, 300</code> / <code>mov bx, 300</code> / <code>mul bx</code>: 300 · 300 = 90000 = 0x00015F90, więc <strong>DX = <code>0001</code>, AX = <code>5F90</code></strong>. Gdyby zadanie pytało tylko o AX, odpowiedź to <code>5F90</code> — a nie 90000!</p>
+</blockquote>
+<h3 id="pulapki-dzielenia" tabindex="-1">Pułapki dzielenia</h3>
+<ul>
+<li><strong><code>div</code> dzieli całą parę DX:AX, a nie samo AX — zawsze sprawdź, co jest w DX.</strong> Zwykle program zeruje DX tuż przed <code>div</code> (<code>mov dx, 0</code> albo <code>sub dx, dx</code>) i wtedy dzieli się samo AX. Jeśli w DX coś jest, dzielna wynosi DX·65536 + AX. Np. DX = 1, AX = 17, dzielenie przez 4: dzielna = 65536 + 17 = 65553, iloraz = 16388 = <code>4004</code>, reszta 1.</li>
+<li>Bywa, że DX ≠ 0 jest <strong>celowe</strong>: w przykładzie z wykładu powyżej (<code>mul ax</code> / <code>mov bx, 10</code> / <code>div bx</code>) DX nie jest zerowane — <code>mul</code> zostawia w DX:AX cały iloczyn i <code>div</code> dzieli właśnie jego (zob. też zadanie 28 w Treningu). Na teście kod się <strong>czyta</strong>, a nie pisze: nie zakładaj, że DX = 0 — sprawdź to w tabelce.</li>
+<li>Gdy iloraz nie mieści się w 16 bitach (&gt; <code>FFFF</code>) albo dzielisz przez 0, procesor zgłasza <strong>błąd</strong> i program jest przerywany.</li>
+<li><code>div</code> dzieli <strong>całkowicie</strong> (jak <code>/</code> w C dla liczb całkowitych albo <code>//</code> w Pythonie): 49 / 10 = 4, a nie 4,9.</li>
+</ul>
+<h3 id="mul-z-liczba-ujemna" tabindex="-1">mul z liczbą „ujemną”</h3>
+<p><code>mul</code> traktuje liczby jako <strong>bez znaku</strong>: −17 w AX (<code>FFEF</code>) to dla niego 65519. Ale młodsze 16 bitów iloczynu (czyli AX) są takie, jakbyśmy pomnożyli normalnie −17 i wzięli wynik modulo 65536:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>sposób</th>
+<th>rachunek</th>
+<th>DX</th>
+<th>AX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>procesor: <code>mov ax, -17</code> / <code>mov bx, 15</code> / <code>mul bx</code></td>
+<td>65519 · 15 = 982785 = 0x000EFF01</td>
+<td><code>000E</code></td>
+<td><code>FF01</code></td>
+</tr>
+<tr>
+<td>zwykła matematyka</td>
+<td>−17 · 15 = −255; 65536 − 255 = 65281 = 0xFF01</td>
+<td>–</td>
+<td><code>FF01</code> ✓</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wniosek: <strong>AX po <code>mul</code> możesz liczyć „normalnie”, ze znakiem</strong>; DX wychodzi wtedy inaczej, ale w takich zadaniach treść zwykle każe DX pominąć (tak było w teście z 2025 r.).</p>
+<h3 id="div-z-liczba-ujemna-i-dx-po-mul-tu-ze-znakiem-nie-dziala" tabindex="-1">div z liczbą „ujemną” i DX po mul — tu „ze znakiem” nie działa</h3>
+<p><code>div</code> też liczy <strong>bez znaku</strong>, ale tu (inaczej niż dla AX po <code>mul</code>) rachunek „ze znakiem” daje <strong>zły</strong> wynik:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>sposób</th>
+<th>rachunek</th>
+<th>AX (iloraz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>procesor: <code>mov ax, -6</code> / <code>mov dx, 0</code> / <code>mov bx, 2</code> / <code>div bx</code></td>
+<td>−6 to <code>FFFA</code> = 65530; 65530 : 2 = 32765 = 0x7FFD</td>
+<td><strong><code>7FFD</code></strong></td>
+</tr>
+<tr>
+<td>zwykła matematyka (<strong>błędnie</strong>)</td>
+<td>−6 : 2 = −3 → <code>FFFD</code></td>
+<td>✗</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tak samo DX po <code>mul</code>: <code>mov ax, -6</code> / <code>mov bx, 2</code> / <code>mul bx</code> daje AX = <code>FFF4</code> (= −12, zgodnie z rachunkiem ze znakiem), ale <strong>DX = <code>0001</code></strong> (bo 65530 · 2 = 131060 = 0x0001FFF4), a nie <code>FFFF</code>.</p>
+<blockquote class="callout c-formula"><p><strong>Zapamiętaj.</strong> Przed <code>div</code>, oraz gdy pytają o DX po <code>mul</code>, zamień liczbę ujemną −x na 65536 − x i licz na liczbach bez znaku.</p>
+</blockquote>
+<h2 id="3-6-porownania-i-skoki-cmp-flagi-sf-i-zf-je-jne-jg-jl-jng-jnl-jmp" tabindex="-1">3.6. Porównania i skoki: cmp, flagi SF i ZF, je/jne/jg/jl/jng/jnl, jmp</h2>
+<p>Asembler nie ma <code>if</code> ani <code>while</code>. Ma tylko <strong>skoki</strong> (ang. <em>jumps</em>): „idź do etykiety X” — zawsze albo tylko pod jakimś warunkiem.</p>
+<h3 id="cmp-porownaj" tabindex="-1">cmp — porównaj</h3>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <code>cmp a, b</code> (ang. <em>compare</em>) oblicza <strong>r = a − b</strong>, ale <strong>wyniku nigdzie nie zapisuje</strong> (rejestry się nie zmieniają). Ustawia za to flagi w słowie stanu — m.in. SF i ZF (na wykładzie tylko te dwie):</p>
+<ul>
+<li><strong>SF</strong> (ang. <em>Sign Flag</em>, flaga znaku) = 1 dokładnie wtedy, gdy r &lt; 0, czyli gdy <strong>a &lt; b</strong>,</li>
+<li><strong>ZF</strong> (ang. <em>Zero Flag</em>, flaga zera) = 1 dokładnie wtedy, gdy r = 0, czyli gdy <strong>a = b</strong>.</li>
+</ul>
+</blockquote>
+<p>Z tych dwóch bitów da się odczytać każdą relację (S oznacza SF = 1, Z oznacza ZF = 1):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>relacja</th>
+<th>warunek na flagach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a &lt; b</td>
+<td>S</td>
+</tr>
+<tr>
+<td>a &lt;= b</td>
+<td>S or Z</td>
+</tr>
+<tr>
+<td>a == b</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>a != b</td>
+<td>not Z</td>
+</tr>
+<tr>
+<td>a &gt;= b</td>
+<td>not S</td>
+</tr>
+<tr>
+<td>a &gt; b</td>
+<td>not S and not Z</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="skoki-warunkowe-i-skok-bezwarunkowy" tabindex="-1">Skoki warunkowe i skok bezwarunkowy</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>ang.</th>
+<th>skacze, gdy (po <code>cmp a, b</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>je e</code></td>
+<td>jump if equal</td>
+<td>a == b</td>
+</tr>
+<tr>
+<td><code>jne e</code></td>
+<td>jump if not equal</td>
+<td>a != b</td>
+</tr>
+<tr>
+<td><code>jg e</code></td>
+<td>jump if greater</td>
+<td>a &gt; b</td>
+</tr>
+<tr>
+<td><code>jl e</code></td>
+<td>jump if less</td>
+<td>a &lt; b</td>
+</tr>
+<tr>
+<td><code>jng e</code></td>
+<td>jump if not greater</td>
+<td>a &lt;= b</td>
+</tr>
+<tr>
+<td><code>jnl e</code></td>
+<td>jump if not less</td>
+<td>a &gt;= b</td>
+</tr>
+<tr>
+<td><code>jmp e</code></td>
+<td>jump</td>
+<td><strong>zawsze</strong> (skok bezwarunkowy)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>e</code> to etykieta celu. Jeśli warunek <strong>nie</strong> jest spełniony, skoku nie ma — wykonuje się po prostu następna instrukcja.</p>
+<p>Synonimy, które spotkasz w zadaniach: <strong><code>jle</code> = <code>jng</code></strong> (ang. <em>jump if less or equal</em> — jest w NWD na slajdzie i w teście z 2022 r.) oraz <strong><code>jge</code> = <code>jnl</code></strong>.</p>
+<blockquote class="callout c-warn"><p><strong>Uwaga!</strong> <code>jg</code>, <code>jl</code>, <code>jng</code>, <code>jnl</code> porównują liczby <strong>ze znakiem</strong> (w kodzie U2). Dla nich <code>FFFF</code> to −1, więc <code>FFFF</code> jest <strong>mniejsze</strong> od 1! (Dla dociekliwych: procesor liczy r tylko na 16 bitach, więc przy bardzo odległych liczbach, np. 32767 i −1, odejmowanie się „przekręca”. Wykrywa to dodatkowa flaga przepełnienia OF, którą te skoki też biorą pod uwagę. Efekt jest zawsze taki jak w tabeli: poprawne porównanie liczb ze znakiem.)</p>
+</blockquote>
+<p>Dla liczb <strong>bez znaku</strong> procesor ma osobne skoki: <code>ja</code> (ang. <em>jump if above</em>) i <code>jb</code> (ang. <em>jump if below</em>). Na wykładzie ich nie było. Natomiast <code>je</code>, <code>jne</code> i <code>jmp</code> znaku w ogóle nie biorą pod uwagę (równość bitów to równość liczb).</p>
+<blockquote class="callout c-ex"><p><strong>Przykład (wykład): minimum.</strong> <code>ax = min{bx, cx}</code>. Początkowo BX = 5, CX = 3.</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code>    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>      <span class="hljs-comment">; ax = bx;</span>
+    <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>      <span class="hljs-comment">; if (ax &gt; cx)</span>
+    <span class="hljs-keyword">jng</span> ok          <span class="hljs-comment">;    jeśli NIE (ax &gt; cx) -&gt; omiń przypisanie</span>
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>      <span class="hljs-comment">;    ax = cx;</span>
+<span class="hljs-symbol">ok:</span> return0
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+<th>CX</th>
+<th>co się dzieje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(start)</td>
+<td>?</td>
+<td>5</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mov ax, bx</code></td>
+<td><strong>5</strong></td>
+<td>5</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmp ax, cx</code></td>
+<td>5</td>
+<td>5</td>
+<td>3</td>
+<td>5 − 3 = 2 &gt; 0, więc SF = 0, ZF = 0 („większe”)</td>
+</tr>
+<tr>
+<td><code>jng ok</code></td>
+<td>5</td>
+<td>5</td>
+<td>3</td>
+<td>czy 5 &lt;= 3? <strong>nie</strong> — bez skoku, idziemy dalej</td>
+</tr>
+<tr>
+<td><code>mov ax, cx</code></td>
+<td><strong>3</strong></td>
+<td>5</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ok: return0</code></td>
+<td>3</td>
+<td>5</td>
+<td>3</td>
+<td>koniec: AX = 3 = min</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gdyby BX = 2, to <code>jng ok</code> by skoczył (2 &lt;= 3) i AX zostałoby równe 2.</p>
+<h3 id="jak-zamienic-if-if-else-i-while-na-skoki" tabindex="-1">Jak zamienić if, if-else i while na skoki</h3>
+<blockquote class="callout c-formula"><p><strong>Zapamiętaj.</strong> Skaczemy <strong>z warunkiem odwrotnym</strong>: jeśli warunek z <code>if</code> <em>nie</em> jest spełniony, przeskakujemy ciało <code>if</code>.</p>
+</blockquote>
+<p>Tabela z wykładu (warunek w C → skok, który omija ciało):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>w C</th>
+<th>instrukcje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if (c != z) ...</code></td>
+<td><code>cmp c, z</code> / <code>je e</code></td>
+</tr>
+<tr>
+<td><code>if (c == z) ...</code></td>
+<td><code>cmp c, z</code> / <code>jne e</code></td>
+</tr>
+<tr>
+<td><code>if (c &lt; z) ...</code></td>
+<td><code>cmp c, z</code> / <code>jnl e</code></td>
+</tr>
+<tr>
+<td><code>if (c &lt;= z) ...</code></td>
+<td><code>cmp c, z</code> / <code>jg e</code></td>
+</tr>
+<tr>
+<td><code>if (c &gt;= z) ...</code></td>
+<td><code>cmp c, z</code> / <code>jl e</code></td>
+</tr>
+<tr>
+<td><code>if (c &gt; z) ...</code></td>
+<td><code>cmp c, z</code> / <code>jng e</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>if-else:</strong></p>
+<pre class="hljs lang-x86asm"><code>      <span class="hljs-keyword">cmp</span>  c, z       <span class="hljs-comment">; if (c &gt; z) {</span>
+      <span class="hljs-keyword">jng</span>  els
+      ins1            <span class="hljs-comment">;    ins1</span>
+      <span class="hljs-keyword">jmp</span>  fini       <span class="hljs-comment">; } else {</span>
+<span class="hljs-symbol">els:</span>  ins2            <span class="hljs-comment">;    ins2</span>
+<span class="hljs-symbol">fini:</span>                 <span class="hljs-comment">; }</span>
+</code></pre>
+<p><code>jmp fini</code> jest konieczny — bez niego po <code>ins1</code> wykonałoby się też <code>ins2</code>.</p>
+<p><strong>while:</strong></p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-symbol">beg:</span>  <span class="hljs-keyword">cmp</span>  c, z       <span class="hljs-comment">; while (c == z) {</span>
+      <span class="hljs-keyword">jne</span>  fini
+      ...             <span class="hljs-comment">;    ...</span>
+      <span class="hljs-keyword">jmp</span>  beg        <span class="hljs-comment">; }</span>
+<span class="hljs-symbol">fini:</span>
+</code></pre>
+<p>Na końcu ciała <code>jmp beg</code> wraca do sprawdzenia warunku; gdy warunek przestanie być spełniony, <code>jne fini</code> wyskakuje z pętli.</p>
+<h2 id="3-7-petle-w-asemblerze" tabindex="-1">3.7. Pętle w asemblerze</h2>
+<h3 id="petla-z-licznikiem-ile-razy" tabindex="-1">Pętla z licznikiem — „ile razy?”</h3>
+<p>Najczęstsza postać w zadaniach: ciało, zmiana licznika, <code>cmp</code>, skok <strong>wstecz</strong> do etykiety (jak <code>do { … } while (…)</code> w C — ciało wykona się co najmniej raz):</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">4</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>      <span class="hljs-comment">; ax += cx</span>
+     <span class="hljs-keyword">dec</span> <span class="hljs-built_in">cx</span>          <span class="hljs-comment">; cx--</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jg</span>  pet         <span class="hljs-comment">; while (cx &gt; 0) -&gt; wróć do pet</span>
+</code></pre>
+<p>Przy pętlach wygodniej robić tabelkę <strong>„jeden wiersz = jeden obrót”</strong>, a w ostatniej kolumnie zapisać decyzję skoku:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th>AX po <code>add</code></th>
+<th>CX po <code>dec</code></th>
+<th><code>cmp cx, 0</code> + <code>jg</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0 + 4 = 4</td>
+<td>3</td>
+<td>3 &gt; 0 → skok do <code>pet</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>4 + 3 = 7</td>
+<td>2</td>
+<td>2 &gt; 0 → skok</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7 + 2 = 9</td>
+<td>1</td>
+<td>1 &gt; 0 → skok</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9 + 1 = 10</td>
+<td>0</td>
+<td>0 &gt; 0? <strong>nie</strong> → koniec</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ciało wykonało się <strong>4 razy</strong>; AX = 10 = <code>000A</code>, CX = <code>0000</code>. (Program liczy 4 + 3 + 2 + 1.)</p>
+<h3 id="przyklad-z-wykladu-nwd-algorytm-euklidesa-przez-odejmowanie" tabindex="-1">Przykład z wykładu: NWD (algorytm Euklidesa przez odejmowanie)</h3>
+<pre class="hljs lang-x86asm"><code><span class="hljs-symbol">whi:</span> <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+     <span class="hljs-keyword">je</span>  fin        <span class="hljs-comment">; while (ax != bx){</span>
+     <span class="hljs-keyword">jle</span> els        <span class="hljs-comment">;    if (ax &gt; bx){</span>
+     <span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>     <span class="hljs-comment">;       ax -= bx;</span>
+     <span class="hljs-keyword">jmp</span> od         <span class="hljs-comment">;    }else{</span>
+<span class="hljs-symbol">els:</span> <span class="hljs-keyword">sub</span> <span class="hljs-built_in">bx</span>, <span class="hljs-built_in">ax</span>     <span class="hljs-comment">;       bx -= ax; }</span>
+<span class="hljs-symbol"> od:</span> <span class="hljs-keyword">jmp</span> whi        <span class="hljs-comment">; }</span>
+<span class="hljs-symbol">fin:</span> return0        <span class="hljs-comment">; ax = gcd(ax, bx)</span>
+</code></pre>
+<p>(Na jednym slajdzie jest <code>jle els</code>, na innym <code>jng els</code> — to ta sama instrukcja.) Śledzimy dla AX = 9, BX = 6:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th><code>cmp ax, bx</code></th>
+<th>decyzja</th>
+<th>AX</th>
+<th>BX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9 i 6</td>
+<td>nie równe; 9 &lt;= 6? nie → <code>sub ax, bx</code></td>
+<td><strong>3</strong></td>
+<td>6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3 i 6</td>
+<td>nie równe; 3 &lt;= 6? tak → skok do <code>els</code>: <code>sub bx, ax</code></td>
+<td>3</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3 i 3</td>
+<td>równe → <code>je fin</code></td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wynik: AX = 3 = NWD(9, 6). Program kończy się, gdy AX = BX — i wtedy oba rejestry zawierają NWD (ang. <em>gcd</em>, greatest common divisor).</p>
+<h2 id="3-8-push-i-pop-przechowanie-rejestrow-minimum" tabindex="-1">3.8. push i pop — przechowanie rejestrów (minimum)</h2>
+<p>Rejestrów jest mało. Gdy chcemy na chwilę użyć rejestru, a potem przywrócić jego starą wartość, odkładamy ją na <strong>stos</strong> (ang. <em>stack</em>).</p>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong></p>
+<ul>
+<li><code>push r</code> — połóż <strong>kopię</strong> wartości rejestru <code>r</code> na szczycie stosu (sam <code>r</code> się nie zmienia).</li>
+<li><code>pop r</code> — zdejmij wartość ze <strong>szczytu</strong> stosu i wpisz ją do rejestru <code>r</code>.</li>
+</ul>
+<p>Stos działa jak <strong>stos talerzy</strong>: zdejmujesz zawsze ten, który położyłeś <strong>ostatni</strong> (ang. <em>LIFO — last in, first out</em>).</p>
+</blockquote>
+<p>Zapis stosu (jak w uzasadnieniach prowadzącego): <code>s=[a, b]</code> — szczyt jest <strong>po prawej</strong> (tu <code>b</code>).</p>
+<p><strong>Typowe użycie — ochrona rejestrów:</strong></p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">push</span> <span class="hljs-built_in">dx</span>        <span class="hljs-comment">; s=[dx]          zapamiętaj DX</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">cx</span>        <span class="hljs-comment">; s=[dx, cx]      zapamiętaj CX</span>
+...            <span class="hljs-comment">; tu wolno psuć CX i DX</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>        <span class="hljs-comment">; s=[dx]          przywróć CX  (zdejmujemy w ODWROTNEJ kolejności!)</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">dx</span>        <span class="hljs-comment">; s=[]            przywróć DX</span>
+</code></pre>
+<blockquote class="callout c-formula"><p><strong>Zapamiętaj.</strong></p>
+<ol>
+<li><code>pop</code> zdejmuje to, co położono <strong>ostatnie</strong> — dlatego <code>pop</code> piszemy w odwrotnej kolejności niż <code>push</code>.</li>
+<li><code>pop</code> <strong>nie musi</strong> trafić do tego samego rejestru: <code>push ax</code> … <code>pop cx</code> to sposób na <strong>skopiowanie</strong> starej wartości AX do CX.</li>
+<li>Para <code>push r</code> … <code>pop r</code> (z poprawnie „zagnieżdżonymi” innymi push/pop pomiędzy) sprawia, że <strong>na końcu <code>r</code> ma taką wartość jak na początku</strong> — w zadaniu możesz ją wtedy pominąć.</li>
+</ol>
+</blockquote>
+<blockquote class="callout c-ex"><p><strong>Przykład: zamiana miejscami.</strong> AX = 1, BX = 2. Po <code>push ax</code> / <code>push bx</code> / <code>pop ax</code> / <code>pop bx</code> jest AX = 2, BX = 1 — bo <code>pop ax</code> zdjął ostatnio położoną wartość, czyli dawne BX.</p>
+</blockquote>
+<p>Technicznie stos leży w pamięci, a rejestr <strong>SP</strong> wskazuje jego szczyt: <code>push</code> rejestru 16-bitowego zmniejsza SP o 2 (2 bajty), <code>pop</code> zwiększa SP o 2, a <code>call</code> (odkłada adres powrotu) zmniejsza SP o 4 i <code>ret</code> zwiększa o 4. Zadania, w których trzeba liczyć wartość SP (oraz instrukcje <code>call</code>/<code>ret</code>), są w <strong>rozdziale 04</strong>.</p>
+<h2 id="3-9-wykonanie-symboliczne-jaka-byla-wartosc-poczatkowa" tabindex="-1">3.9. Wykonanie symboliczne — „jaka była wartość początkowa?”</h2>
+<p>Zadania odwrotne: znasz wynik, szukasz danych. Metoda z wykładu to <strong>wykonanie symboliczne</strong> (ang. <em>symbolic execution</em>): zamiast liczby wpisujesz do tabeli <strong>niewiadomą x</strong> i liczysz na wyrażeniach.</p>
+<blockquote class="callout c-ex"><p><strong>Przykład (wykład 4).</strong> Po wykonaniu poniższego kodu wypisano <code>ax = 0005</code> i <code>dx = 0001</code>. Jaka była początkowa wartość AX?</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code>             <span class="hljs-comment">; ax==x</span>
+<span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1</span>    <span class="hljs-comment">; ax==x+1</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">3</span>    <span class="hljs-comment">; ax==x+1     &amp;&amp; bx==3</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">0</span>    <span class="hljs-comment">; ax==x+1     &amp;&amp; bx==3 &amp;&amp; dx==0</span>
+<span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>       <span class="hljs-comment">; ax==(x+1)/3 &amp;&amp; bx==3 &amp;&amp; dx==(x+1)%3</span>
+             <span class="hljs-comment">;  5==(x+1)/3 &amp;&amp; bx==3 &amp;&amp;  1==(x+1)%3</span>
+</code></pre>
+<p>(<code>&amp;&amp;</code> znaczy „i”, <code>==</code> — „równa się”, <code>/</code> — dzielenie całkowite, <code>%</code> — reszta z dzielenia, jak w C.)</p>
+<p>Dzielenie z resztą „odwracamy” wzorem <strong>dzielna = dzielnik · iloraz + reszta</strong>: (x + 1) / 3 = 5 reszta 1, więc x + 1 = 3 · 5 + 1 = 16, czyli <strong>x = 15</strong> (szesnastkowo <code>000F</code>).</p>
+<blockquote class="callout c-int"><p><strong>Wskazówka.</strong> Gdy w zadaniu jest mnożenie, wyjdzie Ci równanie (np. kwadratowe). Pamiętaj, że rejestry liczą <strong>modulo 65536</strong> — rozwiązań może być więcej niż w „zwykłej” matematyce. Zawsze przeczytaj ograniczenie z treści (np. „BX &lt; 32000”) i podaj <strong>wszystkie</strong> pasujące wartości. Pełny przykład: zadanie z testu 2025 (3.12).</p>
+</blockquote>
+<h2 id="3-10-maszyna-turinga" tabindex="-1">3.10. Maszyna Turinga</h2>
+<h3 id="skad-sie-wziela" tabindex="-1">Skąd się wzięła</h3>
+<ul>
+<li>1880 — Emil du Bois-Reymond ogłasza „siedem zagadek świata”; o trzech z nich mówi <em>ignoramus et ignorabimus</em> („nie wiemy i nie będziemy wiedzieć”).</li>
+<li>1900 — David Hilbert odpowiada: „w matematyce nie ma <em>ignorabimus</em>”. W 1928 r. stawia <strong>problem decyzyjny</strong> (niem. <em>Entscheidungsproblem</em>): znaleźć <strong>algorytm</strong>, który dla danego zbioru aksjomatów i zdania logiki pierwszego rzędu automatycznie rozstrzyga, czy to zdanie z nich wynika.</li>
+<li>1936 — Alan Turing (praca <em>On Computable Numbers, with an Application to the Entscheidungsproblem</em>) pokazuje, że <strong>taki algorytm nie istnieje</strong>. Żeby to udowodnić, musiał najpierw ściśle zdefiniować, czym jest algorytm — i wymyślił w tym celu prostą maszynę.</li>
+</ul>
+<h3 id="budowa" tabindex="-1">Budowa</h3>
+<p><img loading="lazy" src="img/03-turing.png" alt="Maszyna Turinga: stan, głowica, nieskończona taśma"></p>
+<blockquote class="callout c-def"><p><strong>Definicja.</strong> <strong>Maszyna Turinga</strong> składa się z:</p>
+<ul>
+<li><strong>nieskończonej taśmy</strong> podzielonej na komórki; w każdej jest jeden symbol (np. <code>0</code>, <code>1</code> albo <code>b</code> — pusta komórka, ang. <em>blank</em>),</li>
+<li><strong>głowicy</strong>, która stoi nad jedną komórką: <strong>czyta</strong> jej symbol i może <strong>zapisać</strong> nowy,</li>
+<li><strong>stanu</strong> (S0, S1, …) — „pamięci” maszyny,</li>
+<li><strong>tablicy przejść</strong> — dla każdej pary (stan, odczytany symbol) podaje trójkę <strong>&lt;w, m, s&gt;</strong>: co <strong>zapisać</strong> (w), gdzie <strong>przesunąć</strong> głowicę (m: L — w lewo, R — w prawo) i jaki będzie <strong>nowy stan</strong> (s).</li>
+</ul>
+</blockquote>
+<p>Jeden krok maszyny: odczytaj symbol pod głowicą → znajdź w tablicy wiersz bieżącego stanu i kolumnę tego symbolu → zapisz w, przesuń głowicę o jedną komórkę zgodnie z m, przejdź do stanu s. Maszyna kończy pracę w stanie, z którego nie ma dalszych przejść (w przykładzie: Even albo Odd).</p>
+<h3 id="przyklad-z-wykladu-czy-liczba-binarna-jest-parzysta" tabindex="-1">Przykład z wykładu: czy liczba binarna jest parzysta?</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>stan \ symbol</th>
+<th><code>0</code></th>
+<th><code>1</code></th>
+<th><code>b</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S0</strong></td>
+<td>&lt;0, R, S0&gt;</td>
+<td>&lt;1, R, S0&gt;</td>
+<td>&lt;b, L, S1&gt;</td>
+</tr>
+<tr>
+<td><strong>S1</strong></td>
+<td>&lt;0, R, Even&gt;</td>
+<td>&lt;1, R, Odd&gt;</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Idea: w stanie S0 idziemy w prawo, niczego nie zmieniając (zapisujemy to, co odczytaliśmy), aż do pierwszego <code>b</code>. Wtedy cofamy się o jedną komórkę (na ostatnią cyfrę) i przechodzimy do S1. W S1 ostatnia cyfra decyduje: <code>0</code> → <strong>Even</strong> (parzysta), <code>1</code> → <strong>Odd</strong> (nieparzysta).</p>
+<p>Śledzenie dla taśmy <code>1 0 1 b b …</code> (głowica na pierwszej komórce, stan S0):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>krok</th>
+<th>stan</th>
+<th>komórka</th>
+<th>odczyt</th>
+<th>przejście</th>
+<th>nowa komórka</th>
+<th>nowy stan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S0</td>
+<td>1</td>
+<td><code>1</code></td>
+<td>&lt;1, R, S0&gt;</td>
+<td>2</td>
+<td>S0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>S0</td>
+<td>2</td>
+<td><code>0</code></td>
+<td>&lt;0, R, S0&gt;</td>
+<td>3</td>
+<td>S0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>S0</td>
+<td>3</td>
+<td><code>1</code></td>
+<td>&lt;1, R, S0&gt;</td>
+<td>4</td>
+<td>S0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>S0</td>
+<td>4</td>
+<td><code>b</code></td>
+<td>&lt;b, L, S1&gt;</td>
+<td>3</td>
+<td>S1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>S1</td>
+<td>3</td>
+<td><code>1</code></td>
+<td>&lt;1, R, Odd&gt;</td>
+<td>4</td>
+<td><strong>Odd</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Wynik: <strong>Odd</strong> — 101₂ = 5 jest nieparzyste. Taśma się nie zmieniła.</p>
+<h3 id="uniwersalna-maszyna-turinga" tabindex="-1">Uniwersalna maszyna Turinga</h3>
+<p>Tablicę przejść też można zapisać jako ciąg symboli i położyć <strong>na taśmie, przed danymi</strong> (oddzielone znacznikiem, na slajdzie Δ): <code>S0 0 0 R S0 1 1 R S0 … Δ 1 0 1 b</code>. <strong>Uniwersalna maszyna Turinga</strong> czyta taki „program” z taśmy i wykonuje go na danych. To ten sam pomysł co u von Neumanna: <strong>program przechowywany w pamięci razem z danymi</strong>.</p>
+<h2 id="3-11-przepisy-krok-po-kroku" tabindex="-1">3.11. Przepisy krok po kroku</h2>
+<h3 id="przepis-a-jaka-bedzie-wartosc-rejestru-sledzenie-tabelka" tabindex="-1">Przepis A — „Jaka będzie wartość rejestru?” (śledzenie tabelką)</h3>
+<ol>
+<li><strong>Przeczytaj treść</strong>: jakie są wartości początkowe? Od której etykiety startujemy (<code>_start:</code>)? O który rejestr pytają i w jakim zapisie (zwykle hex)?</li>
+<li><strong>Wykreśl komentarze</strong> (wszystko po <code>;</code>) — nie wykonują się.</li>
+<li><strong>Narysuj tabelkę</strong>: kolumna „instrukcja” + kolumna dla każdego używanego rejestru (+ „stos”, jeśli są <code>push</code>/<code>pop</code>).</li>
+<li><strong>Wykonuj po jednej instrukcji</strong> i wpisuj stan <em>po</em> niej. Liczby zapisuj dziesiętnie (łatwiej liczyć), ujemne — z minusem. Działa to dla <code>add</code>, <code>sub</code>, <code>inc</code>, <code>dec</code>, <code>neg</code> i dla AX po <code>mul</code>. <strong>Przed <code>div</code>, oraz gdy pytają o DX po <code>mul</code>, zamień liczbę ujemną −x na 65536 − x</strong> (3.5).</li>
+<li>Przy <code>mul</code> zapisz <strong>obie</strong> połówki: DX i AX. Przy <code>div</code> sprawdź, co jest w DX (dzielna = DX·65536 + AX).</li>
+<li>Przy <code>cmp</code> zapisz relację (np. „5 &gt; 3”), przy skoku — decyzję („skok do ok” / „bez skoku”). Przy pętli przejdź na tabelkę „jeden wiersz = jeden obrót”.</li>
+<li><strong>Na końcu</strong> weź wynik modulo 65536 (liczba ujemna −x → 65536 − x) i zamień na <strong>hex</strong> (<code>printReg</code> wypisuje 4 cyfry, np. <code>0018</code>; w odpowiedzi zera z przodu można pominąć: <code>18</code>).</li>
+</ol>
+<h3 id="przepis-b-jaka-byla-wartosc-poczatkowa-zadanie-odwrotne" tabindex="-1">Przepis B — „Jaka była wartość początkowa?” (zadanie odwrotne)</h3>
+<ol>
+<li>Oznacz nieznaną wartość literą <strong>x</strong>.</li>
+<li>Śledź program jak w przepisie A, ale w komórkach pisz <strong>wyrażenia</strong> z x (<code>x+1</code>, <code>−17x</code>, <code>x²</code>…). Pary <code>push r</code> … <code>pop r</code> przywracające ten sam rejestr możesz pominąć.</li>
+<li>Ułóż <strong>równanie</strong> z warunku końcowego (np. AX = 0).</li>
+<li>Rozwiąż je. Pamiętaj:
+<ul>
+<li>przy <code>div</code>: dzielna = dzielnik · iloraz + reszta (i reszta &lt; dzielnik),</li>
+<li>przy <code>mul</code>/<code>add</code>/<code>sub</code>: równość zachodzi <strong>modulo 65536</strong> — mogą być dodatkowe rozwiązania,</li>
+<li>przy pętlach: sprawdź <strong>kilka sąsiednich wartości</strong> — często pasuje cały przedział.</li>
+</ul>
+</li>
+<li>Wybierz rozwiązania spełniające ograniczenia z treści (np. „liczba naturalna &lt; 32000”).</li>
+<li><strong>Sprawdź</strong> każde rozwiązanie, podstawiając je do programu (przepis A).</li>
+<li>Podaj <strong>wszystkie</strong> pasujące wartości w żądanym zapisie (hex), oddzielone przecinkami.</li>
+</ol>
+<h3 id="przepis-c-ile-razy-wykona-sie-petla" tabindex="-1">Przepis C — „Ile razy wykona się pętla?”</h3>
+<ol>
+<li>Znajdź etykietę początku pętli i skok, który do niej wraca. Zobacz, co zmienia licznik (np. <code>dec cx</code>) i jaki jest warunek (<code>cmp</code> + skok).</li>
+<li>Zrób tabelkę: obrót | wartości rejestrów po ciele | wynik <code>cmp</code> | skok tak/nie.</li>
+<li>Licz obroty, aż skok <strong>nie</strong> nastąpi. Uwaga na kolejność: czy warunek jest sprawdzany <strong>przed</strong> ciałem (wtedy ciało może nie wykonać się ani razu), czy <strong>po</strong> ciele (wykona się co najmniej raz).</li>
+<li>Uwaga na skoki ze znakiem: licznik, który „przeskoczy” zero (np. 1 − 2 = −1 = <code>FFFF</code>), jest <strong>ujemny</strong> i <code>jg</code> już nie skoczy.</li>
+</ol>
+<h3 id="przepis-d-liczba-ujemna-hex" tabindex="-1">Przepis D — liczba ujemna ↔ hex</h3>
+<ul>
+<li><strong>−x → hex</strong>: zamień x na hex (4 cyfry), każdą cyfrę odejmij od F, dodaj 1. (−17: <code>0011</code> → <code>FFEE</code> → <code>FFEF</code>.)</li>
+<li><strong>hex → liczba</strong>: pierwsza cyfra 0–7 → liczba dodatnia, po prostu zamień. Pierwsza cyfra 8–F → ujemna: zrób to samo co wyżej (odejmij od F, dodaj 1) i dopisz minus. (<code>FFE2</code> → <code>001D</code> + 1 = <code>001E</code> = 30 → −30.)</li>
+</ul>
+<h2 id="3-12-zadania-z-dawnych-testow" tabindex="-1">3.12. Zadania z dawnych testów</h2>
+<p>Poniżej <strong>wszystkie</strong> zadania z asemblera z dawnych testów i egzaminów, poza tymi, w których chodzi głównie o <code>call</code>/<code>ret</code> i wartość SP (te są w rozdziale 04 — lista na końcu sekcji). Każda odpowiedź zgadza się z oficjalną i została sprawdzona symulatorem.</p>
+<h3 id="test-2025-12-19-zad-3-push-pop-mul-jaka-byla-wartosc-bx" tabindex="-1">Test 2025-12-19, zad. 3 — push, pop, mul: jaka była wartość BX?</h3>
+<blockquote class="callout c-note"><p><strong>Treść.</strong> Dana jest następująca sekwencja instrukcji:</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">push</span> <span class="hljs-built_in">dx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, -<span class="hljs-number">17</span>
+<span class="hljs-keyword">mul</span>  <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">mul</span>  <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">add</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">add</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-number">30</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">dx</span>
+</code></pre>
+<blockquote>
+<p>Przed jej wykonaniem w rejestrze BX była liczba naturalna mniejsza niż 32000, a po jej wykonaniu w rejestrze AX było zero. <strong>Jaka mogła być początkowa wartość rejestru BX?</strong> Wszystkie możliwe wartości podaj w systemie heksadecymalnym i oddziel je przecinkami. Załóż procesor 8086/80286; bierzemy pod uwagę wyłącznie 16-bitową zawartość rejestru AX; zawartość DX i flagi procesora pomijamy.</p>
+<p><strong>Odpowiedź oficjalna: F, 2.</strong></p>
+</blockquote>
+<p><strong>Rozwiązanie.</strong> Oznaczmy początkowe BX = <strong>x</strong>, a początkowe CX i DX — <code>c</code> i <code>d</code>. Stos zapisujemy <code>s=[…]</code> (szczyt po prawej). Wartości AX liczymy modulo 65536.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>CX</th>
+<th>stos</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push dx</code></td>
+<td>?</td>
+<td>c</td>
+<td>[d]</td>
+<td>zapamiętaj DX</td>
+</tr>
+<tr>
+<td><code>push cx</code></td>
+<td>?</td>
+<td>c</td>
+<td>[d, c]</td>
+<td>zapamiętaj CX</td>
+</tr>
+<tr>
+<td><code>mov ax, -17</code></td>
+<td>−17 (<code>FFEF</code>)</td>
+<td>c</td>
+<td>[d, c]</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mul bx</code></td>
+<td>−17x</td>
+<td>c</td>
+<td>[d, c]</td>
+<td>DX:AX = AX·BX; liczy się tylko AX (młodsze 16 bitów)</td>
+</tr>
+<tr>
+<td><code>push ax</code></td>
+<td>−17x</td>
+<td>c</td>
+<td>[d, c, −17x]</td>
+<td>odłóż −17x</td>
+</tr>
+<tr>
+<td><code>mov ax, bx</code></td>
+<td>x</td>
+<td>c</td>
+<td>[d, c, −17x]</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mul bx</code></td>
+<td>x²</td>
+<td>c</td>
+<td>[d, c, −17x]</td>
+<td>AX = x·x (mod 65536)</td>
+</tr>
+<tr>
+<td><code>pop cx</code></td>
+<td>x²</td>
+<td><strong>−17x</strong></td>
+<td>[d, c]</td>
+<td>zdejmij ostatnie: −17x trafia do <strong>CX</strong></td>
+</tr>
+<tr>
+<td><code>add ax, cx</code></td>
+<td>x² − 17x</td>
+<td>−17x</td>
+<td>[d, c]</td>
+<td></td>
+</tr>
+<tr>
+<td><code>add ax, 30</code></td>
+<td><strong>x² − 17x + 30</strong></td>
+<td>−17x</td>
+<td>[d, c]</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pop cx</code></td>
+<td>x² − 17x + 30</td>
+<td>c</td>
+<td>[d]</td>
+<td>CX przywrócone</td>
+</tr>
+<tr>
+<td><code>pop dx</code></td>
+<td>x² − 17x + 30</td>
+<td>c</td>
+<td>[]</td>
+<td>DX przywrócone</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pierwsze dwa <code>push</code> i ostatnie dwa <code>pop</code> tylko chronią CX i DX — na AX nie wpływają. Środkowa para <code>push ax</code> … <code>pop cx</code> przenosi −17x z AX do CX.</p>
+<p><strong>Równanie.</strong> AX = 0, czyli</p>
+<p><div class="mathblock"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">17</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:1em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.3333em;"></span><span class="mord">65536</span><span class="mclose">)</span></span></span></span></span></div></p>
+<p>(Zapis „≡ … (mod 65536)” znaczy: lewa strona dzieli się przez 65536 — bo rejestr „gubi” wielokrotności 65536.)</p>
+<p>Najpierw zwykłe równanie kwadratowe: Δ = 17² − 4·30 = 289 − 120 = 169, √Δ = 13, więc x = (17 − 13)/2 = <strong>2</strong> lub x = (17 + 13)/2 = <strong>15</strong>. Zatem x² − 17x + 30 = (x − 2)(x − 15).</p>
+<p><strong>Czy są inne rozwiązania modulo 65536?</strong> Potrzebujemy, by iloczyn (x − 2)(x − 15) dzielił się przez 65536 = 2¹⁶. Liczby x − 2 i x − 15 różnią się o 13 (liczbę nieparzystą), więc <strong>jedna z nich jest nieparzysta</strong> — nie ma w niej ani jednego czynnika 2. Wszystkie 16 dwójek musi więc siedzieć w drugiej liczbie: x − 2 = 65536·k albo x − 15 = 65536·k. Dla 0 ≤ x &lt; 32000 zostają tylko x = 2 i x = 15.</p>
+<p><strong>Sprawdzenie na liczbach (x = 15):</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>CX</th>
+<th>DX</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, -17</code></td>
+<td><code>FFEF</code></td>
+<td>c</td>
+<td>d</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mul bx</code></td>
+<td><code>FF01</code></td>
+<td>c</td>
+<td><code>000E</code></td>
+<td>65519·15 = 982785 = 0x000EFF01; AX = <code>FF01</code> = −255 ✓</td>
+</tr>
+<tr>
+<td><code>push ax</code></td>
+<td><code>FF01</code></td>
+<td>c</td>
+<td><code>000E</code></td>
+<td>s=[d, c, <code>FF01</code>]</td>
+</tr>
+<tr>
+<td><code>mov ax, bx</code></td>
+<td><code>000F</code></td>
+<td>c</td>
+<td><code>000E</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mul bx</code></td>
+<td><code>00E1</code></td>
+<td>c</td>
+<td><code>0000</code></td>
+<td>15·15 = 225 = 0xE1</td>
+</tr>
+<tr>
+<td><code>pop cx</code></td>
+<td><code>00E1</code></td>
+<td><code>FF01</code></td>
+<td><code>0000</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>add ax, cx</code></td>
+<td><code>FFE2</code></td>
+<td><code>FF01</code></td>
+<td><code>0000</code></td>
+<td>225 − 255 = −30 = <code>FFE2</code></td>
+</tr>
+<tr>
+<td><code>add ax, 30</code></td>
+<td><strong><code>0000</code></strong></td>
+<td><code>FF01</code></td>
+<td><code>0000</code></td>
+<td>−30 + 30 = 0 ✓</td>
+</tr>
+<tr>
+<td><code>pop cx</code>, <code>pop dx</code></td>
+<td><code>0000</code></td>
+<td>c</td>
+<td>d</td>
+<td>rejestry przywrócone</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dla x = 2: −34 + 4 + 30 = 0 ✓.</p>
+<p><strong>Odpowiedź: BX = <code>F</code>, <code>2</code></strong> (dziesiętnie 15 i 2). Zgodna z oficjalną. Symulator potwierdza: spośród wszystkich BX od 0 do 31999 AX = 0 wychodzi tylko dla 2 i 15.</p>
+<h3 id="test-2022-12-15-zad-2-nwd-z-pulapkami-call-i-komentarze" tabindex="-1">Test 2022-12-15, zad. 2 — NWD z pułapkami (call i komentarze)</h3>
+<blockquote class="callout c-note"><p><strong>Treść.</strong> Początkowo AX = 21, BX = 28 (dziesiętnie). Jaki będzie wynik działania poniższej sekwencji instrukcji asemblera?</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code><span class="hljs-symbol">whi:</span> <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+     <span class="hljs-keyword">je</span>  fin
+     <span class="hljs-keyword">jle</span> els
+     <span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span> <span class="hljs-comment">; mov ax, 5</span>
+     <span class="hljs-keyword">call</span> od
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">2</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">2</span>
+     <span class="hljs-keyword">jmp</span> whi
+<span class="hljs-symbol">els:</span> <span class="hljs-keyword">sub</span> <span class="hljs-built_in">bx</span>, <span class="hljs-built_in">ax</span> <span class="hljs-comment">; mov bx, 5</span>
+<span class="hljs-symbol"> od:</span> <span class="hljs-keyword">call</span> whi
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">3</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">3</span>
+     <span class="hljs-keyword">jmp</span> whi
+<span class="hljs-symbol">fin:</span> printReg <span class="hljs-built_in">ax</span>
+     printReg <span class="hljs-built_in">bx</span>
+     return0
+</code></pre>
+<blockquote class="callout c-note"><p><strong>Odpowiedź oficjalna:</strong> <code>ax = 0007</code>, <code>bx = 0007</code>.</p>
+</blockquote>
+<p><strong>Dwie pułapki:</strong></p>
+<ol>
+<li><code>; mov ax, 5</code> i <code>; mov bx, 5</code> to <strong>komentarze</strong> — nie wykonują się.</li>
+<li><code>call etykieta</code> skacze do etykiety (i odkłada na stos adres powrotu, żeby instrukcja <code>ret</code> mogła później wrócić — szczegóły w rozdziale 04). W tym programie <strong>nie ma żadnego <code>ret</code></strong>, więc nigdy nie wracamy: każde <code>call</code> działa tu po prostu jak <code>jmp</code>. Instrukcje <code>mov ax, 2</code>, <code>mov bx, 2</code>, <code>mov ax, 3</code>, <code>mov bx, 3</code> <strong>nigdy się nie wykonają</strong>.</li>
+</ol>
+<p>Przy okazji: każde <code>call</code> zmniejsza SP o 4 (odkłada 4-bajtowy adres powrotu), a skoro nie ma <code>ret</code>, nikt go nie zdejmuje. Tu <code>call</code> wykona się 5 razy, więc SP zmaleje o 20 = 0x14, np. z <code>1000</code> do <code>0FEC</code>. Treść pyta jednak tylko o AX i BX.</p>
+<p>Bez pułapek to algorytm NWD z wykładu (3.7). Śledzimy:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>krok</th>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+<th>co się dzieje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>whi: cmp ax, bx</code></td>
+<td>21</td>
+<td>28</td>
+<td>21 &lt; 28</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>je fin</code></td>
+<td>21</td>
+<td>28</td>
+<td>nie równe — dalej</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>jle els</code></td>
+<td>21</td>
+<td>28</td>
+<td>21 &lt;= 28 — skok do <code>els</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>els: sub bx, ax</code></td>
+<td>21</td>
+<td><strong>7</strong></td>
+<td>28 − 21</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>od: call whi</code></td>
+<td>21</td>
+<td>7</td>
+<td>skok do <code>whi</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>cmp</code>, <code>je</code>, <code>jle</code></td>
+<td>21</td>
+<td>7</td>
+<td>21 &gt; 7 — żaden skok</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>sub ax, bx</code></td>
+<td><strong>14</strong></td>
+<td>7</td>
+<td>21 − 7</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>call od</code>, potem <code>od: call whi</code></td>
+<td>14</td>
+<td>7</td>
+<td>dwa skoki, lądujemy w <code>whi</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>cmp</code>, <code>je</code>, <code>jle</code></td>
+<td>14</td>
+<td>7</td>
+<td>14 &gt; 7 — żaden skok</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>sub ax, bx</code></td>
+<td><strong>7</strong></td>
+<td>7</td>
+<td>14 − 7</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>call od</code>, potem <code>od: call whi</code></td>
+<td>7</td>
+<td>7</td>
+<td>lądujemy w <code>whi</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>cmp ax, bx</code>, <code>je fin</code></td>
+<td>7</td>
+<td>7</td>
+<td>równe — skok do <code>fin</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>printReg ax</code>, <code>printReg bx</code></td>
+<td>7</td>
+<td>7</td>
+<td>wypisanie</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Wynik:</strong></p>
+<pre class="hljs lang-plaintext"><code>ax = 0007
+bx = 0007
+</code></pre>
+<p>(7 = NWD(21, 28).) Zgodne z oficjalną odpowiedzią; sprawdzone symulatorem.</p>
+<h3 id="egzamin-poprawkowy-2024-02-19-zad-3a-i-3b-div-i-reszta-z-dzielenia" tabindex="-1">Egzamin poprawkowy 2024-02-19, zad. 3a i 3b — div i reszta z dzielenia</h3>
+<blockquote class="callout c-note"><p><strong>Treść 3a.</strong> Uzupełnij poniższą sekwencję instrukcji tak, by była równoważna instrukcji <code>ax %= 2</code> języka C (załóż, że wartością AX są tylko liczby naturalne):</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code>   <span class="hljs-keyword">push</span> <span class="hljs-built_in">cx</span>
+   <span class="hljs-keyword">push</span> <span class="hljs-built_in">dx</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">cx</span>, <span class="hljs-number">2</span>
+   <span class="hljs-keyword">sub</span>  _________
+   <span class="hljs-keyword">div</span>  <span class="hljs-built_in">cx</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">dx</span>
+   <span class="hljs-keyword">pop</span>  <span class="hljs-built_in">dx</span>
+   <span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+</code></pre>
+<blockquote class="callout c-note"><p><strong>Treść 3b.</strong> Powyższe instrukcje można zastąpić jedną, która robi dokładnie to samo. Napisz ją.</p>
+<p><strong>Odpowiedzi oficjalne:</strong> 3a: <code>sub dx, dx</code>; 3b: <code>and ax, 1</code>.</p>
+</blockquote>
+<p><strong>Rozwiązanie 3a.</strong> Rozpisz, po co jest każda linia:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>po co?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push cx</code>, <code>push dx</code></td>
+<td>zapamiętaj CX i DX — sekwencja ma zmienić tylko AX (jak <code>ax %= 2</code>)</td>
+</tr>
+<tr>
+<td><code>mov cx, 2</code></td>
+<td>dzielnik = 2</td>
+</tr>
+<tr>
+<td><code>sub ___</code></td>
+<td><strong>?</strong></td>
+</tr>
+<tr>
+<td><code>div cx</code></td>
+<td>AX = (DX:AX) / 2, <strong>DX = (DX:AX) % 2</strong></td>
+</tr>
+<tr>
+<td><code>mov ax, dx</code></td>
+<td>AX = reszta</td>
+</tr>
+<tr>
+<td><code>pop dx</code>, <code>pop cx</code></td>
+<td>przywróć DX i CX (odwrotna kolejność)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>div</code> dzieli <strong>32-bitową</strong> liczbę DX:AX. My chcemy podzielić samo AX — więc DX musi być <strong>zerem</strong>. Zerowanie przez odejmowanie: <code>sub dx, dx</code> (DX = DX − DX = 0). Inne sposoby to <code>mov dx, 0</code> i <code>xor dx, dx</code>, ale w luce jest już <code>sub</code>.</p>
+<p><strong>Odpowiedź 3a: <code>sub dx, dx</code>.</strong> Śledzenie dla AX = 7, CX = <code>1111</code>, DX = <code>ABCD</code> (dowolne „śmieci”):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>CX</th>
+<th>DX</th>
+<th>stos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push cx</code></td>
+<td>7</td>
+<td><code>1111</code></td>
+<td><code>ABCD</code></td>
+<td>[<code>1111</code>]</td>
+</tr>
+<tr>
+<td><code>push dx</code></td>
+<td>7</td>
+<td><code>1111</code></td>
+<td><code>ABCD</code></td>
+<td>[<code>1111</code>, <code>ABCD</code>]</td>
+</tr>
+<tr>
+<td><code>mov cx, 2</code></td>
+<td>7</td>
+<td>2</td>
+<td><code>ABCD</code></td>
+<td>[<code>1111</code>, <code>ABCD</code>]</td>
+</tr>
+<tr>
+<td><code>sub dx, dx</code></td>
+<td>7</td>
+<td>2</td>
+<td><strong>0</strong></td>
+<td>[<code>1111</code>, <code>ABCD</code>]</td>
+</tr>
+<tr>
+<td><code>div cx</code></td>
+<td><strong>3</strong></td>
+<td>2</td>
+<td><strong>1</strong></td>
+<td>[<code>1111</code>, <code>ABCD</code>]</td>
+</tr>
+<tr>
+<td><code>mov ax, dx</code></td>
+<td><strong>1</strong></td>
+<td>2</td>
+<td>1</td>
+<td>[<code>1111</code>, <code>ABCD</code>]</td>
+</tr>
+<tr>
+<td><code>pop dx</code></td>
+<td>1</td>
+<td>2</td>
+<td><code>ABCD</code></td>
+<td>[<code>1111</code>]</td>
+</tr>
+<tr>
+<td><code>pop cx</code></td>
+<td>1</td>
+<td><code>1111</code></td>
+<td><code>ABCD</code></td>
+<td>[]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Przy <code>div cx</code>: 7 : 2 = 3 reszta 1, więc AX = 3, DX = 1. Na końcu AX = 1 = 7 % 2 ✓, CX i DX wróciły do starych wartości ✓. (Bez zerowania DX dzielna byłaby 0xABCD0007, iloraz nie zmieściłby się w AX i program przerwałby się błędem dzielenia.)</p>
+<p><strong>Rozwiązanie 3b.</strong> Reszta z dzielenia przez 2 to <strong>ostatni (najmłodszy) bit</strong> liczby: liczby parzyste kończą się bitem 0, nieparzyste — bitem 1. Wystarczy wyzerować wszystkie bity AX oprócz ostatniego. Robi to instrukcja <strong><code>and</code></strong> (iloczyn logiczny bit po bicie, jak bramka AND z rozdziału 02): <code>and d, s</code> daje w każdym bicie 1 tylko tam, gdzie <strong>oba</strong> argumenty mają 1.</p>
+<pre class="hljs lang-plaintext"><code>AX       = 0000 0000 0000 0111   (7)
+maska    = 0000 0000 0000 0001   (1)
+AX and 1 = 0000 0000 0000 0001   (1 = 7 % 2)
+</code></pre>
+<p><strong>Odpowiedź 3b: <code>and ax, 1</code>.</strong> Sprawdzone symulatorem dla wszystkich AX od 0 do 65535 (daje to samo, co sekwencja z 3a). Uogólnienie: <code>ax %= 8</code> to to samo co <code>and ax, 7</code>, a <code>ax %= 16</code> — to samo co <code>and ax, 15</code> (dzielnik musi być potęgą dwójki).</p>
+<h3 id="egzamin-poprawkowy-2024-02-19-zad-5-zmiana-znaku-liczby-ieee-754-xor" tabindex="-1">Egzamin poprawkowy 2024-02-19, zad. 5 — zmiana znaku liczby IEEE 754 (xor)</h3>
+<blockquote class="callout c-note"><p><strong>Treść.</strong> Para rejestrów DX:AX zawiera liczbę rzeczywistą reprezentowaną zgodnie ze standardem IEEE 754 (wykładnik jest w rejestrze DX). Poniższa sekwencja ma zmienić znak liczby na przeciwny (np. −4.0 → 4.0):</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code>   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">bx</span>, <span class="hljs-built_in">dx</span>
+   <span class="hljs-keyword">and</span>  <span class="hljs-built_in">dx</span>, <span class="hljs-number">0x7FFF</span>
+   ???  <span class="hljs-built_in">bx</span>, ******
+   <span class="hljs-keyword">or</span>   <span class="hljs-built_in">dx</span>, <span class="hljs-built_in">bx</span>
+</code></pre>
+<blockquote>
+<p>Jaką nazwę instrukcji wstawić w miejsce <code>???</code> i jaki operand w miejsce <code>******</code>?</p>
+<p><strong>Odpowiedź oficjalna:</strong> <code>xor</code> i <code>0x8000</code> (czyli <code>xor bx, 0x8000</code>).</p>
+</blockquote>
+<p><strong>Co trzeba wiedzieć.</strong> Liczba typu <code>float</code> zajmuje 32 bity (szczegóły w rozdziale 08). <strong>Najstarszy bit to znak</strong>: 0 — plus, 1 — minus. W parze DX:AX najstarszy bit całej liczby to najstarszy bit DX. Zmiana znaku = <strong>odwrócenie tego jednego bitu</strong>, reszta bez zmian.</p>
+<p>Instrukcje bitowe działają na każdej parze bitów osobno:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+<th><code>a and b</code></th>
+<th><code>a or b</code></th>
+<th><code>a xor b</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>and</code> z maską zeruje bity tam, gdzie maska ma 0: <code>and dx, 0x7FFF</code> zeruje najstarszy bit (7FFF = 0111 1111 1111 1111), resztę zostawia.</li>
+<li><code>or</code> ustawia na 1 bity, które są równe 1 w drugim argumencie.</li>
+<li><code>xor</code> z maską <strong>odwraca</strong> bity tam, gdzie maska ma 1, a pozostałe zostawia (bo x xor 1 = not x, x xor 0 = x). Maska <code>0x8000</code> = 1000 0000 0000 0000 odwraca tylko najstarszy bit.</li>
+</ul>
+<p><strong>Rozwiązanie.</strong> Po <code>and</code> DX ma wyzerowany bit znaku. Żeby <code>or dx, bx</code> wpisało tam <strong>odwrócony</strong> znak, BX musi mieć w najstarszym bicie odwrócony znak, a w pozostałych bitach nic, co zepsułoby DX. <code>xor bx, 0x8000</code> odwraca najstarszy bit BX; pozostałe bity BX są kopią bitów DX, więc <code>or</code> ich nie zmienia (1 or 1 = 1, 0 or 0 = 0).</p>
+<p>Śledzenie dla −4.0 (w IEEE 754: <code>C080 0000</code>, czyli DX = <code>C080</code>, AX = <code>0000</code>):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>DX</th>
+<th>BX</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(start)</td>
+<td><code>C080</code></td>
+<td>?</td>
+<td>1100 0000 1000 0000 — bit znaku = 1 (minus)</td>
+</tr>
+<tr>
+<td><code>mov bx, dx</code></td>
+<td><code>C080</code></td>
+<td><code>C080</code></td>
+<td>kopia</td>
+</tr>
+<tr>
+<td><code>and dx, 0x7FFF</code></td>
+<td><code>4080</code></td>
+<td><code>C080</code></td>
+<td>bit znaku w DX wyzerowany</td>
+</tr>
+<tr>
+<td><code>xor bx, 0x8000</code></td>
+<td><code>4080</code></td>
+<td><code>4080</code></td>
+<td>bit znaku w BX odwrócony: 1 → 0</td>
+</tr>
+<tr>
+<td><code>or dx, bx</code></td>
+<td><strong><code>4080</code></strong></td>
+<td><code>4080</code></td>
+<td>DX:AX = <code>4080 0000</code> = <strong>4.0</strong> ✓</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dla +4.0 (DX = <code>4080</code>) wyjdzie DX = <code>C080</code>, czyli −4.0 ✓. <strong>Odpowiedź: <code>xor bx, 0x8000</code>.</strong> Sprawdzone symulatorem dla wszystkich 65536 wartości DX oraz na prawdziwych liczbach <code>float</code> (Python, moduł <code>struct</code>).</p>
+<h3 id="egzamin-2024-02-07-zad-5-jaka-wartosc-cx-czesc-asemblerowa" tabindex="-1">Egzamin 2024-02-07, zad. 5 — jaka wartość CX? (część asemblerowa)</h3>
+<blockquote class="callout c-note"><p><strong>Treść (w skrócie).</strong> Sekwencję instrukcji z zad. 2 tego egzaminu przetworzono programem w AWK. AWK w tym roku nie obowiązuje, więc podaję gotowy efekt: usunięto wiersze z <code>call</code>, a w wierszach z co najmniej trzema polami, których ostatnie pole zawiera jakiś znak niebędący cyfrą (warunek <code>$NF ~ /[^0-9]/</code>), ostatnie pole zamieniono na <code>cx</code>. Wykonanie zaczyna się od <code>_start:</code>, więc liczy się tylko ta część:</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code><span class="hljs-symbol">_start:</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">dx</span>, <span class="hljs-number">2</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+   <span class="hljs-keyword">mul</span>  <span class="hljs-built_in">dx</span>
+   <span class="hljs-keyword">add</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+   printReg <span class="hljs-built_in">ax</span>
+   return0
+</code></pre>
+<blockquote>
+<p>Jaka powinna być początkowa wartość rejestru CX, aby końcowa wartość AX była równa <code>000C</code>, czyli 12 dziesiętnie?</p>
+<p><strong>Odpowiedź oficjalna:</strong> CX = <code>0004</code>.</p>
+</blockquote>
+<p><strong>Rozwiązanie (wykonanie symboliczne, początkowe CX = p):</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>CX</th>
+<th>DX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov dx, 2</code></td>
+<td>?</td>
+<td>p</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>mov ax, cx</code></td>
+<td>p</td>
+<td>p</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>mul dx</code></td>
+<td>2p</td>
+<td>p</td>
+<td>0 (dla małych p)</td>
+</tr>
+<tr>
+<td><code>add ax, cx</code></td>
+<td><strong>3p</strong></td>
+<td>p</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>3p = 12, więc p = 4. Innych rozwiązań nie ma (symulator sprawdził wszystkie CX od 0 do <code>FFFF</code> — tylko 4). <strong>Odpowiedź: CX = <code>0004</code>.</strong></p>
+<p>Zadanie 2 z tego egzaminu (<code>call</code>, <code>ret</code>, <code>pop</code> i SP; odpowiedź <code>AX = 000E</code>) — w rozdziale 04.</p>
+<h3 id="test-2024-12-19-zad-3-filtr-wierszy-proste-sledzenie" tabindex="-1">Test 2024-12-19, zad. 3 — filtr wierszy + proste śledzenie</h3>
+<blockquote class="callout c-note"><p><strong>Treść.</strong> Oto kod z zad. 2 tego testu (samo zad. 2 dotyczy <code>call</code> i SP — jest w rozdziale 04, odpowiedź <code>AX = 0018</code>):</p>
+</blockquote>
+<pre class="hljs lang-x86asm"><code>   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">dx</span>, <span class="hljs-number">8</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">bx</span>, <span class="hljs-number">4</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">SP</span>
+   <span class="hljs-keyword">push</span> <span class="hljs-built_in">ax</span>
+   <span class="hljs-keyword">call</span> e
+<span class="hljs-symbol">e:</span> <span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">SP</span>
+   <span class="hljs-keyword">mul</span> <span class="hljs-built_in">bx</span>
+   <span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">dx</span>
+</code></pre>
+<blockquote>
+<p>Program w Pythonie wypisuje tylko te wiersze, dla których <code>re.search(&quot;[a-z]+[,]&quot;, line)</code> coś znajduje. Na jego wejście podano powyższy kod i otrzymano nowy ciąg instrukcji. Jaka będzie heksadecymalna wartość AX po wykonaniu <strong>nowego</strong> ciągu?</p>
+<p><strong>Odpowiedź oficjalna:</strong> AX = <code>0008</code>.</p>
+</blockquote>
+<p><strong>Rozwiązanie.</strong> Wzorzec <code>[a-z]+[,]</code> oznacza: co najmniej jedna mała litera, <strong>a zaraz po niej przecinek</strong> (wyrażenia regularne — rozdział 09). Przecinek po nazwie rejestru mają tylko instrukcje z dwoma argumentami, np. <code>dx,</code>. Zostają:</p>
+<pre class="hljs lang-x86asm"><code>   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">dx</span>, <span class="hljs-number">8</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">bx</span>, <span class="hljs-number">4</span>
+   <span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">SP</span>
+<span class="hljs-symbol">e:</span> <span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">SP</span>
+   <span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">dx</span>
+</code></pre>
+<p>(Odpadły <code>push ax</code>, <code>call e</code>, <code>mul bx</code> — nie mają przecinka.)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>DX</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov dx, 8</code></td>
+<td>?</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mov bx, 4</code></td>
+<td>?</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mov ax, SP</code></td>
+<td>SP</td>
+<td>8</td>
+<td>AX = bieżąca wartość SP (nieważne jaka)</td>
+</tr>
+<tr>
+<td><code>e: sub ax, SP</code></td>
+<td><strong>0</strong></td>
+<td>8</td>
+<td>nie ma już <code>push</code>/<code>call</code>, więc SP się nie zmieniło: SP − SP = 0</td>
+</tr>
+<tr>
+<td><code>add ax, dx</code></td>
+<td><strong>8</strong></td>
+<td>8</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Odpowiedź: AX = <code>0008</code>.</strong> Zgodne z oficjalną; sprawdzone (filtr w Pythonie + symulator).</p>
+<h3 id="zadania-z-call-ret-i-sp-w-rozdziale-04" tabindex="-1">Zadania z call/ret i SP — w rozdziale 04</h3>
+<p>Te zadania z asemblera dotyczą głównie stosu, <code>call</code>/<code>ret</code> i wartości SP, więc są rozwiązane w rozdziale 04:</p>
+<ul>
+<li>Test 2023-12-21 (grupy A i B), zad. 2 — wartość SI po rekurencyjnych <code>call f</code> (A: <code>SI = 0018</code>, B: <code>SI = 0010</code>),</li>
+<li>Egzamin 2024-02-07, zad. 2 — <code>call</code>, <code>ret</code>, <code>pop</code> i SP (<code>AX = 000E</code>),</li>
+<li>Test 2024-12-19, zad. 2 — <code>push</code>, <code>call</code>, <code>sub ax, SP</code> (<code>AX = 0018</code>).</li>
+</ul>
+<h2 id="3-13-typowe-bledy-i-pulapki" tabindex="-1">3.13. Typowe błędy i pułapki</h2>
+<ol>
+<li><strong>Kolejność argumentów</strong>: <code>mov bx, ax</code> to <code>bx = ax</code> (cel jest pierwszy), nie odwrotnie.</li>
+<li><strong>Komentarze</strong>: wszystko po <code>;</code> nie istnieje. W teście z 2022 r. za średnikiem stało <code>mov ax, 5</code> — kusiło, żeby to wykonać.</li>
+<li><strong>Wynik szesnastkowo, nie dziesiętnie</strong>: <code>printReg</code> wypisuje zawsze 4 cyfry (<code>0018</code>), a w odpowiedzi zera z przodu można pominąć (oficjalnie „F, 2”). Błędem jest podanie wartości dziesiętnej: 24 zamiast <code>18</code> (<code>0018</code>). Sprawdź, czy treść nie prosi o zapis dziesiętny.</li>
+<li><strong><code>mul</code> nadpisuje DX</strong> — nawet mnożenie małych liczb ustawia DX (na 0). Jeśli trzymałeś coś w DX, przepadło.</li>
+<li><strong><code>div</code> dzieli całą parę DX:AX, a nie samo AX</strong> — zawsze sprawdź, co jest w DX. Zwykle program zeruje DX przed <code>div</code> (<code>mov dx, 0</code> lub <code>sub dx, dx</code>); jeśli tego nie robi, dzielna to DX·65536 + AX (np. cały iloczyn po <code>mul</code>), a za duży iloraz kończy program błędem.</li>
+<li><strong><code>mul</code>/<code>div</code> mają jeden argument</strong> i zawsze używają AX (i DX). <code>mul bx</code> to AX·BX, a nie BX·BX.</li>
+<li><strong>Przepełnienie</strong>: wyniki liczymy modulo 65536. <code>FFFF</code> + 1 = <code>0000</code>, 0 − 1 = <code>FFFF</code>.</li>
+<li><strong>Liczby ujemne</strong>: <code>mov ax, -17</code> wpisuje <code>FFEF</code>. Dla <code>jg</code>/<code>jl</code> to −17, ale dla <code>mul</code>/<code>div</code> to 65519 — dlatego przed <code>div</code> (i dla DX po <code>mul</code>) zamieniaj −x na 65536 − x.</li>
+<li><strong>Skoki ze znakiem</strong>: <code>jg</code>, <code>jl</code>, <code>jng</code>, <code>jnl</code> traktują <code>8000</code>–<code>FFFF</code> jako ujemne. Licznik, który zszedł poniżej zera (<code>FFFF</code> = −1), nie jest „&gt; 0”.</li>
+<li><strong><code>pop</code> w odwrotnej kolejności</strong>: <code>push dx</code>, <code>push cx</code> → <code>pop cx</code>, <code>pop dx</code>. <code>pop</code> zdejmuje to, co położono <strong>ostatnie</strong> — nawet jeśli wpisuje to do innego rejestru (<code>push ax</code> … <code>pop cx</code> = kopiowanie).</li>
+<li><strong><code>cmp</code> niczego nie zmienia</strong> w rejestrach — ustawia tylko flagi.</li>
+<li><strong>Skok z warunkiem odwrotnym</strong>: <code>if (a &gt; b)</code> tłumaczy się na <code>cmp a, b</code> + <code>jng</code> (omijamy ciało, gdy warunek NIE zachodzi).</li>
+<li><strong><code>call</code> bez <code>ret</code></strong> działa jak zwykły skok — instrukcje „po <code>call</code>” się nie wykonają (a SP i tak maleje o 4 przy każdym <code>call</code>).</li>
+<li><strong>EAX a AX</strong>: <code>mov eax, 3</code> zmienia też AX (AX to połowa EAX).</li>
+<li><strong>Zadanie odwrotne — wszystkie rozwiązania</strong>: modulo 65536 rozwiązań bywa więcej; sprawdź ograniczenie z treści i podaj wszystkie (oddzielone przecinkami, w hex).</li>
+<li><strong>Pętla „do-while”</strong>: jeśli <code>cmp</code> stoi na końcu pętli, ciało wykona się co najmniej raz.</li>
+</ol>
+<h2 id="3-14-sciaga" tabindex="-1">3.14. Ściąga</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>znaczenie (C)</th>
+<th>uwagi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov d, s</code></td>
+<td><code>d = s;</code></td>
+<td>cel pierwszy</td>
+</tr>
+<tr>
+<td><code>add d, s</code></td>
+<td><code>d = d + s;</code></td>
+<td>modulo 65536</td>
+</tr>
+<tr>
+<td><code>sub d, s</code></td>
+<td><code>d = d - s;</code></td>
+<td>0 − 1 = <code>FFFF</code></td>
+</tr>
+<tr>
+<td><code>inc d</code> / <code>dec d</code></td>
+<td><code>d++;</code> / <code>d--;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>neg c</code></td>
+<td><code>c = -c;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mul z</code></td>
+<td><code>(dx:ax) = ax * z;</code></td>
+<td>DX = starsza połowa, AX = młodsza; bez znaku</td>
+</tr>
+<tr>
+<td><code>div z</code></td>
+<td><code>ax = (dx:ax) / z; dx = (dx:ax) % z;</code></td>
+<td>dzieli <strong>całą</strong> parę DX:AX — sprawdź DX; bez znaku</td>
+</tr>
+<tr>
+<td><code>cmp a, b</code></td>
+<td>oblicz a − b; SF = (a &lt; b), ZF = (a = b)</td>
+<td>rejestry bez zmian</td>
+</tr>
+<tr>
+<td><code>je e</code> / <code>jne e</code></td>
+<td>skok, gdy a == b / a != b</td>
+<td>ZF / not ZF</td>
+</tr>
+<tr>
+<td><code>jg e</code> / <code>jl e</code></td>
+<td>skok, gdy a &gt; b / a &lt; b</td>
+<td>ze znakiem (U2)</td>
+</tr>
+<tr>
+<td><code>jng e</code> (= <code>jle</code>) / <code>jnl e</code> (= <code>jge</code>)</td>
+<td>skok, gdy a &lt;= b / a &gt;= b</td>
+<td>ze znakiem (U2)</td>
+</tr>
+<tr>
+<td><code>jmp e</code></td>
+<td>skok zawsze</td>
+<td>= <code>mov IC, e</code></td>
+</tr>
+<tr>
+<td><code>push r</code> / <code>pop r</code></td>
+<td>połóż na stos / zdejmij ze szczytu stosu</td>
+<td>LIFO; SP − 2 / SP + 2 (rozdz. 04)</td>
+</tr>
+<tr>
+<td><code>call e</code> / <code>ret</code></td>
+<td>skok do <code>e</code> z odłożeniem adresu powrotu / powrót</td>
+<td>SP − 4 / SP + 4 (rozdz. 04); <code>call</code> bez <code>ret</code> = zwykły skok</td>
+</tr>
+<tr>
+<td><code>and d, s</code> / <code>or d, s</code> / <code>xor d, s</code></td>
+<td>bitowe AND / OR / XOR</td>
+<td><code>and ax, 1</code> = ax % 2; <code>xor</code> z maską odwraca bity</td>
+</tr>
+<tr>
+<td><code>printReg r</code></td>
+<td>wypisz <code>r = XXXX</code> (hex)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Liczby:</strong> 16 bitów = 4 cyfry hex = 0…65535. Ujemne (U2): −x = 65536 − x = <code>FFFF</code> − x + 1; <code>8000</code>–<code>FFFF</code> → ujemne. −1 = <code>FFFF</code>, −17 = <code>FFEF</code>, −30 = <code>FFE2</code>.</li>
+<li><strong>Potęgi 16:</strong> 16, 256, 4096, 65536. <strong>Para DX:AX</strong> = DX·65536 + AX.</li>
+<li><strong>Liczenie z minusem:</strong> dobre dla <code>add</code>, <code>sub</code>, <code>inc</code>, <code>dec</code>, <code>neg</code> i AX po <code>mul</code>. Przed <code>div</code> i dla DX po <code>mul</code>: −x → 65536 − x.</li>
+<li><strong>Skoki a znak:</strong> <code>jg</code>, <code>jl</code>, <code>jng</code>, <code>jnl</code> — ze znakiem; <code>je</code>, <code>jne</code>, <code>jmp</code> — znak bez znaczenia; dla liczb bez znaku są <code>ja</code>/<code>jb</code> (nie było ich na wykładzie).</li>
+<li><strong>Odpowiedź:</strong> w hex, nie dziesiętnie; zera z przodu można pominąć (<code>F</code> = <code>000F</code>).</li>
+<li><strong>if → skok odwrotny:</strong> <code>if (c &gt; z)</code> → <code>cmp c, z</code> + <code>jng</code>; <code>if (c == z)</code> → <code>jne</code>; <code>if (c &lt; z)</code> → <code>jnl</code>; <code>if (c &gt;= z)</code> → <code>jl</code>; <code>if (c &lt;= z)</code> → <code>jg</code>; <code>if (c != z)</code> → <code>je</code>.</li>
+<li><strong>Cykl rozkazowy:</strong> pobranie → następna instrukcja (licznik rozkazów wskazuje kolejną) → dekodowanie → wykonanie. Program = kody operacji w pamięci (von Neumann).</li>
+<li><strong>Maszyna Turinga:</strong> taśma + głowica + stan + tablica przejść &lt;co zapisać, gdzie (L/R), nowy stan&gt;.</li>
+</ul>
+<h2 id="3-15-trening" tabindex="-1">3.15. Trening</h2>
+<p>Wszystkie odpowiedzi sprawdzono symulatorem 8086 (zadania „jaka była wartość” — przeszukaniem wszystkich wartości z dozwolonego zakresu). Najpierw rozwiąż sam na kartce, potem otwórz rozwiązanie. Jeśli nie podano inaczej, rejestry, o których nic nie mówimy, mają na początku wartość 0, a wynik podajemy szesnastkowo (<code>printReg</code> wypisuje 4 cyfry; w odpowiedzi zera z przodu można pominąć).</p>
+<h3 id="rozgrzewka" tabindex="-1">Rozgrzewka</h3>
+<p><strong>Zadanie 1.</strong> Jaka będzie wartość AX po wykonaniu instrukcji?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">7</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, 7</code></td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>mov bx, ax</code></td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>add ax, ax</code></td>
+<td>14</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>add ax, bx</code></td>
+<td>21</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>sub ax, 1</code></td>
+<td>20</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p>20 = 1·16 + 4 → <strong>AX = <code>0014</code></strong>. (Kod liczy 3·AX − 1.)</p>
+</details>
+<p><strong>Zadanie 2.</strong> Co wypisze ten fragment?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">300</span>
+printReg <span class="hljs-built_in">dx</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">1000</span>
+printReg <span class="hljs-built_in">cx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>printReg</code> wypisuje wartość szesnastkowo, 4 cyframi.</p>
+<ul>
+<li>300 : 16 = 18 r. <strong>12 (C)</strong>; 18 : 16 = 1 r. <strong>2</strong>; 1 : 16 = 0 r. <strong>1</strong> → <code>12C</code>.</li>
+<li>1000 : 16 = 62 r. <strong>8</strong>; 62 : 16 = 3 r. <strong>14 (E)</strong>; 3 : 16 = 0 r. <strong>3</strong> → <code>3E8</code>.</li>
+</ul>
+<pre class="hljs lang-plaintext"><code>dx = 012C
+cx = 03E8
+</code></pre>
+<p>Sprawdzenie: 1·256 + 2·16 + 12 = 300; 3·256 + 14·16 + 8 = 768 + 224 + 8 = 1000 ✓.</p>
+</details>
+<p><strong>Zadanie 3.</strong> Jakie będą wartości AX i CX?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">5</span>
+<span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">8</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">dec</span> <span class="hljs-built_in">cx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>CX</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, 5</code></td>
+<td>5</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sub ax, 8</code></td>
+<td>−3 = <code>FFFD</code></td>
+<td>0</td>
+<td>65536 − 3 = 65533</td>
+</tr>
+<tr>
+<td><code>mov cx, 0</code></td>
+<td><code>FFFD</code></td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dec cx</code></td>
+<td><code>FFFD</code></td>
+<td>−1 = <code>FFFF</code></td>
+<td>licznik „przekręca się” w dół</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AX = <code>FFFD</code>, CX = <code>FFFF</code>.</strong></p>
+</details>
+<p><strong>Zadanie 4.</strong> Jakie będą wartości DX i AX?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0x100</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">0x100</span>
+<span class="hljs-keyword">mul</span> <span class="hljs-built_in">bx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>0x100 = 256. <code>mul bx</code>: DX:AX = 256 · 256 = 65536 = 0x0001 0000.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>DX</th>
+<th>AX</th>
+<th>BX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, 0x100</code></td>
+<td>0</td>
+<td><code>0100</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>mov bx, 0x100</code></td>
+<td>0</td>
+<td><code>0100</code></td>
+<td><code>0100</code></td>
+</tr>
+<tr>
+<td><code>mul bx</code></td>
+<td><strong><code>0001</code></strong></td>
+<td><strong><code>0000</code></strong></td>
+<td><code>0100</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DX = <code>0001</code>, AX = <code>0000</code></strong> — sam AX wynosi 0, bo cały wynik „wylał się” do DX.</p>
+</details>
+<p><strong>Zadanie 5.</strong> Jakie będą wartości AX i DX?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">100</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">7</span>
+<span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Dzielna DX:AX = 0·65536 + 100 = 100. 100 : 7 = 14 reszta 2 (bo 7·14 = 98).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+<th>DX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, 100</code></td>
+<td>100</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>mov dx, 0</code></td>
+<td>100</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>mov bx, 7</code></td>
+<td>100</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>div bx</code></td>
+<td><strong>14</strong></td>
+<td>7</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AX = <code>000E</code></strong> (iloraz), <strong>DX = <code>0002</code></strong> (reszta).</p>
+</details>
+<p><strong>Zadanie 6.</strong> (a) Jaka będzie wartość CX? (b) A jaka, jeśli w pierwszej linii zamiast 5 będzie 12?</p>
+<pre class="hljs lang-x86asm"><code>         <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">5</span>
+         <span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">9</span>
+         <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+         <span class="hljs-keyword">jg</span>  wieksze
+         <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">1</span>
+         <span class="hljs-keyword">jmp</span> koniec
+<span class="hljs-symbol">wieksze:</span> <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">2</span>
+<span class="hljs-symbol">koniec:</span>  printReg <span class="hljs-built_in">cx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>(a) <code>cmp ax, bx</code> porównuje 5 i 9: 5 &gt; 9? <strong>nie</strong> → <code>jg</code> nie skacze. Wykonuje się <code>mov cx, 1</code>, a potem <code>jmp koniec</code> przeskakuje <code>mov cx, 2</code>. <strong>CX = <code>0001</code>.</strong></p>
+<p>(b) 12 &gt; 9? <strong>tak</strong> → <code>jg wieksze</code> skacze; <code>mov cx, 1</code> i <code>jmp koniec</code> są pominięte, wykonuje się <code>mov cx, 2</code>. <strong>CX = <code>0002</code>.</strong></p>
+<p>To jest tłumaczenie <code>if (ax &gt; bx) cx = 2; else cx = 1;</code>.</p>
+</details>
+<p><strong>Zadanie 7.</strong> Jakie będą wartości AX i BX?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">2</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">pop</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">pop</span> <span class="hljs-built_in">bx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+<th>stos (szczyt po prawej)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, 1</code></td>
+<td>1</td>
+<td>0</td>
+<td>[]</td>
+</tr>
+<tr>
+<td><code>mov bx, 2</code></td>
+<td>1</td>
+<td>2</td>
+<td>[]</td>
+</tr>
+<tr>
+<td><code>push ax</code></td>
+<td>1</td>
+<td>2</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td><code>push bx</code></td>
+<td>1</td>
+<td>2</td>
+<td>[1, 2]</td>
+</tr>
+<tr>
+<td><code>pop ax</code></td>
+<td><strong>2</strong></td>
+<td>2</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td><code>pop bx</code></td>
+<td>2</td>
+<td><strong>1</strong></td>
+<td>[]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AX = <code>0002</code>, BX = <code>0001</code></strong> — rejestry zamieniły się wartościami (stos: ostatni włożony, pierwszy wyjęty).</p>
+</details>
+<p><strong>Zadanie 8.</strong> Procesor z wykładu (tabela kodów operacji 0–4 z 3.1) ma w pamięci od adresu 10 liczby:</p>
+<pre class="hljs lang-plaintext"><code>adres:  10 11 12  13 14 15  16 17 18  19 20 21
+treść:   4  0  5   4  1  3   0  0  1   3  0  2
+</code></pre>
+<p>Licznik rozkazów = 10, R0 = R1 = 0. (a) Jaka będzie wartość licznika rozkazów tuż po pobraniu pierwszej instrukcji (po kroku „następna instrukcja”)? (b) Jakie będą wartości R0 i R1 po wykonaniu wszystkich czterech instrukcji?</p>
+<details><summary>Rozwiązanie</summary>
+<p>Każda instrukcja zajmuje 3 komórki (kod operacji, argument 1, argument 2).</p>
+<p>(a) Pobrana jest instrukcja z adresów 10–12, więc licznik rozkazów przesuwa się na <strong>13</strong>.</p>
+<p>(b)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>adres</th>
+<th>kod</th>
+<th>znaczenie</th>
+<th>R0</th>
+<th>R1</th>
+<th>licznik rozkazów po pobraniu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td><code>4 0 5</code></td>
+<td>R0 ← 5</td>
+<td>5</td>
+<td>0</td>
+<td>13</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>4 1 3</code></td>
+<td>R1 ← 3</td>
+<td>5</td>
+<td>3</td>
+<td>16</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>0 0 1</code></td>
+<td>R0 ← R0 + R1</td>
+<td>8</td>
+<td>3</td>
+<td>19</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>3 0 2</code></td>
+<td>R0 ← R0 − 2</td>
+<td>6</td>
+<td>3</td>
+<td>22</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>R0 = 6, R1 = 3.</strong></p>
+</details>
+<h3 id="poziom-testu" tabindex="-1">Poziom testu</h3>
+<p><strong>Zadanie 9.</strong> Jaka będzie wartość AX? Ile razy wykona się instrukcja <code>add ax, cx</code>?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">5</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+     <span class="hljs-keyword">dec</span> <span class="hljs-built_in">cx</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jg</span>  pet
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th>AX po <code>add</code></th>
+<th>CX po <code>dec</code></th>
+<th><code>cmp cx, 0</code> + <code>jg</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+<td>4 &gt; 0 → skok</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>3</td>
+<td>3 &gt; 0 → skok</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12</td>
+<td>2</td>
+<td>2 &gt; 0 → skok</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14</td>
+<td>1</td>
+<td>1 &gt; 0 → skok</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15</td>
+<td>0</td>
+<td>0 &gt; 0? nie → koniec</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>add</code> wykonało się <strong>5 razy</strong>; <strong>AX = 15 = <code>000F</code></strong> (5 + 4 + 3 + 2 + 1).</p>
+</details>
+<p><strong>Zadanie 10.</strong> Co wypisze program?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">ax</span>
+     <span class="hljs-keyword">inc</span> <span class="hljs-built_in">cx</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1000</span>
+     <span class="hljs-keyword">jl</span>  pet
+     printReg <span class="hljs-built_in">ax</span>
+     printReg <span class="hljs-built_in">cx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p><code>add ax, ax</code> podwaja AX, <code>inc cx</code> liczy obroty. Pętla trwa, dopóki AX &lt; 1000.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AX</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>64</td>
+<td>128</td>
+<td>256</td>
+<td>512</td>
+<td>1024</td>
+</tr>
+<tr>
+<td>AX &lt; 1000?</td>
+<td>tak</td>
+<td>tak</td>
+<td>tak</td>
+<td>tak</td>
+<td>tak</td>
+<td>tak</td>
+<td>tak</td>
+<td>tak</td>
+<td>tak</td>
+<td><strong>nie</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Po 10. obrocie AX = 1024 = 4·256 = 0x400, CX = 10.</p>
+<pre class="hljs lang-plaintext"><code>ax = 0400
+cx = 000A
+</code></pre>
+</details>
+<p><strong>Zadanie 11.</strong> Program NWD z wykładu (3.7) uruchomiono dla AX = 36, BX = 60. Jaka będzie końcowa wartość AX? Ile razy wykona się instrukcja <code>cmp ax, bx</code>?</p>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th><code>cmp ax, bx</code></th>
+<th>decyzja</th>
+<th>AX</th>
+<th>BX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>36 i 60</td>
+<td>36 &lt;= 60 → <code>els</code>: BX = 60 − 36</td>
+<td>36</td>
+<td>24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>36 i 24</td>
+<td>36 &gt; 24 → AX = 36 − 24</td>
+<td>12</td>
+<td>24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12 i 24</td>
+<td>12 &lt;= 24 → <code>els</code>: BX = 24 − 12</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12 i 12</td>
+<td>równe → <code>je fin</code></td>
+<td>12</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AX = 12 = <code>000C</code></strong> (= NWD(36, 60)). <code>cmp</code> wykonało się <strong>4 razy</strong> (odejmowań było 3).</p>
+</details>
+<p><strong>Zadanie 12.</strong> Jakie będą wartości DX i AX (a) po pierwszym fragmencie, (b) po drugim?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-comment">; (a)</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1000</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">1000</span>
+<span class="hljs-keyword">mul</span> <span class="hljs-built_in">bx</span>
+<span class="hljs-comment">; (b)</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, -<span class="hljs-number">1</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, -<span class="hljs-number">1</span>
+<span class="hljs-keyword">mul</span> <span class="hljs-built_in">bx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>(a) 1000 · 1000 = 1 000 000. Dzielimy przez 65536: 1 000 000 = 15 · 65536 + 16960, a 16960 = 4·4096 + 2·256 + 4·16 + 0 = 0x4240. Zatem DX:AX = 0x000F4240: <strong>DX = <code>000F</code>, AX = <code>4240</code></strong>.</p>
+<p>(b) <code>mov ax, -1</code> wpisuje <code>FFFF</code>. <code>mul</code> liczy <strong>bez znaku</strong>: 65535 · 65535 = (65536 − 1)² = 65536·65534 + 1. Starsza część to 65534 = <code>FFFE</code>, młodsza to 1: <strong>DX = <code>FFFE</code>, AX = <code>0001</code></strong>. AX zgadza się z (−1)·(−1) = 1, ale DX — nie (pułapka: <code>mul</code> nie zna liczb ujemnych).</p>
+</details>
+<p><strong>Zadanie 13.</strong> Jakie będą wartości AX i DX?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">17</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">1</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">4</span>
+<span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Pułapka: DX nie jest zerem! Dzielna to DX:AX = 1·65536 + 17 = 65553.
+65553 : 4 = 16388 reszta 1 (4·16388 = 65552). 16388 = 4·4096 + 0·256 + 0·16 + 4 = 0x4004.</p>
+<p><strong>AX = <code>4004</code>, DX = <code>0001</code>.</strong> (Gdyby DX było 0, wyszłoby AX = 4, DX = 1.)</p>
+</details>
+<p><strong>Zadanie 14.</strong> Po wykonaniu poniższych instrukcji wypisano <code>ax = 0007</code> i <code>dx = 0002</code>. Jaka była początkowa wartość AX?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">3</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">5</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>
+printReg <span class="hljs-built_in">ax</span>
+printReg <span class="hljs-built_in">dx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Wykonanie symboliczne, początkowe AX = x:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+<th>DX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add ax, 3</code></td>
+<td>x + 3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mov bx, 5</code></td>
+<td>x + 3</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mov dx, 0</code></td>
+<td>x + 3</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>div bx</code></td>
+<td>(x + 3) / 5</td>
+<td>5</td>
+<td>(x + 3) % 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>(x + 3) / 5 = 7 reszta 2, więc x + 3 = 5·7 + 2 = 37, czyli x = 34 = 2·16 + 2. <strong>AX = <code>0022</code></strong> (jedyne rozwiązanie wśród 0…<code>FFFF</code>).</p>
+</details>
+<p><strong>Zadanie 15.</strong> Po wykonaniu instrukcji wypisano <code>cx = 0005</code>. Jaka mogła być początkowa wartość AX, jeśli była to liczba z przedziału 1…100? Podaj wszystkie możliwości szesnastkowo.</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">add</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">1</span>
+     <span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">3</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jg</span>  pet
+     printReg <span class="hljs-built_in">cx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>CX liczy obroty. Po k obrotach AX = x − 3k; pętla kręci się, dopóki AX &gt; 0. CX = 5 znaczy: po 4 obrotach AX było jeszcze &gt; 0, a po 5 — już ≤ 0:</p>
+<ul>
+<li>x − 12 &gt; 0 → x &gt; 12,</li>
+<li>x − 15 ≤ 0 → x ≤ 15.</li>
+</ul>
+<p>Czyli x ∈ {13, 14, 15}. Sprawdzenie dla x = 13: AX = 10, 7, 4, 1, −2 → 5 obrotów ✓. Dla x = 12: 9, 6, 3, 0 → stop po 4 obrotach ✗. Dla x = 16: 13, 10, 7, 4, 1, −2 → 6 obrotów ✗.</p>
+<p><strong>AX = <code>D</code>, <code>E</code>, <code>F</code></strong> (13, 14, 15).</p>
+</details>
+<p><strong>Zadanie 16.</strong> Po wykonaniu instrukcji AX = <code>0005</code>. Jaka mogła być początkowa wartość AX, jeśli była mniejsza niż 100? Podaj wszystkie możliwości szesnastkowo.</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">7</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">dx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Niech x = 7q + r (q — iloraz, r — reszta, 0 ≤ r ≤ 6). Po <code>div</code> AX = q, DX = r; po <code>add</code> AX = q + r = 5.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>q</th>
+<th>r = 5 − q</th>
+<th>x = 7q + r</th>
+<th>hex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>5</td>
+<td>5</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>11</td>
+<td><code>B</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>17</td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>23</td>
+<td><code>17</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>29</td>
+<td><code>1D</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>35</td>
+<td><code>23</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>(q ≥ 6 dałoby r &lt; 0 — niemożliwe.) <strong>AX = <code>5</code>, <code>B</code>, <code>11</code>, <code>17</code>, <code>1D</code>, <code>23</code>.</strong> Pułapka: łatwo podać tylko jedno rozwiązanie albo zapomnieć zamienić na hex.</p>
+</details>
+<p><strong>Zadanie 17.</strong> Co wypisze program? Jaką operację w C on wykonuje?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">100</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">7</span>
+     <span class="hljs-keyword">jl</span>  kon
+     <span class="hljs-keyword">sub</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">7</span>
+     <span class="hljs-keyword">inc</span> <span class="hljs-built_in">cx</span>
+     <span class="hljs-keyword">jmp</span> pet
+<span class="hljs-symbol">kon:</span> printReg <span class="hljs-built_in">cx</span>
+     printReg <span class="hljs-built_in">ax</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>To pętla <code>while (ax &gt;= 7) { ax -= 7; cx++; }</code> — warunek jest sprawdzany <strong>przed</strong> ciałem (<code>jl kon</code> wyskakuje, gdy AX &lt; 7). Odejmujemy 7 tyle razy, ile się da: 100 = 14·7 + 2.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>…</th>
+<th>13</th>
+<th>14</th>
+<th>(sprawdzenie)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AX po <code>sub</code></td>
+<td>93</td>
+<td>86</td>
+<td>79</td>
+<td>…</td>
+<td>9</td>
+<td>2</td>
+<td>2 &lt; 7 → <code>kon</code></td>
+</tr>
+<tr>
+<td>CX</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>…</td>
+<td>13</td>
+<td>14</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hljs lang-plaintext"><code>cx = 000E
+ax = 0002
+</code></pre>
+<p>Program liczy iloraz (CX = 100 / 7 = 14) i resztę (AX = 100 % 7 = 2) — dzielenie przez odejmowanie.</p>
+</details>
+<p><strong>Zadanie 18.</strong> Jakie będą wartości AX, BX, CX?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">2</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">3</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">pop</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">pop</span> <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">pop</span> <span class="hljs-built_in">bx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>BX</th>
+<th>CX</th>
+<th>stos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>po trzech <code>mov</code></td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>[]</td>
+</tr>
+<tr>
+<td><code>push ax</code></td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td><code>push bx</code></td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>[1, 2]</td>
+</tr>
+<tr>
+<td><code>push cx</code></td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>[1, 2, 3]</td>
+</tr>
+<tr>
+<td><code>pop ax</code></td>
+<td><strong>3</strong></td>
+<td>2</td>
+<td>3</td>
+<td>[1, 2]</td>
+</tr>
+<tr>
+<td><code>pop cx</code></td>
+<td>3</td>
+<td>2</td>
+<td><strong>2</strong></td>
+<td>[1]</td>
+</tr>
+<tr>
+<td><code>pop bx</code></td>
+<td>3</td>
+<td><strong>1</strong></td>
+<td>2</td>
+<td>[]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AX = <code>0003</code>, BX = <code>0001</code>, CX = <code>0002</code>.</strong></p>
+</details>
+<p><strong>Zadanie 19.</strong> (Bliźniacze do testu 2025.) Przed wykonaniem poniższych instrukcji w BX była liczba naturalna mniejsza niż 30000, a po ich wykonaniu AX = 0. Jaka mogła być początkowa wartość BX? Podaj wszystkie możliwości szesnastkowo.</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">push</span> <span class="hljs-built_in">dx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, -<span class="hljs-number">9</span>
+<span class="hljs-keyword">mul</span>  <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">mul</span>  <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">add</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">add</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-number">20</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">dx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Jak w teście 2025 (BX = x): po <code>mov ax, -9</code> / <code>mul bx</code> AX = −9x; <code>push ax</code> odkłada −9x; <code>mov ax, bx</code> / <code>mul bx</code> daje AX = x²; <code>pop cx</code> wpisuje −9x do CX; <code>add ax, cx</code> → x² − 9x; <code>add ax, 20</code> → <strong>x² − 9x + 20</strong>. Zewnętrzne <code>push</code>/<code>pop</code> tylko chronią CX i DX.</p>
+<p>Równanie: x² − 9x + 20 = (x − 4)(x − 5) ≡ 0 (mod 65536). Liczby x − 4 i x − 5 to dwie kolejne liczby całkowite, więc jedna z nich jest nieparzysta; druga musi dzielić się przez 65536. Dla 0 ≤ x &lt; 30000: x = 4 lub x = 5.</p>
+<p>Sprawdzenie dla x = 5: −45 + 25 + 20 = 0 ✓ (w rejestrach: AX po pierwszym <code>mul</code> = <code>FFD3</code>, po drugim <code>0019</code>, suma <code>FFEC</code> = −20, + 20 = <code>0000</code>).</p>
+<p><strong>BX = <code>4</code>, <code>5</code>.</strong></p>
+</details>
+<p><strong>Zadanie 20.</strong> Jakie będą wartości AX i CX? Ile razy wykona się pętla?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">9</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">3</span>
+     <span class="hljs-keyword">sub</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">2</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jg</span>  pet
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th>AX</th>
+<th>CX po <code>sub</code></th>
+<th><code>cmp cx, 0</code> + <code>jg</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>7</td>
+<td>7 &gt; 0 → skok</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>5</td>
+<td>skok</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>3</td>
+<td>skok</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+<td>1</td>
+<td>skok</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15</td>
+<td>−1 = <code>FFFF</code></td>
+<td>−1 &gt; 0? <strong>nie</strong> → koniec</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pętla wykona się <strong>5 razy</strong>; <strong>AX = <code>000F</code>, CX = <code>FFFF</code></strong>. Pułapka: <code>FFFF</code> dla <code>jg</code> to −1, a nie 65535 — dlatego pętla się kończy. (Gdyby zamiast <code>jg</code> było <code>jne</code>, pętla kręciłaby się w nieskończoność: CX byłoby zawsze nieparzyste — 1, <code>FFFF</code>, <code>FFFD</code>, … — i nigdy nie trafiłoby w 0.)</p>
+</details>
+<p><strong>Zadanie 21.</strong> Co wypisze program?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1234</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">10</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>
+     <span class="hljs-keyword">add</span> <span class="hljs-built_in">cx</span>, <span class="hljs-built_in">dx</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jne</span> pet
+     printReg <span class="hljs-built_in">cx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Każde <code>div bx</code> (z DX = 0) dzieli AX przez 10: iloraz w AX, reszta (ostatnia cyfra) w DX. CX sumuje cyfry.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót</th>
+<th>AX przed</th>
+<th>AX po <code>div</code></th>
+<th>DX (cyfra)</th>
+<th>CX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1234</td>
+<td>123</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>123</td>
+<td>12</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12</td>
+<td>1</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Po 4. obrocie AX = 0 → <code>jne</code> nie skacze. Wypisze <code>cx = 000A</code> (suma cyfr 1 + 2 + 3 + 4 = 10).</p>
+</details>
+<p><strong>Zadanie 22.</strong> Początkowo BX = 5, CX = <code>FFFE</code>, DX = 3 (szesnastkowo). Jaka będzie wartość AX?</p>
+<pre class="hljs lang-x86asm"><code>    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+    <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+    <span class="hljs-keyword">jnl</span> d1
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+<span class="hljs-symbol">d1:</span> <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">dx</span>
+    <span class="hljs-keyword">jnl</span> d2
+    <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">dx</span>
+<span class="hljs-symbol">d2:</span> printReg <span class="hljs-built_in">ax</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Program liczy maksimum z BX, CX, DX: <code>if (ax &lt; cx) ax = cx; if (ax &lt; dx) ax = dx;</code>. Skoki <code>jnl</code> porównują <strong>ze znakiem</strong>: CX = <code>FFFE</code> to −2.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>porównanie</th>
+<th>decyzja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, bx</code></td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmp ax, cx</code> / <code>jnl d1</code></td>
+<td>5</td>
+<td>5 i −2: 5 &gt;= −2</td>
+<td>skok do <code>d1</code> (bez <code>mov ax, cx</code>)</td>
+</tr>
+<tr>
+<td><code>cmp ax, dx</code> / <code>jnl d2</code></td>
+<td>5</td>
+<td>5 i 3: 5 &gt;= 3</td>
+<td>skok do <code>d2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AX = <code>0005</code>.</strong> Pułapka: kto potraktuje <code>FFFE</code> jako 65534, odpowie błędnie <code>FFFE</code>.</p>
+</details>
+<p><strong>Zadanie 23.</strong> Jaka będzie wartość AX? Ile razy wykona się instrukcja <code>dec dx</code>?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">3</span>
+<span class="hljs-symbol">zew:</span> <span class="hljs-keyword">mov</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">4</span>
+<span class="hljs-symbol">wew:</span> <span class="hljs-keyword">inc</span> <span class="hljs-built_in">ax</span>
+     <span class="hljs-keyword">dec</span> <span class="hljs-built_in">dx</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">dx</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jg</span>  wew
+     <span class="hljs-keyword">dec</span> <span class="hljs-built_in">cx</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jg</span>  zew
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Dwie pętle: zewnętrzna (CX = 3, 2, 1) i wewnętrzna (DX = 4, 3, 2, 1 — za każdym razem od nowa, bo <code>mov dx, 4</code> jest wewnątrz pętli zewnętrznej).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>obrót zewnętrzny</th>
+<th>CX na początku</th>
+<th>obroty wewnętrzne</th>
+<th>AX po nich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p>Po 3. obrocie CX = 0 → koniec. <strong>AX = 12 = <code>000C</code></strong>; <code>dec dx</code> wykonało się 3 · 4 = <strong>12 razy</strong>.</p>
+</details>
+<p><strong>Zadanie 24.</strong> (Pułapki jak w teście z 2022 r.) Co wypisze program? Jaka będzie na końcu wartość SP, jeśli na początku SP = <code>1000</code>?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">7</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">neg</span> <span class="hljs-built_in">ax</span>          <span class="hljs-comment">; ax = -ax</span>
+     <span class="hljs-keyword">inc</span> <span class="hljs-built_in">cx</span> <span class="hljs-comment">; inc cx</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jng</span> pet
+     <span class="hljs-keyword">call</span> kon
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">1</span>
+     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">1</span>
+<span class="hljs-symbol">kon:</span> printReg <span class="hljs-built_in">ax</span>
+     printReg <span class="hljs-built_in">cx</span>
+     return0
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Najpierw pułapki: (1) w wierszu <code>inc cx ; inc cx</code> drugie <code>inc cx</code> stoi za średnikiem, więc to komentarz — wykonuje się tylko jedno <code>inc cx</code>; (2) <code>call kon</code> nie ma żadnego <code>ret</code>, więc działa jak zwykły skok — <code>mov ax, 1</code> i <code>mov cx, 1</code> nigdy się nie wykonają. Do tego <code>neg</code> zmienia znak, a <code>jng</code> porównuje liczby <strong>ze znakiem</strong>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>AX</th>
+<th>CX</th>
+<th>co się dzieje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, 7</code></td>
+<td>7</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mov cx, 0</code></td>
+<td>7</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pet: neg ax</code></td>
+<td><strong>−7</strong> (<code>FFF9</code>)</td>
+<td>0</td>
+<td>zmiana znaku</td>
+</tr>
+<tr>
+<td><code>inc cx</code></td>
+<td>−7</td>
+<td><strong>1</strong></td>
+<td>reszta wiersza to komentarz</td>
+</tr>
+<tr>
+<td><code>cmp ax, 0</code></td>
+<td>−7</td>
+<td>1</td>
+<td>−7 &lt; 0 (ze znakiem!)</td>
+</tr>
+<tr>
+<td><code>jng pet</code></td>
+<td>−7</td>
+<td>1</td>
+<td>czy −7 &lt;= 0? <strong>tak</strong> → skok do <code>pet</code></td>
+</tr>
+<tr>
+<td><code>pet: neg ax</code></td>
+<td><strong>7</strong></td>
+<td>1</td>
+<td>−(−7) = 7</td>
+</tr>
+<tr>
+<td><code>inc cx</code></td>
+<td>7</td>
+<td><strong>2</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmp ax, 0</code></td>
+<td>7</td>
+<td>2</td>
+<td>7 &gt; 0</td>
+</tr>
+<tr>
+<td><code>jng pet</code></td>
+<td>7</td>
+<td>2</td>
+<td>czy 7 &lt;= 0? nie → dalej</td>
+</tr>
+<tr>
+<td><code>call kon</code></td>
+<td>7</td>
+<td>2</td>
+<td>skok do <code>kon</code>; SP = <code>1000</code> − 4 = <code>0FFC</code></td>
+</tr>
+<tr>
+<td><code>kon: printReg ax</code>, <code>printReg cx</code></td>
+<td>7</td>
+<td>2</td>
+<td>wypisanie</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hljs lang-plaintext"><code>ax = 0007
+cx = 0002
+</code></pre>
+<p><strong>SP = <code>0FFC</code></strong>: <code>call</code> odłożył 4-bajtowy adres powrotu, a bez <code>ret</code> nikt go nie zdjął. Typowe błędne odpowiedzi: CX = <code>0004</code> (wykonanie komentarza), AX = <code>0001</code> i CX = <code>0001</code> (wykonanie instrukcji pod <code>call</code>), brak skoku przy <code>FFF9</code> (potraktowanie <code>FFF9</code> jak dużej liczby dodatniej — a <code>jng</code> widzi w nim −7).</p>
+</details>
+<h3 id="trudniejsze" tabindex="-1">Trudniejsze</h3>
+<p><strong>Zadanie 25.</strong> Przed wykonaniem instrukcji w BX była liczba naturalna mniejsza niż 40000, a po ich wykonaniu AX = 0. Jaka mogła być początkowa wartość BX? Podaj <strong>wszystkie</strong> możliwości szesnastkowo.</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">push</span> <span class="hljs-built_in">dx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, -<span class="hljs-number">10</span>
+<span class="hljs-keyword">mul</span>  <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">mul</span>  <span class="hljs-built_in">bx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">add</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">add</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-number">16</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">dx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Jak w teście 2025: AX = x² − 10x + 16 = (x − 2)(x − 8) (mod 65536), gdzie x = BX.</p>
+<p>Teraz x − 2 i x − 8 różnią się o 6 — liczbę <strong>parzystą</strong>, więc poprzedni argument („jedna jest nieparzysta”) nie działa!</p>
+<ul>
+<li>Jeśli x jest nieparzyste, obie liczby są nieparzyste — iloczyn nieparzysty, nie dzieli się przez 65536.</li>
+<li>Jeśli x jest parzyste, obie są parzyste. Gdyby obie dzieliły się przez 4, ich różnica 6 też dzieliłaby się przez 4 — a nie dzieli. Więc jedna z nich ma <strong>dokładnie jedną</strong> dwójkę, a druga musi mieć co najmniej 15 dwójek, czyli dzielić się przez 2¹⁵ = 32768.</li>
+</ul>
+<p>Przypadki (0 ≤ x &lt; 40000):</p>
+<ul>
+<li>x − 8 dzieli się przez 32768: x = 8 lub x = 32776 (wtedy x − 2 = 6 lub 32774 — po jednej dwójce ✓),</li>
+<li>x − 2 dzieli się przez 32768: x = 2 lub x = 32770 (wtedy x − 8 = −6 lub 32762 — po jednej dwójce ✓).</li>
+</ul>
+<p>Sprawdzenie dla x = 32776 = <code>8008</code>: x² = (32768 + 8)² = 32768² + 2·32768·8 + 64; dwa pierwsze składniki dzielą się przez 65536, więc AX = 64 = <code>0040</code>. −10x = −327680 − 80, a 327680 = 5·65536, więc AX = −80 = <code>FFB0</code>. Suma: 64 − 80 + 16 = 0 ✓.</p>
+<p><strong>BX = <code>2</code>, <code>8</code>, <code>8002</code>, <code>8008</code></strong> (dziesiętnie 2, 8, 32770, 32776). Symulator potwierdza dokładnie te cztery.</p>
+</details>
+<p><strong>Zadanie 26.</strong> Po wykonaniu instrukcji wypisano <code>ax = 0006</code>. Jaka mogła być początkowa wartość AX (dowolna, od <code>0000</code> do <code>FFFF</code>)? Podaj wszystkie możliwości szesnastkowo.</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">cx</span>, <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">mul</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+printReg <span class="hljs-built_in">ax</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>AX = x² + x (mod 65536) = 6, czyli x² + x − 6 = (x − 2)(x + 3) ≡ 0 (mod 65536). Różnica x + 3 − (x − 2) = 5 jest nieparzysta, więc jeden czynnik jest nieparzysty, a drugi dzieli się przez 65536:</p>
+<ul>
+<li>x − 2 ≡ 0 → x = 2,</li>
+<li>x + 3 ≡ 0 → x = 65536 − 3 = 65533 = <code>FFFD</code> (to jest −3).</li>
+</ul>
+<p>Sprawdzenie dla <code>FFFD</code> (−3): (−3)² + (−3) = 9 − 3 = 6 ✓ (w rejestrach: po <code>mul ax</code> AX = <code>0009</code>, po <code>add</code> <code>0006</code>).</p>
+<p><strong>AX = <code>2</code>, <code>FFFD</code>.</strong></p>
+</details>
+<p><strong>Zadanie 27.</strong> (W stylu egzaminu poprawkowego 2024.) (a) Zapisz w C, co robi ta sekwencja (AX zawiera liczbę naturalną). (b) Zastąp ją <strong>jedną</strong> instrukcją. (c) Jaka będzie wartość AX, jeśli na początku AX = <code>1234</code>?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">push</span> <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">push</span> <span class="hljs-built_in">dx</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">cx</span>, <span class="hljs-number">16</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">dx</span>, <span class="hljs-number">0</span>
+<span class="hljs-keyword">div</span>  <span class="hljs-built_in">cx</span>
+<span class="hljs-keyword">mov</span>  <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">dx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">dx</span>
+<span class="hljs-keyword">pop</span>  <span class="hljs-built_in">cx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>(a) DX = 0, więc <code>div cx</code> dzieli samo AX przez 16; reszta trafia do DX i potem do AX. CX i DX są przywracane. To jest <strong><code>ax %= 16;</code></strong></p>
+<p>(b) 16 = 2⁴, więc reszta z dzielenia przez 16 to <strong>4 najmłodsze bity</strong> liczby. Zostawiamy je maską 15 = <code>000F</code> = 0000 0000 0000 1111: <strong><code>and ax, 15</code></strong> (albo <code>and ax, 0x000F</code>).</p>
+<p>(c) Reszta z dzielenia przez 16 to po prostu <strong>ostatnia cyfra hex</strong>: <code>1234</code> % 16 = 4 → <strong>AX = <code>0004</code></strong>. (Dziesiętnie: <code>1234</code> = 4660 = 291·16 + 4.)</p>
+<p>Symulator potwierdza, że sekwencja i <code>and ax, 15</code> dają to samo dla wszystkich 65536 wartości AX.</p>
+</details>
+<p><strong>Zadanie 28.</strong> Jakie będą wartości AX i DX? Jaka wartość była w DX tuż po <code>mul</code>?</p>
+<pre class="hljs lang-x86asm"><code><span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">300</span>
+<span class="hljs-keyword">mul</span> <span class="hljs-built_in">ax</span>
+<span class="hljs-keyword">mov</span> <span class="hljs-built_in">bx</span>, <span class="hljs-number">10</span>
+<span class="hljs-keyword">div</span> <span class="hljs-built_in">bx</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>instrukcja</th>
+<th>DX</th>
+<th>AX</th>
+<th>BX</th>
+<th>komentarz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov ax, 300</code></td>
+<td>0</td>
+<td>300</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mul ax</code></td>
+<td><strong><code>0001</code></strong></td>
+<td><code>5F90</code></td>
+<td>0</td>
+<td>300² = 90000 = 0x00015F90</td>
+</tr>
+<tr>
+<td><code>mov bx, 10</code></td>
+<td><code>0001</code></td>
+<td><code>5F90</code></td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td><code>div bx</code></td>
+<td><strong>0</strong></td>
+<td><strong>9000</strong></td>
+<td>10</td>
+<td>dzielna DX:AX = 90000; 90000 : 10 = 9000 r. 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>9000 = 2·4096 + 3·256 + 2·16 + 8 = 0x2328. <strong>AX = <code>2328</code>, DX = <code>0000</code></strong>; po <code>mul</code> DX = <code>0001</code>.</p>
+<p>Tu DX ≠ 0 przed <code>div</code> jest <strong>dobre</strong>: <code>mul</code> zostawił w DX:AX cały iloczyn, a <code>div</code> dzieli właśnie tę 32-bitową liczbę.</p>
+</details>
+<p><strong>Zadanie 29.</strong> Maszyna Turinga ma tablicę przejść (Kon — stan końcowy):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>stan \ symbol</th>
+<th><code>0</code></th>
+<th><code>1</code></th>
+<th><code>b</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S0</strong></td>
+<td>&lt;0, R, S0&gt;</td>
+<td>&lt;1, R, S0&gt;</td>
+<td>&lt;b, L, S1&gt;</td>
+</tr>
+<tr>
+<td><strong>S1</strong></td>
+<td>&lt;1, L, Kon&gt;</td>
+<td>&lt;0, L, S1&gt;</td>
+<td>&lt;1, L, Kon&gt;</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na taśmie jest <code>1 0 1 1 b b …</code>, głowica stoi na pierwszej komórce, stan S0. Co będzie na taśmie, gdy maszyna dojdzie do stanu Kon? Ile przejść wykona? Co ta maszyna robi?</p>
+<details><summary>Rozwiązanie</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>krok</th>
+<th>stan</th>
+<th>komórka</th>
+<th>odczyt</th>
+<th>przejście</th>
+<th>taśma po kroku</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S0</td>
+<td>1</td>
+<td><code>1</code></td>
+<td>&lt;1, R, S0&gt;</td>
+<td>1 0 1 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>S0</td>
+<td>2</td>
+<td><code>0</code></td>
+<td>&lt;0, R, S0&gt;</td>
+<td>1 0 1 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>S0</td>
+<td>3</td>
+<td><code>1</code></td>
+<td>&lt;1, R, S0&gt;</td>
+<td>1 0 1 1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>S0</td>
+<td>4</td>
+<td><code>1</code></td>
+<td>&lt;1, R, S0&gt;</td>
+<td>1 0 1 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>S0</td>
+<td>5</td>
+<td><code>b</code></td>
+<td>&lt;b, L, S1&gt;</td>
+<td>1 0 1 1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>S1</td>
+<td>4</td>
+<td><code>1</code></td>
+<td>&lt;0, L, S1&gt;</td>
+<td>1 0 1 <strong>0</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>S1</td>
+<td>3</td>
+<td><code>1</code></td>
+<td>&lt;0, L, S1&gt;</td>
+<td>1 0 <strong>0</strong> 0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>S1</td>
+<td>2</td>
+<td><code>0</code></td>
+<td>&lt;1, L, Kon&gt;</td>
+<td>1 <strong>1</strong> 0 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na taśmie: <strong><code>1 1 0 0</code></strong>, wykonano <strong>8 przejść</strong>. Maszyna <strong>dodaje 1</strong> do liczby binarnej: 1011₂ = 11, 1100₂ = 12. (W S1 idzie od końca w lewo: jedynki zamienia na zera — „przeniesienie” — aż trafi na 0 i zamieni je na 1.)</p>
+</details>
+<p><strong>Zadanie 30.</strong> Po wykonaniu instrukcji wypisano <code>ax = 0024</code>. Jaka była początkowa wartość CX, jeśli była to liczba naturalna mniejsza niż 1000?</p>
+<pre class="hljs lang-x86asm"><code>     <span class="hljs-keyword">mov</span> <span class="hljs-built_in">ax</span>, <span class="hljs-number">0</span>
+<span class="hljs-symbol">pet:</span> <span class="hljs-keyword">add</span> <span class="hljs-built_in">ax</span>, <span class="hljs-built_in">cx</span>
+     <span class="hljs-keyword">dec</span> <span class="hljs-built_in">cx</span>
+     <span class="hljs-keyword">cmp</span> <span class="hljs-built_in">cx</span>, <span class="hljs-number">0</span>
+     <span class="hljs-keyword">jg</span>  pet
+     printReg <span class="hljs-built_in">ax</span>
+</code></pre>
+<details><summary>Rozwiązanie</summary>
+<p>Dla CX = n ≥ 1 pętla dodaje n, n − 1, …, 1 (kończy się, gdy CX spadnie do 0), więc AX = 1 + 2 + … + n = n(n + 1)/2. (Dla n = 0 ciało wykona się raz, AX = 0.)</p>
+<p><code>0024</code> = 2·16 + 4 = 36. n(n + 1)/2 = 36 → n(n + 1) = 72 = 8 · 9 → <strong>n = 8</strong>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n(n+1)/2</td>
+<td>21</td>
+<td>28</td>
+<td><strong>36</strong></td>
+<td>45</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CX = <code>0008</code>.</strong> (Symulator: wśród CX = 0…999 tylko 8.)</p>
+</details>
+
+</section>
+<nav class="pager"><a class="prev" href="02-uklady-cyfrowe.html"><small>← Poprzedni</small>2. Układy cyfrowe</a><a class="next" href="04-stos-i-podprogramy.html"><small>Następny →</small>4. Stos, podprogramy i wskaźniki</a></nav>
+</main>
+</div>
+<script>window.MD_CHAPTERS=["00-jak-zdac","01-programowanie-imperatywne","02-uklady-cyfrowe","03-asembler","04-stos-i-podprogramy","05-rekurencja-rekordy-pamiec","06-klasy-listy-kopiec","07-zlozonosc","08-liczby-rzeczywiste","09-przetwarzanie-tekstu","10-testy-z-lat-ubieglych","11-zestawy-cwiczeniowe"];</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
