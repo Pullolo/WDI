@@ -1,0 +1,132 @@
+1
+00:00:00,000 --> 00:00:10,560
+Jak szybki jest program? Sekundy zależą od komputera. Dlatego liczymy kroki, czyli instrukcje i obroty pętli, jako funkcję rozmiaru danych n.
+
+2
+00:00:11,010 --> 00:00:18,378
+Przykład z wykładu: program wczytuje n liczb i wypisuje je od końca. Pierwsza pętla obraca się n razy.
+
+3
+00:00:18,828 --> 00:00:25,572
+Druga pętla też n razy. Do tego jeden printf na końcu. Razem 2n + 1 kroków.
+
+4
+00:00:26,022 --> 00:00:37,254
+Czy ważne, czy to n, 2n, czy 2n+1? Nie! Ważne, że kroków przybywa proporcjonalnie do n. Zapisujemy: O(n).
+
+5
+00:00:38,104 --> 00:00:50,152
+Zobaczmy, jak rosną różne funkcje. Logarytm prawie stoi w miejscu. Liniowa rośnie spokojnie. Kwadrat szybciej, a dwa do potęgi n i silnia wystrzeliwują w górę.
+
+6
+00:00:50,602 --> 00:00:59,074
+Kolejność: 1, log n, n, n log n, n², 2ⁿ, 10ⁿ, n!
+
+7
+00:00:59,924 --> 00:01:06,836
+Definicja: f jest O(g), gdy — pomijając stałe współczynniki — f rośnie nie szybciej niż g.
+
+8
+00:01:07,286 --> 00:01:15,446
+Formalnie: istnieje stała C, że f(x) ≤ C·g(x) dla wszystkich x poza skończenie wieloma.
+
+9
+00:01:15,896 --> 00:01:20,576
+W praktyce: weź najszybciej rosnący składnik i wyrzuć stałą przed nim.
+
+10
+00:01:21,026 --> 00:01:24,914
+2n² + 3n + 1 to O(n²).
+
+11
+00:01:25,364 --> 00:01:31,340
+2n to O(n). A 15 — stała liczba kroków — to O(1).
+
+12
+00:01:32,190 --> 00:01:39,222
+Dwie pętle zagnieżdżone do n: n·n razy, czyli O(n²).
+
+13
+00:01:39,672 --> 00:01:50,256
+Pętla podwajająca i: 1, 2, 4, 8… Dla n = 100 — 7 obrotów. To O(log n).
+
+14
+00:01:50,706 --> 00:01:59,610
+Rekurencja z dwoma wywołaniami (Fibonacci) — drzewo podwaja się z poziomu na poziom: O(2ⁿ).
+
+15
+00:02:00,460 --> 00:02:08,716
+Kopiec to zrównoważone drzewo binarne. Wstawiony element wędruje w górę, najwyżej tyle kroków, ile wynosi wysokość drzewa.
+
+16
+00:02:09,166 --> 00:02:18,982
+Wysokość h = O(log n). Insert i TakeMax: O(log n). Heapsort: O(n log n).
+
+17
+00:02:19,832 --> 00:02:29,936
+Złożoność problemu to złożoność najlepszego algorytmu, który go rozwiązuje. Nie analizujemy byle jakiego programu, tylko pytamy, jak szybko w ogóle się da.
+
+18
+00:02:30,386 --> 00:02:38,954
+Granica od dołu: jeśli odpowiedź zależy od wszystkich danych, trzeba je przeczytać — szybciej niż O(n) się nie da.
+
+19
+00:02:39,804 --> 00:02:55,356
+Test 2025. Dany jest ciąg n takich samych liczb, np. 33 33 33 33. Czy można go podzielić na dwie części o równych sumach? Podaj złożoność problemu.
+
+20
+00:02:55,806 --> 00:03:04,350
+Pułapka! To wygląda jak trudny problem podziału z wykładu, dla którego nie znamy szybkiego algorytmu. Ale tu wszystkie liczby są równe.
+
+21
+00:03:04,800 --> 00:03:14,328
+Jeśli A ma k liczb, a B ma n − k, to sumy są równe ⇔ k = n − k ⇔ n jest parzyste.
+
+22
+00:03:14,778 --> 00:03:22,362
+Algorytm: przeczytaj listę, policz elementy, sprawdź parzystość. Liczenie to jeden krok na element.
+
+23
+00:03:22,812 --> 00:03:29,724
+Szybciej się nie da — żeby poznać n, trzeba przeczytać wszystkie liczby. Odpowiedź: O(n).
+
+24
+00:03:30,574 --> 00:03:39,094
+Gdy danymi jest liczba K, rozmiar = liczba cyfr. Liczba n-cyfrowa: 10ⁿ⁻¹ ≤ K < 10ⁿ.
+
+25
+00:03:39,544 --> 00:03:50,536
+Test 2023 zad. 3a: liczba cyfr K to O(log K). Wartość liczby n-cyfrowej to O(10ⁿ).
+
+26
+00:03:51,386 --> 00:04:00,722
+Funkcja liczy największy wspólny dzielnik przez odejmowanie. Każda liczba ma najwyżej n cyfr. Jaka jest złożoność najgorszego przypadku?
+
+27
+00:04:01,172 --> 00:04:09,284
+Dla dwunastu i osiemnastu: osiemnaście minus dwanaście to sześć, dwanaście minus sześć to sześć. Tylko dwa obroty.
+
+28
+00:04:09,734 --> 00:04:19,598
+Najgorzej, gdy jeden argument to 1. Wtedy odejmujemy po 1. GCD(1, 999): 998 obrotów.
+
+29
+00:04:20,048 --> 00:04:29,168
+Liczba obrotów ≈ wartość liczby, a ta jest rzędu 10ⁿ. Odpowiedź: O(10ⁿ).
+
+30
+00:04:29,618 --> 00:04:34,682
+Pułapka: O(a+b) to prawda, ale pytano o zależność od liczby cyfr n.
+
+31
+00:04:35,532 --> 00:04:41,268
+Zliczaj obroty pętli jako funkcję n i zostaw najszybciej rosnący składnik, bez stałych.
+
+32
+00:04:41,718 --> 00:04:52,014
+Sprawdź, względem czego liczysz: liczby elementów czy liczby cyfr. Przy problemie szukaj najlepszego algorytmu, ale pamiętaj, że dane trzeba przeczytać.
+
+33
+00:04:52,464 --> 00:05:00,768
+I na koniec: problem stopu jest nierozstrzygalny. Nie da się napisać programu, który o każdym programie powie, czy się zatrzyma.
+
