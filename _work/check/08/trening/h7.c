@@ -5,6 +5,6 @@ int main(){
           unsigned char y[4]; };
     union Real z;
     int K; scanf("%d", &K);
-    z.x= 1.0/K;
-    printf("%x\n", z.y[3]);
+    z.x= K/4.0 - 1;
+    printf("%x, %x\n", z.y[3],z.y[2]);
     return 0; }
