@@ -399,7 +399,7 @@ m= 5
 Dlaczego?
 
 - Pierwszy wzór: `A*A` = $9 \cdot 10^{-400}$ → **niedomiar → 0**. Tak samo `B*B` → 0. `sqrt(0)` = 0, a `C*0` = 0. Wynik **0**, choć prawdziwy to $10^{200} \cdot 5 \cdot 10^{-200} = 5$.
-- Drugi wzór: `B/A` = 4/3 (normalna liczba), `1 + 16/9 = 25/9`, pierwiastek = 5/3; `C*A` = $10^{200} \cdot 3 \cdot 10^{-200} = 3$; wynik $3 \cdot 5/3 = $ **5**. ✔
+- Drugi wzór: `B/A` = 4/3 (normalna liczba), `1 + 16/9 = 25/9`, pierwiastek = 5/3; `C*A` = $10^{200} \cdot 3 \cdot 10^{-200} = 3$; wynik $3 \cdot 5/3 = 5$. ✔
 
 Wersja w Pythonie daje `m= 0.0` i `m= 5.0`.
 
@@ -840,9 +840,9 @@ union Real z;
 
 <details><summary>Rozwiązanie</summary>
 
-a) $4 + 2 + 0{,}5 + 0{,}125 = $ **6,625**.
-b) $0{,}25 + 0{,}125 + 0{,}0625 = $ **0,4375**.
-c) $16 + 4 + 2 = $ **22**.
+a) $4 + 2 + 0{,}5 + 0{,}125 = 6,625$.
+b) $0{,}25 + 0{,}125 + 0{,}0625 = 0,4375$.
+c) $16 + 4 + 2 = 22$.
 
 </details>
 
@@ -885,9 +885,9 @@ Bity: `0100 0000 1100 0000 0000 …` = `40 c0 00 00`. Wypisujemy od `y[0]` (najm
 
 <details><summary>Rozwiązanie</summary>
 
-a) `0100 0001 1010 0000…` → s = 0, cecha `10000011` = 131 → e = 4, mantysa $1{,}01_2 = 1{,}25$ → $1{,}25 \cdot 16 = $ **20**.
+a) `0100 0001 1010 0000…` → s = 0, cecha `10000011` = 131 → e = 4, mantysa $1{,}01_2 = 1{,}25$ → $1{,}25 \cdot 16 = 20$.
 
-b) `1100 0010 0001 1100…` → s = 1, cecha `10000100` = 132 → e = 5, mantysa $1{,}00111_2 = 1 + \frac18 + \frac1{16} + \frac1{32} = 1{,}21875$ → $-1{,}21875 \cdot 32 = $ **−39**.
+b) `1100 0010 0001 1100…` → s = 1, cecha `10000100` = 132 → e = 5, mantysa $1{,}00111_2 = 1 + \frac18 + \frac1{16} + \frac1{32} = 1{,}21875$ → $-1{,}21875 \cdot 32 = −39$.
 
 </details>
 
