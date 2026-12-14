@@ -1,0 +1,104 @@
+1
+00:00:00,000 --> 00:00:05,496
+Klasa to rekord razem z funkcjami. Dane w klasie to pola, a funkcje to metody.
+
+2
+00:00:05,946 --> 00:00:14,274
+Oto stos z wykładu w Pythonie. Specjalna metoda __init__ to konstruktor. Python wywołuje ją sam, gdy tworzymy obiekt.
+
+3
+00:00:14,724 --> 00:00:23,196
+Pierwszy parametr każdej metody to self — obiekt, na którym metodę wywołano. self.Top to pole tego właśnie obiektu.
+
+4
+00:00:23,646 --> 00:00:31,902
+Stack(10) tworzy obiekt small. A small.push(7) to to samo, co Stack.push(small, 7).
+
+5
+00:00:32,352 --> 00:00:45,384
+Dziedziczenie: class Syn(Ojciec) dostaje wszystkie pola i metody ojca, może dodać nowe albo nadpisać stare. super().__init__() wywołuje konstruktor ojca.
+
+6
+00:00:46,234 --> 00:00:54,754
+Lista w Pythonie to ciąg elementów numerowanych od zera. append dopisuje na koniec, a pop(0) zabiera pierwszy element i go zwraca.
+
+7
+00:00:55,204 --> 00:01:09,388
+Pułapka: b = L nie robi kopii — to druga nazwa tej samej listy (alias). Dopisanie do b zmienia też L. Wynik: 10 [20, 30, 40, 50].
+
+8
+00:01:10,238 --> 00:01:17,030
+Kolejka priorytetowa ma dwie operacje: Insert(e) i TakeMax(). Buduje się ją na kopcu.
+
+9
+00:01:17,480 --> 00:01:26,288
+Max-kopiec to zrównoważone drzewo binarne, w którym ojciec ≥ syn. Dlatego największy element siedzi w korzeniu.
+
+10
+00:01:26,738 --> 00:01:32,234
+Drzewo trzymamy w zwykłej tablicy V, poziomami od lewej do prawej, od indeksu 1.
+
+11
+00:01:32,684 --> 00:01:49,316
+Ojciec(x) = x // 2, synowie: 2x i 2x+1. Na przykład ojcem V[8] jest V[4]: 160 ≥ 130.
+
+12
+00:01:50,166 --> 00:01:56,910
+Wstawiamy 150. Krok 1: dopisujemy na koniec tablicy, V[12].
+
+13
+00:01:57,360 --> 00:02:04,560
+Ojciec(12) = 6, a V[6] = 40. 150 > 40, więc zamieniamy.
+
+14
+00:02:05,010 --> 00:02:14,346
+Teraz 150 jest w V[6]. Ojciec(6) = 3, V[3] = 90. 150 > 90 — zamiana.
+
+15
+00:02:14,796 --> 00:02:24,300
+V[3], ojciec = V[1] = 300. 150 ≤ 300 — stop. 3 porównania, 2 zamiany.
+
+16
+00:02:24,750 --> 00:02:34,998
+TakeMax działa odwrotnie: bierzemy korzeń, na jego miejsce ostatni element i przesuwamy go w dół, zamieniając z większym synem.
+
+17
+00:02:35,448 --> 00:02:46,464
+Na naszym kopcu: zwracamy 300, ostatnie 40 idzie do korzenia i schodzi: zamiana z 250, potem ze 160, potem ze 130.
+
+18
+00:02:47,314 --> 00:02:58,810
+Na wejście podano 16 liczb Fibonacciego od największej do najmniejszej. Każda trafia do insert. Ile wynosi Count?
+
+19
+00:02:59,260 --> 00:03:12,508
+To jest wstawianie do kopca. Ważne, gdzie stoi Count += 1: przed break. Liczy więc każde porównanie z ojcem.
+
+20
+00:03:12,958 --> 00:03:23,110
+Pierwsza liczba, 987, trafia do H[1]. Warunek son >= 2 fałszywy — pętla nie rusza. Count = 0.
+
+21
+00:03:23,560 --> 00:03:32,296
+Druga, 610, trafia do H[2]. Count = 1. 610 ≤ 987, więc break.
+
+22
+00:03:32,746 --> 00:03:48,226
+Tak samo każda następna: ciąg malejący, nowa liczba nigdy nie jest większa od ojca. Jeden obrót, Count += 1, break.
+
+23
+00:03:48,676 --> 00:03:57,556
+Kopiec po wszystkich wstawieniach = tablica w kolejności wejścia. 0 zamian, 15 porównań. Odpowiedź: 15.
+
+24
+00:03:58,406 --> 00:04:05,606
+Gdyby te same liczby podać rosnąco, każda wędrowałaby do korzenia i Count wyniósłby 38.
+
+25
+00:04:06,056 --> 00:04:15,944
+Uwaga na wariant: gdyby Count += 1 stało za if … break, liczyłoby tylko zamiany. Dla ciągu malejącego wyszłoby wtedy 0.
+
+26
+00:04:16,394 --> 00:04:29,282
+Zapamiętaj: ojciec = x // 2. Wstawiamy na koniec i zamieniamy z ojcem, póki ojciec mniejszy. Sprawdź, czy licznik stoi przed break, czy po nim.
+
